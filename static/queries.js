@@ -21,7 +21,7 @@
     const pages = await read("search");
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const heading = document.createElement("h1");
-    heading.textContent = query.trim() ? "Search results for “" + query.trim() + "”" : "All posts and pages";
+    heading.textContent = query.trim() ? "Search results for “" + query.trim() + "”" : "Search the journal";
     document.title = heading.textContent + " – Matt Goldspink";
     const list = document.createElement("ul");
     const entries = Object.entries(pages).filter(([, page]) =>
@@ -34,9 +34,27 @@
       item.append(link);
       list.append(item);
     }
-    main.replaceChildren(heading, list);
+    const form = document.createElement("form");
+    form.className = "search-form";
+    form.action = "/";
+    form.setAttribute("role", "search");
+    const field = document.createElement("input");
+    field.type = "search";
+    field.name = "s";
+    field.placeholder = "Search articles";
+    field.setAttribute("aria-label", "Search articles");
+    field.value = query;
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.textContent = "Search";
+    form.append(field, submit);
+    list.className = "result-list";
+    main.className = "search-page";
+    main.replaceChildren(heading, form, list);
+    document.querySelector(".mast nav [aria-current]")?.removeAttribute("aria-current");
+    document.querySelector('.mast a[href="/?s="]')?.setAttribute("aria-current", "page");
+    if (!query.trim()) field.focus({preventScroll: true});
     if (!entries.length) main.append(document.createTextNode("No matching posts or pages."));
-    for (const field of document.querySelectorAll('input[name="s"]')) field.value = query;
   } catch {
     const note = document.createElement("p");
     note.textContent = "Search is unavailable. Browse the posts below.";
