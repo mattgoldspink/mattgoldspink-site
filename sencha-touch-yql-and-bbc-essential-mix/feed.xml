@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Sencha touch, YQL and BBC essential mix	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/sencha-touch-yql-and-bbc-essential-mix/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/sencha-touch-yql-and-bbc-essential-mix/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:36:22 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4</generator>
+	<item>
+		<title>
+		By: David		</title>
+		<link>https://www.mattgoldspink.co.uk/sencha-touch-yql-and-bbc-essential-mix/#comment-35942</link>
+
+		<dc:creator><![CDATA[David]]></dc:creator>
+		<pubDate>Wed, 02 Mar 2011 13:50:21 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=1234#comment-35942</guid>
+
+					<description><![CDATA[Hi Matt,
+I am the business manager of a medium size charity, rescuing 100&#039;s of
+stateless children from hunger, danger and being hunted for sex slavery in
+the Mekong Highlands area.
+
+I am going to design our web site using the &quot;Sencha Ext Designer&quot;
+software to help streamline communication and building of the web
+site. I am not a programmer!
+I need a programmer/developer to do the Business Logic and Behavior of the site
+after the design is finished.
+
+Is there anyone interested in this type of challenge?
+Is there any CMS and/or Shopping Cart built using the Sencha system?
+
+Sincerely David]]></description>
+			<content:encoded><![CDATA[<p>Hi Matt,<br />
+I am the business manager of a medium size charity, rescuing 100&#8217;s of<br />
+stateless children from hunger, danger and being hunted for sex slavery in<br />
+the Mekong Highlands area.</p>
+<p>I am going to design our web site using the &#8220;Sencha Ext Designer&#8221;<br />
+software to help streamline communication and building of the web<br />
+site. I am not a programmer!<br />
+I need a programmer/developer to do the Business Logic and Behavior of the site<br />
+after the design is finished.</p>
+<p>Is there anyone interested in this type of challenge?<br />
+Is there any CMS and/or Shopping Cart built using the Sencha system?</p>
+<p>Sincerely David</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

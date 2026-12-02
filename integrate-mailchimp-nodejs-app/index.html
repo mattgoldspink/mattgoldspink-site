@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en-US"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="http://gmpg.org/xfn/11" rel="profile"/><link href="/static/theme-6335589b692e152b.css" media="all" rel="stylesheet"/><title>How to Integrate MailChimp with your NodeJS app</title><meta content="B3ujwcUE6DMtRQA5EwXfaiJPL3B2VSBJgdm4uwK9_-c" name="google-site-verification"/><meta content="05E7D6DDD36EEABC07DE6FC6DCC313BA" name="msvalidate.01"/><meta content="Step by step guide on integrating Mailchimp with your Node.js app. Includes step-by-step guide and sample code for an easy to follow manual." name="description"/><meta content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/><link href="https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/" rel="canonical"/><meta content="en_US" property="og:locale"/><meta content="article" property="og:type"/><meta content="How to Integrate MailChimp with your NodeJS app" property="og:title"/><meta content="Step by step guide on integrating Mailchimp with your Node.js app. Includes step-by-step guide and sample code for an easy to follow manual." property="og:description"/><meta content="https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/" property="og:url"/><meta content="Matt Goldspink" property="og:site_name"/><meta content="https://www.facebook.com/mattgoldspink" property="article:publisher"/><meta content="express" property="article:tag"/><meta content="mailchimp" property="article:tag"/><meta content="node.js" property="article:tag"/><meta content="Node" property="article:section"/><meta content="2016-07-27T11:35:57+00:00" property="article:published_time"/><meta content="2019-01-13T21:33:23+00:00" property="article:modified_time"/><meta content="2019-01-13T21:33:23+00:00" property="og:updated_time"/><meta content="https://i2.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2016/07/node-js-mailchimp.jpg?fit=760%2C428&amp;ssl=1" property="og:image"/><meta content="https://i2.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2016/07/node-js-mailchimp.jpg?fit=760%2C428&amp;ssl=1" property="og:image:secure_url"/><meta content="760" property="og:image:width"/><meta content="428" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Step by step guide on integrating Mailchimp with your Node.js app. Includes step-by-step guide and sample code for an easy to follow manual." name="twitter:description"/><meta content="How to Integrate MailChimp with your NodeJS app" name="twitter:title"/><meta content="@mattgoldspink" name="twitter:site"/><meta content="https://i2.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2016/07/node-js-mailchimp.jpg?fit=760%2C428&amp;ssl=1" name="twitter:image"/><meta content="@mattgoldspink" name="twitter:creator"/> <script class="yoast-schema-graph yoast-schema-graph--main" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.mattgoldspink.co.uk/#website","url":"https://www.mattgoldspink.co.uk/","name":"Matt Goldspink","inLanguage":"en-US","description":"Salesforce Developer with Vlocity Inc","potentialAction":[{"@type":"SearchAction","target":"https://www.mattgoldspink.co.uk/?s={search_term_string}","query-input":"required name=search_term_string"}]},{"@type":"ImageObject","@id":"https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/#primaryimage","inLanguage":"en-US","url":"https://i2.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2016/07/node-js-mailchimp.jpg?fit=760%2C428&ssl=1","width":760,"height":428},{"@type":"WebPage","@id":"https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/#webpage","url":"https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/","name":"How to Integrate MailChimp with your NodeJS app","isPartOf":{"@id":"https://www.mattgoldspink.co.uk/#website"},"inLanguage":"en-US","primaryImageOfPage":{"@id":"https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/#primaryimage"},"datePublished":"2016-07-27T11:35:57+00:00","dateModified":"2019-01-13T21:33:23+00:00","author":{"@id":"https://www.mattgoldspink.co.uk/#/schema/person/bad00e381c25ed976c8107cf944f0071"},"description":"Step by step guide on integrating Mailchimp with your Node.js app. Includes step-by-step guide and sample code for an easy to follow manual.","potentialAction":[{"@type":"ReadAction","target":["https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/"]}]},{"@type":["Person"],"@id":"https://www.mattgoldspink.co.uk/#/schema/person/bad00e381c25ed976c8107cf944f0071","name":"Matt Goldspink","description":"I'm a web developer based in the UK. I'm currently UI Architect at Vlocity, Inc, developing UI's on the Salesforce platform using a mix of Web Components, Angular.js and Lightning.","sameAs":["https://twitter.com/mattgoldspink"]}]}</script> <link href="/feed.xml" rel="alternate" title="Matt Goldspink » Feed" type="application/rss+xml"/><link href="/comments/feed.xml" rel="alternate" title="Matt Goldspink » Comments Feed" type="application/rss+xml"/><link href="/integrate-mailchimp-nodejs-app/feed.xml" rel="alternate" title="Matt Goldspink » How to Integrate MailChimp with your NodeJS app Comments Feed" type="application/rss+xml"/> <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js" type="text/javascript"></script> <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js" type="text/javascript"></script> <meta content="WordPress 5.6.24" name="generator"/><link href="https://wp.me/p36j2A-4iL" rel="shortlink"/></head><body class="post-template-default single single-post postid-16539 single-format-standard"><div class="site" id="page"> <a class="skip-link screen-reader-text" href="#content">Skip to content</a><header class="site-header" id="masthead" role="banner"><div class="container"><div class="site-branding row text-center"><h1 class="site-title"><a href="/" rel="home">Matt Goldspink</a></h1><p class="site-description">Salesforce Developer with Vlocity Inc</p><div class="header-social-menu" role="navigation"> <a href="https://www.twitter.com/mattgoldspink" target="_blank" title="Twitter"><i class="fa fa-twitter"><span class="screen-reader-text">Twitter</span></i></a> <a href="https://www.linkedin.com/in/mattgoldspink" target="_blank" title="Linkedin"><i class="fa fa-linkedin"><span class="screen-reader-text">Linkedin</span></i></a> <a href="https://www.github.com/mattgoldspink" target="_blank" title="GitHub"><i class="fa fa-github"><span class="screen-reader-text">GitHub</span></i></a></div></div></div><div class="menu-wrapper"><div class="container test-menu"><nav class="main-navigation" id="site-navigation" role="navigation"><div class="menu"><ul class="nav-menu" id="primary-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-16573" id="menu-item-16573"><a href="/">Home</a></li></ul></div></nav><div class="menu-mobile"></div><div id="top-search"><div class="top-search-relative"><form action="/" class="search-form" method="get" role="search"> <label> <span class="screen-reader-text">Search for:</span> <input class="search-field" name="s" placeholder="Search …" type="search" value=""/> </label> <input class="search-submit" type="submit" value="Search"/></form> <i class="fa fa-search search-desktop"></i> <i class="fa fa-search search-toggle"></i></div></div><div class="show-search"><form action="/" class="search-form" method="get" role="search"> <label> <span class="screen-reader-text">Search for:</span> <input class="search-field" name="s" placeholder="Search …" type="search" value=""/> </label> <input class="search-submit" type="submit" value="Search"/></form></div></div></div></header><div class="site-content container" id="content"><div class="content-area col-md-9" id="primary"><main class="site-main" id="main" role="main"><article class="post-16539 post type-post status-publish format-standard has-post-thumbnail hentry category-node tag-express tag-mailchimp tag-node-js" id="post-16539"><header class="entry-header text-center"> <span class="cat-links"><i aria-hidden="true" class="fa fa-folder-open"></i><a href="/category/node/" rel="category tag">Node</a></span><h1 class="entry-title">How to Integrate MailChimp with your NodeJS app</h1><div class="entry-meta"> <span class="posted-on"> <a href="/integrate-mailchimp-nodejs-app/" rel="bookmark"><time class="entry-date published" datetime="2016-07-27T11:35:57+00:00">July 27, 2016</time><time class="updated" datetime="2019-01-13T21:33:23+00:00">January 13, 2019</time></a></span> | <span class="byline"> by <span class="author vcard"><a class="url fn n" href="/author/matt/">Matt Goldspink</a></span></span></div></header><div class="post-image"> <a href="/integrate-mailchimp-nodejs-app/" rel="bookmark"> <img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" height="428" loading="lazy" sizes="(max-width: 760px) 100vw, 760px" src="/wp-content/uploads/2016/07/node-js-mailchimp.jpg" srcset="/wp-content/uploads/2016/07/node-js-mailchimp-300x169.jpg 300w, /wp-content/uploads/2016/07/node-js-mailchimp-388x220.jpg 388w, /wp-content/uploads/2016/07/node-js-mailchimp-752x428.jpg 752w, /wp-content/uploads/2016/07/node-js-mailchimp.jpg 760w" width="760"/> </a></div><div class="entry-content"><p>How to Integrate MailChimp with your NodeJS app</p><p>This post was originally published on <a href="https://www.codementor.io/nodejs/tutorial/integrate-mailchimp-with-nodejs-app" target="_blank">Codementor.io</a></p><p><a href="https://mailchimp.com/">MailChimp</a> is a well-known email marketing SaaS product. With its generous free tier option, it’s seen as the perfect solution for many startups and small businesses who want to set up and build u their mailing lists.</p><p>But what many fail to notice is how rich it’s REST API is.</p><p>That’s why in this tutorial, I’d like to walk you through a few use<br/> cases for how you may want to integrate MailChimp into your own Node.JS application, focusing on:</p><ol><li>Adding new users to your own mailing list in MailChimp.</li><li>Allowing users to import an existing list of contacts from their MailChimp account into your application and sync them back.</li></ol><p>We’ll be using the following Node.js libraries:<br/> – <a href="https://expressjs.com/">Express</a> for our backend<br/> – <a href="https://visionmedia.github.io/superagent/">Superagent</a> to make REST requests to MailChimp<br/> – A few other small libraries for performing OAuth</p><h2>1 – Adding new users to MailChimp</h2><p>First let’s start by setting up a very simple project on the command line:</p><pre class="brush: bash; title: ; notranslate" title="">
+$ npm init // feel free to enter whatever for these
+$ npm install --save express body-parser superagent
+$ touch index.js
+</pre><p>This will install our core dependencies and create our launch file. Open <code>index.js</code> in your text editor of choice and paste the following:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var express = require(&amp;#039;express&amp;#039;);
+var bodyParser = require(&amp;#039;body-parser&amp;#039;);
+var app = express();
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: true}));
+
+app.get(&amp;#039;/&amp;#039;, function (req, res) {
+  res.send(&amp;#039;Hello World!&amp;#039;);
+});
+
+app.listen(3000, function () {
+  console.log(&amp;#039;Example app listening on port 3000!&amp;#039;);
+});
+</pre><p>Then on the command line type:</p><pre class="brush: bash; title: ; notranslate" title="">
+$ node index.js
+Example app listening on port 3000!
+</pre><p>If you go into your browser to <code>http://localhost:3000/</code>, you should see a simple page which says “Hello World!”. With that set up, we can now start integrating a bit deeper.</p><h3>Adding a signup form</h3><p>We’ll create a very simple HTML page in <code>views/signup.html</code> which takes the first name, last name, and email address:</p><pre class="brush: xml; title: ; notranslate" title="">
+&amp;lt;!doctype html&amp;gt;
+&amp;lt;html&amp;gt;
+    &amp;lt;head&amp;gt;
+        &amp;lt;title&amp;gt;Sign Up&amp;lt;/title&amp;gt;
+        &amp;lt;link href=&amp;quot;https://cdnjs.cloudflare.com/ajax/libs/spectre.css/0.1.25/spectre.min.css&amp;quot; rel=&amp;quot;stylesheet&amp;quot; crossorigin=&amp;quot;anonymous&amp;quot;&amp;gt;
+    &amp;lt;/head&amp;gt;
+    &amp;lt;body&amp;gt;
+        &amp;lt;form action=&amp;quot;/signup&amp;quot; method=&amp;quot;POST&amp;quot; class=&amp;quot;centered mt-10 ml-10 mr-10&amp;quot;&amp;gt;
+            &amp;lt;div class=&amp;quot;form-group&amp;quot;&amp;gt;
+                &amp;lt;label class=&amp;quot;form-label&amp;quot; for=&amp;quot;firstname&amp;quot;&amp;gt;First Name&amp;lt;/label&amp;gt;
+                &amp;lt;input class=&amp;quot;form-input&amp;quot; type=&amp;quot;text&amp;quot; name=&amp;quot;firstname&amp;quot; id=&amp;quot;firstname&amp;quot;/&amp;gt;
+            &amp;lt;/div&amp;gt;
+            &amp;lt;div class=&amp;quot;form-group&amp;quot;&amp;gt;
+                &amp;lt;label class=&amp;quot;form-label&amp;quot; for=&amp;quot;lastname&amp;quot;&amp;gt;Last Name&amp;lt;/label&amp;gt;
+                &amp;lt;input class=&amp;quot;form-input&amp;quot; type=&amp;quot;text&amp;quot; name=&amp;quot;lastname&amp;quot; id=&amp;quot;lastname&amp;quot;/&amp;gt;
+            &amp;lt;/div&amp;gt;
+            &amp;lt;div class=&amp;quot;form-group&amp;quot;&amp;gt;
+                &amp;lt;label class=&amp;quot;form-label&amp;quot; for=&amp;quot;email&amp;quot;&amp;gt;Email&amp;lt;/label&amp;gt;
+                &amp;lt;input class=&amp;quot;form-input&amp;quot; type=&amp;quot;text&amp;quot; name=&amp;quot;email&amp;quot; id=&amp;quot;email&amp;quot;/&amp;gt;
+            &amp;lt;/div&amp;gt;
+            &amp;lt;input type=&amp;quot;submit&amp;quot; class=&amp;quot;btn btn-primary&amp;quot; value=&amp;quot;Submit&amp;quot;/&amp;gt;
+        &amp;lt;/form&amp;gt;
+    &amp;lt;/body&amp;gt;
+&amp;lt;/html&amp;gt;
+</pre><p>In our <code>index.js</code> we need to serve up static files, so please add the following line:</p><pre class="brush: jscript; title: ; notranslate" title="">
+app.use(express.static(&amp;#039;views&amp;#039;));
+</pre><p>We also want to handle the form submission; so for now add the following to <code>index.js</code></p><pre class="brush: jscript; title: ; notranslate" title="">
+app.post(&amp;#039;/signup&amp;#039;, function (req, res) {
+  // save user details to your database.
+  res.send(&amp;#039;Signed Up!&amp;#039;);
+});
+</pre><p>Now when you re-run the app and signup, you should see the following:</p><p><img alt="Our Sign Up Page" src="/static/article-images/0dc2d14b4d877808068d5134.png" title="Sign up Page"/></p><h3>Saving our new user to MailChimp</h3><p>I’m going to assume you have a database somewhere to save this user to, so let’s skip straight to saving this user to a new list in MailChimp.</p><p>We’ll need the following information from MailChimp to make the calls:</p><ul><li><strong>Your API token</strong> – Log in to your MailChimp account and go to <code>Profile</code> in the top right. Then on the <code>Profile</code> page go to <code>Extras</code> -&gt; <code>API Keys</code>. Scroll down and if you don’t have any available then click <code>Create A Key</code>:<img alt="Screenshot withheld because it may contain account credentials." src="/static/withheld.svg" title="Generate MailChimp API Key"/></li><li><strong>Your Server Instance</strong> – This is also embedded in your API token. It is taken from the last characters after the <code>-</code>. For example my API token is <code>YOUR_MAILCHIMP_API_KEY-usX</code>, therefore my server instance is <code>us6</code>.</li><li><strong>The Unique List Id</strong> – this is for the list you want to add people to. For this, click on <code>Lists</code>, find your list, then on the right hand side click the dropdown arrow, then choose <code>Settings</code> and scroll down on this page to the bottom where you should see <code>Unique id for list &lt;your list name&gt;</code>:<img alt="Get List Unique ID" src="/static/article-images/f4970bbbd6b7599e28ceae06.gif" title="Get List Unique ID"/></li></ul><p>With all of these, we’re ready to make some REST calls! I personally prefer using a library called <strong><a href="https://visionmedia.github.io/superagent/">SuperAgent</a></strong> to make rest calls (we installed it with our initial <code>npm</code> modules).</p><p>At the top of our <code>index.js</code> load superagent:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var request = require(&amp;#039;superagent&amp;#039;);
+</pre><p>Then we’ll update our <code>signup</code> method:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var mailchimpInstance   = &amp;#039;us6&amp;#039;,
+    listUniqueId        = &amp;#039;b6a82d89f0&amp;#039;,
+    mailchimpApiKey     = &amp;#039;YOUR_MAILCHIMP_API_KEY-usX&amp;#039;;
+
+app.post(&amp;#039;/signup&amp;#039;, function (req, res) {
+    request
+        .post(&amp;#039;https://&amp;#039; + mailchimpInstance + &amp;#039;.api.mailchimp.com/3.0/lists/&amp;#039; + listUniqueId + &amp;#039;/members/&amp;#039;)
+        .set(&amp;#039;Content-Type&amp;#039;, &amp;#039;application/json;charset=utf-8&amp;#039;)
+        .set(&amp;#039;Authorization&amp;#039;, &amp;#039;Basic &amp;#039; + new Buffer(&amp;#039;any:&amp;#039; + mailchimpApiKey ).toString(&amp;#039;base64&amp;#039;))
+        .send({
+          &amp;#039;email_address&amp;#039;: req.body.email,
+          &amp;#039;status&amp;#039;: &amp;#039;subscribed&amp;#039;,
+          &amp;#039;merge_fields&amp;#039;: {
+            &amp;#039;FNAME&amp;#039;: req.body.firstName,
+            &amp;#039;LNAME&amp;#039;: req.body.lastName
+          }
+        })
+            .end(function(err, response) {
+              if (response.status &amp;lt; 300 || (response.status === 400 &amp;amp;&amp;amp; response.body.title === &amp;quot;Member Exists&amp;quot;)) {
+                res.send(&amp;#039;Signed Up!&amp;#039;);
+              } else {
+                res.send(&amp;#039;Sign Up Failed :(&amp;#039;);
+              }
+          });
+});
+</pre><p>Here we’ve added variables for our three important pieces of information: MailChimp instance, unique list ID, and our API key. Then in our <code>post</code> handler, we’re making a <code>POST</code> request to the MailChimp list management REST API. We set the following HTTP Headers:</p><ul><li><code>Content-Type</code> – to be JSON and utf-8 characters</li><li><code>Authorization</code> – we base64 encode our MailChimp API key and pass it as the Basic auth token.</li></ul><p>Next we send the data for the new contact we want to add, including:</p><ul><li>Their email address;</li><li>What we want their status to be on the mailing list. This can be one-off: <code>subscribed</code>, <code>unsubscribed</code>, <code>pending</code>, and <code>cleaned</code>; and</li><li>The values we want to set for the <code>merge_fields</code> on this list. Merge fields allow you to add extra data to a contact in a mailing list. For example you could store phone numbers, dates of births, company names, etc. In this example we’ll just add the first name and last name</li></ul><p>Finally we listen for the response by registering an <code>end</code> handler. In here we check for two states initially. If the status is less than 300 it means the user was successfully added, or if we get back a HTTP status 400 but the title in the response says <code>Member Exists</code>, then the email address is already in this list. In both cases we can report back to the user that they have successfully signed up. If we get any other status code then something went wrong. In this situation, you’d likely want to let the user try again or raise an alert to yourself and manually fix it.</p><p><img alt="Testing Sign Up" src="/static/article-images/a996ec62b980f9addd55abaa.gif" title="Testing Sign Up"/></p><p>And if we go check out our MailChimp list, we should see one new member:</p><p><img alt="New Member Added To MailChimp" src="/static/article-images/ddd85db9624ee571c7457cb3.png" title="New Member Added To MailChimp"/></p><h2>2 – Letting your users integrate with their MailChimp account</h2><p>Now we’re adding our own users, wouldn’t it be awesome to let our users integrate our app with their MailChimp account? Some common use cases are:</p><ul><li>Perhaps you want to offer mailing list functionality without writing it yourselfâ€”for example if you’re writing a CRM, shopping platform, or a blogging service;</li><li>Import contacts to pre-fill your users contact list; or to</li><li>Create and Send campaign emails on their behalf from within your app.</li></ul><p>In our example, we take a quick look at how we could import all the contacts from an existing Mailing List in MailChimp into our own data store. We’ll do this in 3 stages:</p><ol><li>We’ll use OAuth and let the user grant us access to their MailChimp account</li><li>With that authentication granted we’ll grab the available Lists and pick which one they want to sync the members from</li><li>We’ll grab all the members and store them!</li></ol><p>So let’s get cracking!</p><h3>Using OAuth to get access to the users account</h3><p>In order to access another user’s account on MailChimp, we need to register ourselves as an App on the platform:</p><ul><li>Log in to your MailChimp account and go to <code>Profile</code> on the top right. Then on the <code>Profile</code> page, go to <code>Extras</code> -&gt; <code>Registered apps</code>. Click <code>Register An App</code>. You’ll then be presented with a form to fill in the details of your app:</li></ul><p><img alt="enter image description here" src="/static/article-images/1b8945281fbef62fac53199c.gif" title="enter image title here"/></p><p>For the most part you can set these values to whatever makes sense. The really important one though is <code>Redirect URI</code>. This is the url in our application where MailChimp will redirect users once they’ve been authenticated. Since we’re going to run this on our local machine for now, we need to set this to:</p><p><code>http://127.0.0.1:3000/mailchimp/auth/callback</code></p><p><img alt="enter image description here" src="/static/article-images/d1fbfd6b85c0a076803a5858.png" title="enter image title here"/></p><p>Once you’ve clicked <code>Create App</code> you’ll be told your app is created. On this page, scroll down and you’ll find two very important pieces of information:</p><ul><li><code>Client ID</code></li><li><code>Client Secret</code></li></ul><p><img alt="enter image description here" src="/static/article-images/ab96efda42a3ae72c1c72a23.png" title="enter image title here"/></p><p>Now let’s create a simple page in our <code>views</code> directory which will trigger our flow called <code>integrated-mailchimp.html</code>:</p><pre class="brush: xml; title: ; notranslate" title="">
+&amp;lt;!doctype html&amp;gt;
+&amp;lt;html&amp;gt;
+    &amp;lt;head&amp;gt;
+        &amp;lt;title&amp;gt;Integrate MailChimp&amp;lt;/title&amp;gt;
+        &amp;lt;link href=&amp;quot;https://cdnjs.cloudflare.com/ajax/libs/spectre.css/0.1.25/spectre.min.css&amp;quot; rel=&amp;quot;stylesheet&amp;quot; crossorigin=&amp;quot;anonymous&amp;quot;&amp;gt;
+    &amp;lt;/head&amp;gt;
+    &amp;lt;body&amp;gt;
+        &amp;lt;a class=&amp;quot;btn btn-primary&amp;quot; href=&amp;quot;/mailchimp/auth/authorize&amp;quot;&amp;gt;Connect with MailChimp&amp;lt;/a&amp;gt;
+    &amp;lt;/body&amp;gt;
+&amp;lt;/html&amp;gt;
+</pre><p>Next we need to hook up an <code>express</code> handler to process the call to <code>/mailchimp/auth/authorize</code>:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var querystring = require(&amp;#039;querystring&amp;#039;);
+var mailchimpClientId = &amp;#039;xxxxxxxxxxxxxxxx&amp;#039;;
+
+app.get(&amp;#039;/mailchimp/auth/authorize&amp;#039;, function(req, res) {
+  res.redirect(&amp;#039;https://login.mailchimp.com/oauth2/authorize?&amp;#039; +
+            querystring.stringify({
+                &amp;#039;response_type&amp;#039;: &amp;#039;code&amp;#039;,
+                &amp;#039;client_id&amp;#039;: mailchimpClientId,
+                &amp;#039;redirect_uri&amp;#039;: &amp;#039;http://127.0.0.1:3000/mailchimp/auth/callback&amp;#039;
+            }));
+});
+</pre><p>Insert your MailChimp Client ID from earlier and then restart your server and hit our new page: <code>http://localhost:3000/integrate-mailchimp.html</code>:</p><p><img alt="enter image description here" src="/static/article-images/d48340dba052aa6502101819.gif" title="enter image title here"/></p><p>If you try it out, you should see that when you click the button you’re asked to log into MailChimp. Then afterwards you’re returned to a page on your local machine â€”this is perfect. Now we need to handle the OAuth callback from MailChimp.</p><p>The OAuth callback needs to do the following:</p><ul><li>Request an <code>access_token</code> for the user. This is needed to make all future requests for this user</li><li>Request for the OAuth <code>metadata</code> for the use. This provides information about which API Endpoint we need to talk to for this user</li><li>Save the above information for the user for future interactions with MailChimp</li></ul><p>Let’s see the code for this:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var mailchimpSecretKey = &amp;#039;xxxxxxxxxxxxxxxxxxxx&amp;#039;;
+var dataStore = require(&amp;#039;./dataStore.js&amp;#039;);
+
+app.get(&amp;#039;/mailchimp/auth/callback&amp;#039;, function(req, res) {
+  request.post(&amp;#039;https://login.mailchimp.com/oauth2/token&amp;#039;)
+         .send(querystring.stringify({
+            &amp;#039;grant_type&amp;#039;: &amp;#039;authorization_code&amp;#039;,
+            &amp;#039;client_id&amp;#039;: mailchimpClientId,
+            &amp;#039;client_secret&amp;#039;: mailchimpSecretKey,
+            &amp;#039;redirect_uri&amp;#039;: &amp;#039;http://127.0.0.1:3000/mailchimp/auth/callback&amp;#039;,
+            &amp;#039;code&amp;#039;: req.query.code
+          }))
+            .end((err, result) =&amp;gt; {
+                if (err) {
+                    res.send(&amp;#039;An unexpected error occured while trying to perform MailChimp oAuth&amp;#039;);
+                } else {
+                  // we need to get the metadata for the user
+                  request.get(&amp;#039;https://login.mailchimp.com/oauth2/metadata&amp;#039;)
+                    .set(&amp;#039;Accept&amp;#039;, &amp;#039;application/json&amp;#039;)
+                    .set(&amp;#039;Authorization&amp;#039;, &amp;#039;OAuth &amp;#039; + result.body.access_token)
+                        .end((err, metaResult) =&amp;gt; {
+                            if (err) {
+                                res.send(&amp;#039;An unexpected error occured while trying to get MailChimp meta oAuth&amp;#039;);
+                            } else {
+                                // save the result.body.access_token
+                                // save the metadata in metaResult.body
+                                // against the current user
+                                var mailchimpConf = metaResult;
+                                mailchimpConf.access_token = result.body.access_token;
+                                dataStore.saveMailChimpForUser(mailchimpConf.login.email, metaResult);
+                                res.redirect(&amp;#039;/pick-a-list.html?email=&amp;#039; + mailchimpConf.login.email)
+                            }
+                        });
+                }
+            });
+});
+</pre><p>To remind ourselves, the above handler will get called after the user has logged into MailChimp for us, and we’re given a temporary <code>code</code> with which we can request the long-lived <code>access_token</code>. Once we get the <code>access_token</code>, we immediately make a second REST call to get our user’s <code>metadata</code>. The <code>metadata</code> returned looks like:</p><p>{<br/> "dc": "us6",<br/> "role": "owner",<br/> "accountname": "mattgoldspink",<br/> "user_id": 15048915,<br/> "login": {<br/> "email": "mattgoldspink1@gmail.com",<br/> "avatar": null,<br/> "login_id": 15048915,<br/> "login_name": "mattgoldspink",<br/> "login_email": "mattgoldspink1@gmail.com"<br/> },<br/> "login_url": "https://login.mailchimp.com",<br/> "api_endpoint": "https://us6.api.mailchimp.com"<br/> }</p><p>In the above JSON response, the most important piece of information is the <code>api_endpoint</code>. All future REST requests for this user to MailChimp must be made to this server.</p><p>For simplicity, I’ve created a very simple in memory <code>dataStore.js</code> file which looks like:</p><pre class="brush: jscript; title: ; notranslate" title="">
+var simpleInMemoryDataStore = {
+    mailchimpConf: {}
+};
+
+module.exports = {
+    saveMailChimpForUser: function(email, mailchimpConf) {
+        simpleInMemoryDataStore.mailchimpConf[email] = mailchimpConf;
+    },
+    getMailChimpForUser: function(email) {
+        return simpleInMemoryDataStore.mailchimpConf[email];
+    }
+};
+</pre><p>I shall leave the real exercise of saving this information and the <code>access_token</code> as an exercise for the reader since everyone’s data storage solution is different.</p><h3>Getting the user’s lists</h3><p>Now we can start building a simple UI which lets the user select their List and then imports the Members. After connecting to MailChimp, we redirect the user to the <code>pick-a-list.html</code> page.</p><p>Let’s write this page:</p><pre class="brush: xml; title: ; notranslate" title="">
+&amp;lt;!doctype html&amp;gt;
+&amp;lt;html&amp;gt;
+    &amp;lt;head&amp;gt;
+        &amp;lt;title&amp;gt;Pick A List From MailChimp&amp;lt;/title&amp;gt;
+        &amp;lt;link href=&amp;quot;https://cdnjs.cloudflare.com/ajax/libs/spectre.css/0.1.25/spectre.min.css&amp;quot; rel=&amp;quot;stylesheet&amp;quot; crossorigin=&amp;quot;anonymous&amp;quot;&amp;gt;
+    &amp;lt;/head&amp;gt;
+    &amp;lt;body&amp;gt;
+        &amp;lt;h1&amp;gt;Pick a List&amp;lt;/h1&amp;gt;
+        &amp;lt;p&amp;gt;Choose which list to sync your Members from:
+            &amp;lt;select id=&amp;quot;lists&amp;quot;&amp;gt;
+                &amp;lt;option value=&amp;quot;null&amp;quot;&amp;gt;&amp;lt;/option&amp;gt;
+            &amp;lt;/select&amp;gt;
+        &amp;lt;/p&amp;gt;
+        &amp;lt;script src=&amp;quot;https://code.jquery.com/jquery-2.2.4.min.js&amp;quot;&amp;gt;&amp;lt;/script&amp;gt;
+        &amp;lt;script&amp;gt;
+            $(function() {
+                var queryParams = new URLSearchParams(location.search.slice(1));
+                var mailingListSelect = $(&amp;#039;#lists&amp;#039;);
+                // 1. make AJAX call for the list of Lists
+                $.get(&amp;#039;/mailchimp/lists?email=&amp;#039; + queryParams.get(&amp;#039;email&amp;#039;), function(data) {
+                    // 2. insert lists into DOM
+                   data.forEach(function(mailchimpList) {
+                        mailingListSelect.append(&amp;#039;&amp;lt;option value=&amp;quot;&amp;#039; + mailchimpList.id + &amp;#039;&amp;quot;&amp;gt;&amp;#039;+ mailchimpList.name + &amp;#039;(&amp;#039; + mailchimpList.stats.member_count  + &amp;#039; Members)&amp;#039; + &amp;#039;&amp;lt;/option&amp;gt;&amp;#039;);
+                    });
+                });
+            });
+        &amp;lt;/script&amp;gt;
+    &amp;lt;/body&amp;gt;
+&amp;lt;/html&amp;gt;
+</pre><p>I’ve kept the logic very simple here. When the page loads we get the <code>email</code> address from the url using <code>URLSearchParams</code>. Then we simply perform an ajax request to our backend to get all the mailing lists for the current user. Once that returns, we add them as <code>&lt;option&gt;</code>‘s into our <code>select</code>.</p><p>The backend service that powers this looks like:</p><pre class="brush: jscript; title: ; notranslate" title="">
+app.get(&amp;#039;/mailchimp/lists&amp;#039;, function(req, res) {
+  var mailchimpConf = dataStore.getMailChimpForUser(req.query.email);
+  request.get(mailchimpConf.api_endpoint + &amp;#039;/3.0/lists&amp;#039;)
+                .set(&amp;#039;Accept&amp;#039;, &amp;#039;application/json&amp;#039;)
+                .set(&amp;#039;Authorization&amp;#039;, &amp;#039;OAuth &amp;#039; + mailchimpConf.access_token)
+                    .end((err, result) =&amp;gt; {
+                        if (err) {
+                            res.status(500).json(err);
+                        } else {
+                            res.json(result.body.lists);
+                        }
+                    });
+});
+</pre><p>We simply retrieve the MailChimp configuration for the user from our <code>dataStore</code> and make a REST request to MailChimp’s list API. Notice that we construct the MailChimp REST API using the <code>api_endpoint</code> we stored for the user. We also have to pass the OAuth <code>access_token</code> for the user in order to authenticate to their account.</p><p>If you restart your server and re-authenticate with MailChimp, you should now see the <code>select</code> list in the page populated with your mailing lists!</p><p><img alt="enter image description here" src="/static/article-images/102f59938f38c75017ffbed8.png" title="enter image title here"/></p><h3>Getting a list’s members</h3><p>Now that we have all the user’s Mailing Lists when they choose one, we should go retrieve all the contacts in that list so that we can:</p><ul><li>display them in the UI</li><li>sync them to our database for the user.</li></ul><p>First, on our client side, we’ll update our <code>pick-a-list.html</code> page by adding:</p><ul><li>a simple HTML table to show the members</li><li>and a jQuery handler to listen to the selection change:</li></ul><pre class="brush: xml; title: ; notranslate" title="">
+        &amp;lt;h2&amp;gt;Members&amp;lt;/h2&amp;gt;
+        &amp;lt;table id=&amp;quot;members&amp;quot; class=&amp;quot;table&amp;quot;&amp;gt;
+            &amp;lt;thead&amp;gt;
+                &amp;lt;th&amp;gt;Email&amp;lt;/th&amp;gt;
+                &amp;lt;th&amp;gt;First Name&amp;lt;/th&amp;gt;
+                &amp;lt;th&amp;gt;Last Name&amp;lt;/th&amp;gt;
+            &amp;lt;/thead&amp;gt;
+            &amp;lt;tbody&amp;gt;
+            &amp;lt;/tbody&amp;gt;
+        &amp;lt;/table&amp;gt;
+        &amp;lt;script src=&amp;quot;https://code.jquery.com/jquery-2.2.4.min.js&amp;quot;&amp;gt;&amp;lt;/script&amp;gt;
+        &amp;lt;script&amp;gt;
+            $(function() {
+                var queryParams = new URLSearchParams(location.search.slice(1));
+                var mailingListSelect = $(&amp;#039;#lists&amp;#039;);
+                // 1. make AJAX call for the list of Lists
+                $.get(&amp;#039;/mailchimp/lists?email=&amp;#039; + queryParams.get(&amp;#039;email&amp;#039;),
+                    // code from previous step
+                );
+
+                mailingListSelect.change(function() {
+                    // 3. when an option is select then download the list of members
+                    $.get(&amp;#039;/mailchimp/list/members/&amp;#039; + mailingListSelect.val() + &amp;#039;?email=&amp;#039; + queryParams.get(&amp;#039;email&amp;#039;) , function(data) {
+                        var tbodyEl = $(&amp;#039;#members tbody&amp;#039;);
+                        tbodyEl.html(&amp;#039;&amp;#039;);
+                        data.forEach(function(member) {
+                            tbodyEl.append(&amp;#039;&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;&amp;#039; + member.email_address + &amp;#039;&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;#039; + member.merge_fields.FNAME + &amp;#039;&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;#039; + member.merge_fields.LNAME + &amp;#039;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;&amp;#039;);
+                        });
+                    });
+                });
+            });
+        &amp;lt;/script&amp;gt;
+</pre><p>So here we added a new part to the page which includes a simple html table to render our members. Then we added our <code>change</code> handler which makes an Ajax request to our backend to get the lists members. On responding, we simply clear the body of the table and add our new members.</p><p>Let’s take a look at our backend service for this:</p><pre class="brush: jscript; title: ; notranslate" title="">
+app.get(&amp;#039;/mailchimp/list/members/:id&amp;#039;, function(req, res) {
+  var mailchimpConf = dataStore.getMailChimpForUser(req.query.email);
+  request.get(mailchimpConf.api_endpoint + &amp;#039;/3.0/lists/&amp;#039; + req.params.id + &amp;#039;/members&amp;#039;)
+                .set(&amp;#039;Accept&amp;#039;, &amp;#039;application/json&amp;#039;)
+                .set(&amp;#039;Authorization&amp;#039;, &amp;#039;OAuth &amp;#039; + mailchimpConf.access_token)
+                    .end((err, result) =&amp;gt; {
+                        if (err) {
+                            res.status(500).json(err);
+                        } else {
+                            res.json(result.body.members);
+                        }
+                    });
+});
+</pre><p>If you compare this to our earlier call to get the lists, you’ll see it’s almost identical. In fact all future API calls to MailChimp now become very simple!</p><p>If you restart your server and try this, then you’ll see the table will now populate once you select a mailing list:</p><p><img alt="enter image description here" src="/static/article-images/bf01317e69525a1cf9945702.gif" title="enter image title here"/></p><h2>3. Where to go from here?</h2><p>Now that you have the list of members, you can easily save them to your data store. Each member has an ID which is used to look it up in MailChimp. Therefore if you wanted to sync back changes to that user in MailChimp, you’d simply make an HTTP <code>PATCH</code> call to the members’ endpoint. And in the request body, add these changes:</p><pre class="brush: jscript; title: ; notranslate" title="">
+request.patch(mailchimpConf.api_endpoint + &amp;#039;/3.0/lists/&amp;#039; + req.params.id + &amp;#039;/members/&amp;#039; + req.params.memberId)
+                .set(&amp;#039;Accept&amp;#039;, &amp;#039;application/json&amp;#039;)
+                .set(&amp;#039;Authorization&amp;#039;, &amp;#039;OAuth &amp;#039; + mailchimpConf.access_token)
+                .send({&amp;quot;merge_fields&amp;quot;:{&amp;quot;FNAME&amp;quot;:&amp;quot;new&amp;quot;,&amp;quot;LNAME&amp;quot;:&amp;quot;name&amp;quot;})
+                  .end(...)
+</pre><p>The MailChimp REST API is extremely rich and supports viewing and editing all sorts of data, including:</p><ul><li>Adding notes to mailing list members.</li><li>Create new campaigns.</li><li>Create and view mail templates.</li><li>Display reports.</li><li>Even manage e-commerce stores.</li></ul><p>Checkout their API documentation for all the available endpoints you can interact with:</p><ul><li><a href="http://developer.mailchimp.com/documentation/mailchimp/reference/overview/">http://developer.mailchimp.com/documentation/mailchimp/reference/overview/</a></li></ul><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a class="share-twitter sd-button share-icon no-text" data-shared="sharing-twitter-16539" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Fintegrate-mailchimp-nodejs-app%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on Twitter"><span></span><span class="sharing-screen-reader-text">Click to share on Twitter (Opens in new window)</span></a></li><li class="share-linkedin"><a class="share-linkedin sd-button share-icon no-text" data-shared="sharing-linkedin-16539" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Fintegrate-mailchimp-nodejs-app%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on LinkedIn"><span></span><span class="sharing-screen-reader-text">Click to share on LinkedIn (Opens in new window)</span></a></li><li class="share-reddit"><a class="share-reddit sd-button share-icon no-text" data-shared="" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Fintegrate-mailchimp-nodejs-app%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on Reddit"><span></span><span class="sharing-screen-reader-text">Click to share on Reddit (Opens in new window)</span></a></li><li class="share-email"><a class="share-email sd-button share-icon no-text" data-shared="" href="mailto:?body=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Fintegrate-mailchimp-nodejs-app%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to email this to a friend"><span></span><span class="sharing-screen-reader-text">Click to email this to a friend (Opens in new window)</span></a></li><li class="share-end"></li></ul></div></div></div></div><footer class="entry-footer"> <span class="tags-links"><i aria-hidden="true" class="fa fa-tags"></i> <a href="/tag/express/" rel="tag">express</a>, <a href="/tag/mailchimp/" rel="tag">mailchimp</a>, <a href="/tag/node-js/" rel="tag">node.js</a></span></footer></article><nav aria-label="Posts" class="navigation post-navigation" role="navigation"><h2 class="screen-reader-text">Post navigation</h2><div class="nav-links"><div class="nav-previous"><a href="/parse-dashboard-heroku-3-steps/" rel="prev"> <span aria-hidden="true" class="meta-nav">Previous</span> <span class="post-title">Parse Dashboard on Heroku in 3 steps</span> </a></div><div class="nav-next"><a href="/node-js-best-practices/" rel="next"> <span aria-hidden="true" class="meta-nav">Next</span> <span class="post-title">Node.js Best Practices</span> </a></div></div></nav><div class="author-info"><div class="author-avatar"></div><div class="author-description"><h2 class="author-title"><span class="author-heading">Author:</span> Matt Goldspink</h2><p class="author-bio"> I'm a web developer based in the UK. I'm currently UI Architect at Vlocity, Inc, developing UI's on the Salesforce platform using a mix of Web Components, Angular.js and Lightning. <a class="author-link" href="/author/matt/" rel="author"> View all posts by Matt Goldspink </a></p></div></div><div class="comments-area" id="comments"> <input id="comment_parent" name="comment_parent" type="hidden" value=""/><p class="akismet_comment_form_privacy_notice">This site uses Akismet to reduce spam. <a href="https://akismet.com/privacy/" rel="nofollow noopener" target="_blank">Learn how your comment data is processed</a>.</p></div></main></div><aside class="widget-area col-md-3" id="secondary" role="complementary"><section class="widget widget_recent_entries" id="recent-posts-5"><h2 class="widget-title">Recent Posts</h2><ul><li> <a href="/salesforceway-podcast-interview-locker-service/">SalesforceWay Podcast Interview – Locker Service</a></li><li> <a href="/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a></li><li> <a href="/testing-lightning-web-components/">Testing Lightning Web Components</a></li><li> <a href="/two-way-binding-lightning-web-components/">Two Way Binding in Lightning Web Components</a></li><li> <a href="/getting-started-with-lightning-web-components/">Getting Started with Lightning Web Components</a></li></ul></section><section class="widget widget_archive" id="archives-4"><h2 class="widget-title">Archives</h2><ul><li><a href="/2019/11/">November 2019</a></li><li><a href="/2019/02/">February 2019</a></li><li><a href="/2019/01/">January 2019</a></li><li><a href="/2016/08/">August 2016</a></li><li><a href="/2016/07/">July 2016</a></li><li><a href="/2016/04/">April 2016</a></li><li><a href="/2016/02/">February 2016</a></li><li><a href="/2015/12/">December 2015</a></li><li><a href="/2015/09/">September 2015</a></li><li><a href="/2015/08/">August 2015</a></li><li><a href="/2014/01/">January 2014</a></li><li><a href="/2013/07/">July 2013</a></li><li><a href="/2013/03/">March 2013</a></li><li><a href="/2013/02/">February 2013</a></li><li><a href="/2013/01/">January 2013</a></li><li><a href="/2011/05/">May 2011</a></li><li><a href="/2010/08/">August 2010</a></li><li><a href="/2010/07/">July 2010</a></li><li><a href="/2010/06/">June 2010</a></li><li><a href="/2010/05/">May 2010</a></li><li><a href="/2009/03/">March 2009</a></li><li><a href="/2006/01/">January 2006</a></li></ul></section></aside></div></div><footer class="site-footer container-fluid text-center" id="colophon" role="contentinfo"><div class="row"><div class="site-info"> <a href="https://wordpress.org/">Proudly powered by WordPress</a> <span class="sep"> | </span> Theme: ajaira by <a href="http://mrakib.me/" rel="designer">rakib</a>.</div></div></footer> <script id="syntaxhighlighter-core-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shCore.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-bash-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushBash.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-jscript-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushJScript.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-xml-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushXml.js" type="text/javascript"></script> <script type="text/javascript">(function(){
+		var corecss = document.createElement('link');
+		var themecss = document.createElement('link');
+		var corecssurl = "/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shCore.css?ver=3.0.9b";
+		if ( corecss.setAttribute ) {
+				corecss.setAttribute( "rel", "stylesheet" );
+				corecss.setAttribute( "type", "text/css" );
+				corecss.setAttribute( "href", corecssurl );
+		} else {
+				corecss.rel = "stylesheet";
+				corecss.href = corecssurl;
+		}
+		document.head.appendChild( corecss );
+		var themecssurl = "/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shThemeRDark.css?ver=3.0.9b";
+		if ( themecss.setAttribute ) {
+				themecss.setAttribute( "rel", "stylesheet" );
+				themecss.setAttribute( "type", "text/css" );
+				themecss.setAttribute( "href", themecssurl );
+		} else {
+				themecss.rel = "stylesheet";
+				themecss.href = themecssurl;
+		}
+		document.head.appendChild( themecss );
+	})();
+	SyntaxHighlighter.config.strings.expandSource = '+ expand source';
+	SyntaxHighlighter.config.strings.help = '?';
+	SyntaxHighlighter.config.strings.alert = 'SyntaxHighlighter\n\n';
+	SyntaxHighlighter.config.strings.noBrush = 'Can\'t find brush for: ';
+	SyntaxHighlighter.config.strings.brushNotHtmlScript = 'Brush wasn\'t configured for html-script option: ';
+	SyntaxHighlighter.defaults['pad-line-numbers'] = false;
+	SyntaxHighlighter.all();
+
+	// Infinite scroll support
+	if ( typeof( jQuery ) !== 'undefined' ) {
+		jQuery( function( $ ) {
+			$( document.body ).on( 'post-load', function() {
+				SyntaxHighlighter.highlight();
+			} );
+		} );
+	}</script> <script id="ajaira-bootstrap-js-js" src="/wp-content/themes/ajaira/js/bootstrap.min.js" type="text/javascript"></script> <script id="ajaira-plugins-js" src="/wp-content/themes/ajaira/js/plugins.js" type="text/javascript"></script> <script id="ajaira-js" src="/wp-content/themes/ajaira/js/ajaira.js" type="text/javascript"></script> <script id="ajaira-skip-link-focus-fix-js" src="/wp-content/themes/ajaira/js/skip-link-focus-fix.js" type="text/javascript"></script> <div id="likes-other-gravatars"><div class="likes-text"><span>%d</span> bloggers like this:</div><ul class="wpl-avatars sd-like-gravatars"></ul></div> <!--[if IE]> <script type="text/javascript">if ( 0 === window.location.hash.indexOf( '#comment-' ) ) {
+				// window.location.reload() doesn't respect the Hash in IE
+				window.location.hash = window.location.hash;
+			}</script> <![endif]--> </body></html>
+<!-- Dynamic page generated in 0.322 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2026-12-02 16:13:45 -->
+<!-- Compression = gzip -->

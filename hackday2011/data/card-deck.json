@@ -1,0 +1,484 @@
+{
+    "cards" : [
+        {
+            "borough" : "Barking & Dagenham",
+            "stats": {
+                "all-recorded-offences" : 113,
+                "burglary" : 14,
+                "criminal-damage" : 15,
+                "drugs" : 6,
+                "fraud-or-forgery" : 7,
+                "other-notifiable-offences" : 2,
+                "robbery" : 5,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 32,
+                "violence-against-the-person" : 30 
+            } 
+        },
+        {
+            "borough" : "Barnet",
+            "stats": {
+                "all-recorded-offences" : 77,
+                "burglary" : 12,
+                "criminal-damage" : 8,
+                "drugs" : 5,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 1,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 29,
+                "violence-against-the-person" : 14 
+            } 
+        },
+        {
+            "borough" : "Bexley",
+            "stats": {
+                "all-recorded-offences" : 68,
+                "burglary" : 9,
+                "criminal-damage" : 11,
+                "drugs" : 4,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 1,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 22,
+                "violence-against-the-person" : 17 
+            } 
+        },
+        {
+            "borough" : "Brent",
+            "stats": {
+                "all-recorded-offences" : 114,
+                "burglary" : 15,
+                "criminal-damage" : 11,
+                "drugs" : 12,
+                "fraud-or-forgery" : 6,
+                "other-notifiable-offences" : 1,
+                "robbery" : 7,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 33,
+                "violence-against-the-person" : 27 
+            } 
+        },
+        {
+            "borough" : "Bromley",
+            "stats": {
+                "all-recorded-offences" : 77,
+                "burglary" : 12,
+                "criminal-damage" : 11,
+                "drugs" : 4,
+                "fraud-or-forgery" : 5,
+                "other-notifiable-offences" : 1,
+                "robbery" : 2,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 25,
+                "violence-against-the-person" : 17 
+            } 
+        },
+        {
+            "borough" : "Camden",
+            "stats": {
+                "all-recorded-offences" : 146,
+                "burglary" : 14,
+                "criminal-damage" : 11,
+                "drugs" : 14,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 70,
+                "violence-against-the-person" : 25 
+            } 
+        },
+        {
+            "borough" : "Croydon",
+            "stats": {
+                "all-recorded-offences" : 97,
+                "burglary" : 12,
+                "criminal-damage" : 13,
+                "drugs" : 7,
+                "fraud-or-forgery" : 5,
+                "other-notifiable-offences" : 1,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 31,
+                "violence-against-the-person" : 21 
+            } 
+        },
+        {
+            "borough" : "Ealing",
+            "stats": {
+                "all-recorded-offences" : 106,
+                "burglary" : 12,
+                "criminal-damage" : 11,
+                "drugs" : 8,
+                "fraud-or-forgery" : 8,
+                "other-notifiable-offences" : 1,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 34,
+                "violence-against-the-person" : 25 
+            } 
+        },
+        {
+            "borough" : "Enfield",
+            "stats": {
+                "all-recorded-offences" : 84,
+                "burglary" : 14,
+                "criminal-damage" : 12,
+                "drugs" : 6,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 1,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 26,
+                "violence-against-the-person" : 16 
+            } 
+        },
+        {
+            "borough" : "Greenwich",
+            "stats": {
+                "all-recorded-offences" : 113,
+                "burglary" : 13,
+                "criminal-damage" : 16,
+                "drugs" : 6,
+                "fraud-or-forgery" : 5,
+                "other-notifiable-offences" : 2,
+                "robbery" : 4,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 38,
+                "violence-against-the-person" : 27 
+            } 
+        },
+        {
+            "borough" : "Hackney",
+            "stats": {
+                "all-recorded-offences" : 133,
+                "burglary" : 12,
+                "criminal-damage" : 11,
+                "drugs" : 16,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 5,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 50,
+                "violence-against-the-person" : 31 
+            } 
+        },
+        {
+            "borough" : "Hammersmith & Fulham",
+            "stats": {
+                "all-recorded-offences" : 135,
+                "burglary" : 11,
+                "criminal-damage" : 12,
+                "drugs" : 11,
+                "fraud-or-forgery" : 5,
+                "other-notifiable-offences" : 2,
+                "robbery" : 4,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 61,
+                "violence-against-the-person" : 28 
+            } 
+        },
+        {
+            "borough" : "Haringey",
+            "stats": {
+                "all-recorded-offences" : 114,
+                "burglary" : 16,
+                "criminal-damage" : 13,
+                "drugs" : 9,
+                "fraud-or-forgery" : 6,
+                "other-notifiable-offences" : 1,
+                "robbery" : 5,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 40,
+                "violence-against-the-person" : 23 
+            } 
+        },
+        {
+            "borough" : "Harrow",
+            "stats": {
+                "all-recorded-offences" : 67,
+                "burglary" : 10,
+                "criminal-damage" : 8,
+                "drugs" : 4,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 1,
+                "robbery" : 2,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 22,
+                "violence-against-the-person" : 15 
+            } 
+        },
+        {
+            "borough" : "Havering",
+            "stats": {
+                "all-recorded-offences" : 73,
+                "burglary" : 12,
+                "criminal-damage" : 10,
+                "drugs" : 4,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 1,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 27,
+                "violence-against-the-person" : 14 
+            } 
+        },
+        {
+            "borough" : "Hillingdon",
+            "stats": {
+                "all-recorded-offences" : 92,
+                "burglary" : 12,
+                "criminal-damage" : 12,
+                "drugs" : 6,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 1,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 30,
+                "violence-against-the-person" : 22 
+            } 
+        },
+        {
+            "borough" : "Hounslow",
+            "stats": {
+                "all-recorded-offences" : 99,
+                "burglary" : 12,
+                "criminal-damage" : 12,
+                "drugs" : 8,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 33,
+                "violence-against-the-person" : 24 
+            } 
+        },
+        {
+            "borough" : "Islington",
+            "stats": {
+                "all-recorded-offences" : 148,
+                "burglary" : 15,
+                "criminal-damage" : 13,
+                "drugs" : 12,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 65,
+                "violence-against-the-person" : 30 
+            } 
+        },
+        {
+            "borough" : "Kensington & Chelsea",
+            "stats": {
+                "all-recorded-offences" : 123,
+                "burglary" : 9,
+                "criminal-damage" : 7,
+                "drugs" : 13,
+                "fraud-or-forgery" : 6,
+                "other-notifiable-offences" : 1,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 65,
+                "violence-against-the-person" : 18 
+            } 
+        },
+        {
+            "borough" : "Kingston upon Thames",
+            "stats": {
+                "all-recorded-offences" : 66,
+                "burglary" : 7,
+                "criminal-damage" : 8,
+                "drugs" : 3,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 2,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 28,
+                "violence-against-the-person" : 14 
+            } 
+        },
+        {
+            "borough" : "Lambeth",
+            "stats": {
+                "all-recorded-offences" : 125,
+                "burglary" : 13,
+                "criminal-damage" : 13,
+                "drugs" : 12,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 9,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 44,
+                "violence-against-the-person" : 28 
+            } 
+        },
+        {
+            "borough" : "Lewisham",
+            "stats": {
+                "all-recorded-offences" : 112,
+                "burglary" : 11,
+                "criminal-damage" : 14,
+                "drugs" : 10,
+                "fraud-or-forgery" : 6,
+                "other-notifiable-offences" : 2,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 33,
+                "violence-against-the-person" : 29 
+            } 
+        },
+        {
+            "borough" : "Merton",
+            "stats": {
+                "all-recorded-offences" : 72,
+                "burglary" : 9,
+                "criminal-damage" : 10,
+                "drugs" : 5,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 25,
+                "violence-against-the-person" : 16 
+            } 
+        },
+        {
+            "borough" : "Newham",
+            "stats": {
+                "all-recorded-offences" : 142,
+                "burglary" : 15,
+                "criminal-damage" : 15,
+                "drugs" : 11,
+                "fraud-or-forgery" : 7,
+                "other-notifiable-offences" : 2,
+                "robbery" : 9,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 50,
+                "violence-against-the-person" : 31 
+            } 
+        },
+        {
+            "borough" : "Redbridge",
+            "stats": {
+                "all-recorded-offences" : 90,
+                "burglary" : 13,
+                "criminal-damage" : 9,
+                "drugs" : 9,
+                "fraud-or-forgery" : 6,
+                "other-notifiable-offences" : 1,
+                "robbery" : 3,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 32,
+                "violence-against-the-person" : 16 
+            } 
+        },
+        {
+            "borough" : "Richmond upon Thames",
+            "stats": {
+                "all-recorded-offences" : 61,
+                "burglary" : 9,
+                "criminal-damage" : 8,
+                "drugs" : 3,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 1,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 24,
+                "violence-against-the-person" : 12 
+            } 
+        },
+        {
+            "borough" : "Southwark",
+            "stats": {
+                "all-recorded-offences" : 130,
+                "burglary" : 12,
+                "criminal-damage" : 11,
+                "drugs" : 17,
+                "fraud-or-forgery" : 5,
+                "other-notifiable-offences" : 3,
+                "robbery" : 7,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 43,
+                "violence-against-the-person" : 31 
+            } 
+        },
+        {
+            "borough" : "Sutton",
+            "stats": {
+                "all-recorded-offences" : 68,
+                "burglary" : 8,
+                "criminal-damage" : 11,
+                "drugs" : 3,
+                "fraud-or-forgery" : 2,
+                "other-notifiable-offences" : 1,
+                "robbery" : 2,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 26,
+                "violence-against-the-person" : 14 
+            } 
+        },
+        {
+            "borough" : "Tower Hamlets",
+            "stats": {
+                "all-recorded-offences" : 115,
+                "burglary" : 9,
+                "criminal-damage" : 13,
+                "drugs" : 14,
+                "fraud-or-forgery" : 4,
+                "other-notifiable-offences" : 2,
+                "robbery" : 4,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 41,
+                "violence-against-the-person" : 26 
+            } 
+        },
+        {
+            "borough" : "Waltham Forest",
+            "stats": {
+                "all-recorded-offences" : 122,
+                "burglary" : 15,
+                "criminal-damage" : 13,
+                "drugs" : 10,
+                "fraud-or-forgery" : 7,
+                "other-notifiable-offences" : 2,
+                "robbery" : 7,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 41,
+                "violence-against-the-person" : 26 
+            } 
+        },
+        {
+            "borough" : "Wandsworth",
+            "stats": {
+                "all-recorded-offences" : 89,
+                "burglary" : 10,
+                "criminal-damage" : 10,
+                "drugs" : 6,
+                "fraud-or-forgery" : 3,
+                "other-notifiable-offences" : 1,
+                "robbery" : 5,
+                "sexual-offences" : 1,
+                "theft-and-handling" : 34,
+                "violence-against-the-person" : 18 
+            } 
+        },
+        {
+            "borough" : "Westminster",
+            "stats": {
+                "all-recorded-offences" : 257,
+                "burglary" : 14,
+                "criminal-damage" : 13,
+                "drugs" : 20,
+                "fraud-or-forgery" : 9,
+                "other-notifiable-offences" : 3,
+                "robbery" : 7,
+                "sexual-offences" : 2,
+                "theft-and-handling" : 153,
+                "violence-against-the-person" : 35 
+            } 
+        }
+    ]
+}

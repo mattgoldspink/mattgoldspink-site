@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>firebase &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/firebase/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:33:41 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Is There Life After Parse? Parse Alternatives</title>
+		<link>https://www.mattgoldspink.co.uk/parse-projects-next-steps/</link>
+					<comments>https://www.mattgoldspink.co.uk/parse-projects-next-steps/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Tue, 23 Feb 2016 11:10:49 +0000</pubDate>
+				<category><![CDATA[Parse Server]]></category>
+		<category><![CDATA[aws]]></category>
+		<category><![CDATA[development process]]></category>
+		<category><![CDATA[firebase]]></category>
+		<category><![CDATA[parse]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16531</guid>
+
+					<description><![CDATA[<p>Parse Alternatives This post was originally posted on Codementor.io January 28th, 2015 was a whole new kind of Developer’s Black Thursday. Not too long after their Facebook acquisition, Parse made this announcement: We have a difficult announcement to make. Beginning today we&#8217;re winding down the Parse service, and Parse will be fully retired after a ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-projects-next-steps/">Is There Life After Parse? Parse Alternatives</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Parse Alternatives</p>
+<p>This post was originally posted on <a href="https://www.codementor.io/development-process/tutorial/what-to-do-after-parse-shuts-down" target="_blank">Codementor.io</a></p>
+<p>January 28th, 2015 was a whole new kind of Developer’s Black Thursday. Not too long after their Facebook acquisition, Parse made this announcement:</p>
+<blockquote><p>
+  We have a difficult announcement to make. Beginning today we&#8217;re winding down the Parse service, and Parse will be fully retired after a year-long period ending on January 28, 2017. We&#8217;re proud that we&#8217;ve been able to help so many of you build great mobile apps, but we need to focus our resources elsewhere.
+</p></blockquote>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/aad4de6878242fbcefbc00f5.png" alt="" title="" /></p>
+<p>While it’s didn’t exactly hurt like the hundreds years old “it’s not you, it’s me” it caused a different kind of pain. One that started from a disbelief given their recent new features:</p>
+<ul>
+<li><a href="http://blog.parse.com/announcements/introducing-heroku-parse/">Oct 22nd 2015 &#8211; Parse on Heroku</a></li>
+<li><a href="http://blog.parse.com/announcements/the-new-parse-developer-experience/">Dec 9th 2015 &#8211; New Awesome dashboard launched</a></li>
+<li><a href="http://blog.parse.com/announcements/apple-tv-and-apple-watch-sdks-are-here/">Dec 14th 2015 &#8211; Apple TV and Watch Parse SDK&#8217;s launched</a></li>
+<li><a href="http://blog.parse.com/learn/introducing-the-open-source-hub/">Dec 16th 2015 &#8211; Open Source hub of all their SDK&#8217;s</a></li>
+<li><a href="http://blog.parse.com/announcements/moving-on/">Jan 28th 2015 &#8211; SHUT DOWN 🙁</a></li>
+</ul>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/427ccb9f3dcbd1e5330b9b3a.jpg" alt="" title="" /></p>
+<p>Like in any relationship, that feeling quickly turned into anger <strong>“what are they thinking? Don’t they know that like every other company’s existence depends on them?”</strong>, that turned into depression <strong>“my app/startup/life is over”</strong> and <strong>“FMLs”</strong> of all sorts, that then left room for the feeling that is here to stay:</p>
+<h3>&#8220;What are we going to do next?&#8221;</h3>
+<p>Parse provided everybody with some great tools to start with to help manage the anxiety, but let’s be honest- <strong>who wants to be one of the first ones to try the new solutions out?</strong> One of first ones to find out all the problems that a migration will cause, with no reference on how other people dealt with it?</p>
+<p><strong>Exactly. Nobody does!</strong></p>
+<p>If you are also affected by the <strong>Black Thursday of the Tech world</strong>, I hope I can help you get inspired by introducing you to a couple options that have already begun to emerge, thanks to brave developers who weren’t afraid of the unknown and who set on a mission to save the world- one Parse migration at a time.</p>
+<p>Let’s start by taking a look at the general timeline. Parse recommends the following schedule:</p>
+<ul>
+<li>April 28, 2016: Data migrated to a self-hosted MongoDB</li>
+<li>July 28, 2016: Finish setting up your self-hosted Parse Server and release a new app pointing to it </li>
+</ul>
+<p>Easier said than done. Here&#8217;s a link to Parse’s official migration guide, which I am not going to focus on since it&#8217;s been out for several weeks and re-iterating it wouldn’t be the best use of your time:</p>
+<p><a href="https://github.com/ParsePlatform/parse-server/wiki/Parse-Server-Guide#migrating">https://github.com/ParsePlatform/parse-server/wiki/Parse-Server-Guide#migrating </a></p>
+<p>As much as I wish I could offer a <strong>pain-free</strong>, <strong>quick</strong> and <strong>easy solution</strong>,  unfortunately, none exist that offer all the cool Parse features at a reasonable price&#8230; <strong>yet!</strong></p>
+<h2>3 Great Parse Alternatives</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/ac34e0164db641cbed88698e.jpg" alt="enter image description here" title="enter image title here" /></p>
+<p>Instead of crying over spilled milk (or Parse code), let’s look at some alternatives!</p>
+<h3>ParseGround</h3>
+<p><a href="http://www.parseground.com/?ref=FIR416"> www.parseground.com</a></p>
+<p>Let’s start with one of the solutions I&#8217;m personally very excited about. ParseGround is from the team at and while as of today it is still in the Early Access waitlist phase, it looks quite promising.</p>
+<p>Some key features?</p>
+<ul>
+<li><strong>Free migration</strong></li>
+<li><strong>24/7 support</strong> (As programmers we know, use &amp; support NodeJS &amp; MongoDB. And we&#8217;ll help you with optimization).</li>
+<li><strong>Global Hosting</strong></li>
+<li><strong>Automated Scaling</strong></li>
+</ul>
+<p>And with that, they claim that you will still get to have full control of the Parse Server code and instances in case you decide to customize it. All of this starting at <strong>$4.95 a month</strong> (1M monthly requests) and there is no limit of monthly requests &amp; req. per second, storage, database and file transfer. Doesn’t sound too bad, does it? For the Cons of this alternative, we will have to wait and see what comes out as it is still in its early stages, but it does make me feel hopeful.</p>
+<h3>AWS</h3>
+<p><a href="https://aws.amazon.com/">https://aws.amazon.com/</a></p>
+<p>This option is definitely at the other end of a spectrum compared to ParseGround. AWS can replace almost all the Parse features, from the cloud code to push notifications, and it provides analytics functionalities. It’s an incredibly robust, scalable solution that is well battled-tested by a lot of huge companies.</p>
+<p>One of the biggest disadvantages is that it can get complicated, quickly! However there are good solutions to scaling like using <strong>Elastic Beanstalk</strong> for the Parse Server, file storage using <strong>S3</strong>, notifications using <strong>Amazon SNS</strong> and more. Plus there is a huge amount of blog posts, stack overflow questions and general knowledge about the pitfalls of and recommendations for AWS.</p>
+<p>It is very fairly priced and it does have generous limits. Just be prepared to get your hands dirty!</p>
+<h3>Firebase</h3>
+<p> <a href="https://www.firebase.com/">https://www.firebase.com/</a></p>
+<p>Firebase is argued by many to be the number one alternative to Parse. It’s biggest fans claim that you won’t even notice the lack of features such as Parse’s built-in push notifications, as you can use similar services to make up for that. In the light of the Parse announcement, it might be worth mentioning that Google said that it will support Firebase indefinitely, but you never know with those guys these days ☺</p>
+<p>Firebase does not provide a an easy way to add Cloud Code, but it is a multi-platform solution that works offline, and it offers hosting as well as a real-time database.</p>
+<p>They also offer a <strong>free plan</strong> if you’re platform is modest, but can go up all the way to $1499 for the robust ones.</p>
+<h2>Conclusion</h2>
+<p>All in all, there are definitely options out there. But at the end of the day, we all know what is going to happen as the transition deadline approaches, and it can be summed up in this one picture:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3131bada4573e18ad4a0103d.jpg" alt="" title="" /></p>
+<p>Let us know if you found an exciting solution to the Parse transition problem in the comments&#8211;myself (and the entire Code Mentor community) would be delighted to learn as much as possible before those deadlines approach!</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-projects-next-steps/">Is There Life After Parse? Parse Alternatives</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/parse-projects-next-steps/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16531</post-id>	</item>
+	</channel>
+</rss>

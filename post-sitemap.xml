@@ -1,0 +1,316 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/</loc>
+		<lastmod>2019-11-12T09:16:23+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/using-ivy-with-springs-repository-and-other-maven-repositories/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/hackday-2011-london-borough-smackdown/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+		<image:image>
+			<image:loc>http://mattgoldspink.co.uk/hackday2011/assets/smackdown-logo.png</image:loc>
+			<image:title>Smackdown logo</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/a-bit-more-progress-on-the-itunes-themed-ui/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/cant-boot-into-windows-xp-after-installing-ubuntu-10-4-lucid-lynx/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/new-subsonic-web-ui/</loc>
+		<lastmod>2013-07-26T09:52:28+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/</loc>
+		<lastmod>2016-08-26T21:14:50+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2013/02/0-bvZD5jjBPAkyFd_H.png</image:loc>
+			<image:title>Travis CI &amp;amp; Grunt</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/</loc>
+		<lastmod>2016-08-26T21:17:15+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2010/06/spring-logo-horizontal.png</image:loc>
+			<image:title>spring-logo-horizontal</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/how-to-be-an-effective-code-mentor-part-2-long-term-mentorships/</loc>
+		<lastmod>2016-08-26T21:23:23+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/startup-849805_1280.jpg</image:loc>
+			<image:title>How to be an Effective Code Mentor - Part 2: Long-term Mentorships</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/making-a-man-run/</loc>
+		<lastmod>2019-01-09T11:58:16+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/what-have-i-been-upto-destroying-lamps/</loc>
+		<lastmod>2019-01-09T11:59:00+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/a-framework-less-java-soap-service/</loc>
+		<lastmod>2019-01-13T18:43:41+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2014/01/5094565530_affd86656f_z.jpg</image:loc>
+			<image:title>Framework-less SOAP in Java</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/node-js-best-practices/</loc>
+		<lastmod>2019-01-13T21:33:12+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/nodejs-1024x768.png</image:loc>
+			<image:title>nodejs-1024x768</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/integrate-mailchimp-nodejs-app/</loc>
+		<lastmod>2019-01-13T21:33:23+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/07/node-js-mailchimp.jpg</image:loc>
+			<image:title>node-js-mailchimp</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/parse-dashboard-heroku-3-steps/</loc>
+		<lastmod>2019-01-13T21:33:32+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/parse-heroku.png</image:loc>
+			<image:title>parse-heroku</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/parse-projects-next-steps/</loc>
+		<lastmod>2019-01-13T21:33:41+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/parse-shuts-down.png</image:loc>
+			<image:title>parse-shuts-down</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/20-ios-developer-interview-questions/</loc>
+		<lastmod>2019-01-13T21:33:55+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/M8SYXA8H4H.jpg</image:loc>
+			<image:title>M8SYXA8H4H</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/understanding-async-programming/</loc>
+		<lastmod>2019-01-13T21:34:03+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/9QXZ4Q9PXX.jpg</image:loc>
+			<image:title>9QXZ4Q9PXX</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/</loc>
+		<lastmod>2019-01-13T21:34:11+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/8D3A6DD3-1388-4A96-B579-487DB967FC0A.png</image:loc>
+			<image:title>8D3A6DD3-1388-4A96-B579-487DB967FC0A</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/</loc>
+		<lastmod>2019-01-13T21:34:20+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/parseswiftfacebooktwitter_2.png</image:loc>
+			<image:title>parse+swift+facebook+twitter_2</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/</loc>
+		<lastmod>2019-01-13T21:34:29+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/parseswiftfacebooktwitter_1.png</image:loc>
+			<image:title>parse+swift+facebook+twitter_1</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/senchacon-2013/</loc>
+		<lastmod>2019-01-13T21:34:39+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2013/07/download.jpeg</image:loc>
+			<image:title>download</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/simplifying-grunt-jasmine-tests-on-an-ext-js-project/</loc>
+		<lastmod>2019-01-13T21:34:51+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/</loc>
+		<lastmod>2019-01-13T21:35:01+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/fed-up-sencha-cmd-want-to-use-grunt-with-ext-js-and-sencha-touch/</loc>
+		<lastmod>2019-01-13T21:35:17+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/</loc>
+		<lastmod>2019-01-13T21:35:26+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2013/02/ZnJvbT1jc2RuJnVybD0xRVRONElqTjFjVE14QWpOd1FUTXdJekwwVm1idTRHWnpObUxuOUdiaTV5WnRsMkx2b0RjMFJIYQ.png</image:loc>
+			<image:title>Ext.js Data Package</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/simplifying-view-code-in-large-ext-js-and-sencha-apps/</loc>
+		<lastmod>2019-01-13T21:35:36+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/promises-in-ext-js-and-sencha-touch/</loc>
+		<lastmod>2019-01-13T21:35:45+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/playing-with-ext-js-yql-and-bbc-radio1-essential-mix/</loc>
+		<lastmod>2019-01-13T21:36:12+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2010/06/ext-bbc-yql.png</image:loc>
+			<image:title>ext-bbc-yql</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/sencha-touch-yql-and-bbc-essential-mix/</loc>
+		<lastmod>2019-01-13T21:36:22+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2010/06/sencha-touch-yql.png</image:loc>
+			<image:title>sencha-touch-yql</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/json-jsr-303-spring-mvc-and-ext-js/</loc>
+		<lastmod>2019-01-13T21:36:33+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/how-to-be-an-effective-code-mentor-part-1-drop-in-sessions/</loc>
+		<lastmod>2019-01-15T21:36:03+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2016/08/SplitShire-5104.jpg</image:loc>
+			<image:title>How to be an effective CodeMentor</image:title>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/two-way-binding-lightning-web-components/</loc>
+		<lastmod>2019-01-19T14:54:01+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/two-way-binding-1.png</image:loc>
+			<image:title>Two Way Binding in LWC</image:title>
+			<image:caption>Two Way Binding in Lightning Web Components</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/s0KgX4jk22.gif</image:loc>
+			<image:caption>Demo of our initial code showing that two binding isn't out of the box in LWC</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/REgF0dRs7B.gif</image:loc>
+			<image:caption>Demo showing one way binding with event to update model.</image:caption>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/getting-started-with-lightning-web-components/</loc>
+		<lastmod>2019-01-22T09:34:56+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/lighting-web-components.png</image:loc>
+			<image:title>lighting web components</image:title>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-13-at-09.49.27.png</image:loc>
+			<image:caption>How to enable dev hub</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-13-at-10.06.58.png</image:loc>
+			<image:caption>CLI - how to update the SFDX to pre-release</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-13-at-12.01.49.png</image:loc>
+			<image:caption>Extensions in VS Code</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/tJUCf8g2XH.gif</image:loc>
+			<image:caption>How to create an SFDX project in VS Code</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/kh9qIJybV0.gif</image:loc>
+			<image:caption>How to create an LWC in VS Code</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-13-at-12.40.43.png</image:loc>
+			<image:caption>Connecting SFDX in VS Code to the org.</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/YuKYJdY46t.gif</image:loc>
+			<image:caption>Adding our LWC to a page</image:caption>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/testing-lightning-web-components/</loc>
+		<lastmod>2019-01-29T13:02:34+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/testing-lightning-web-components.png</image:loc>
+			<image:title>Testing Lightning Web Components</image:title>
+			<image:caption>Testing Lightning Web Components</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png</image:loc>
+			<image:caption>Where to put your __tests__ folder for your lightning components.</image:caption>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/</loc>
+		<lastmod>2019-02-04T13:07:22+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/debugging-lwc-test-in-vs-code.png</image:loc>
+			<image:title>Debugging LWC tests in VS Code</image:title>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png</image:loc>
+			<image:caption>Debugging view.</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/6iJuHAPNri.gif</image:loc>
+			<image:caption>Adding a new Debugger Configuration in Visual Studio Code.</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/FoHE9s2sAY.gif</image:loc>
+			<image:caption>How to add a break point in Visual Studio Code.</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/nzgkKkIpSZ.gif</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png</image:loc>
+			<image:caption>Inspecting a variables value by hovering in Visual Studio Code.</image:caption>
+		</image:image>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/02/4MosyI8fmF.gif</image:loc>
+			<image:caption>Using the Debug Console in Visual Studio Code.</image:caption>
+		</image:image>
+	</url>
+	<url>
+		<loc>https://www.mattgoldspink.co.uk/salesforceway-podcast-interview-locker-service/</loc>
+		<lastmod>2019-11-12T09:16:23+00:00</lastmod>
+		<image:image>
+			<image:loc>https://www.mattgoldspink.co.uk/wp-content/uploads/2019/11/salesforce-way-blog-header.png</image:loc>
+			<image:title>Salesway Podcast Interview: Locker Service</image:title>
+		</image:image>
+	</url>
+</urlset>

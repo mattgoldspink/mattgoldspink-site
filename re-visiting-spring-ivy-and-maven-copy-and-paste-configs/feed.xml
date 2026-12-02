@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Re-visiting Spring, Ivy and Maven &#8211; copy and paste configs	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Fri, 26 Aug 2016 21:17:15 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4</generator>
+	<item>
+		<title>
+		By: Matt		</title>
+		<link>https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/#comment-35945</link>
+
+		<dc:creator><![CDATA[Matt]]></dc:creator>
+		<pubDate>Mon, 30 May 2011 20:08:49 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=1237#comment-35945</guid>
+
+					<description><![CDATA[]]></description>
+			<content:encoded><![CDATA[<p>Hi Alex,</p>
+<p>You&#8217;re correct. They are not intentional errors, it just seems the source code formatting plugin I use with wordpress screws it up everytime I save the post! I&#8217;ll see if I can find a better formatting plugin which doesn&#8217;t do this. In short the extra  tags shouldn&#8217;t be there and the correct root element is &lt;ivy -module&gt;.</p>
+<p>> Can you explain a bit more about what you mean by “setting up my IvyDE classpath container to use the new ivy-settings.xml file ”</p>
+<p>By default IvyDE doesn&#8217;t know which ivy-settings.xml file to use, so it will use the default resolution mechanism (I think this is just the ibiblio resolver). We want it to use the custom one we&#8217;ve written which points to the jboss and springsource ivy repositories, so we need to tell it where this file lives. We can use the path &#8220;project:///ivy-settings.xml&#8221; to tell IvyDE to use the ivy-settings.xml in the root of the current eclipse project. That way you can always keep the ivy-settings.xml with your project code so anyone else who imports it will pick up the same resolvers and should be able to get the exact same dependencies as you. Note, it&#8217;s also worth checking in .project and .classpath files too if you change this so people can re-import the whole eclipse project and jump straight into coding without having to figure out who configured everything, but that&#8217;s a little off topic.</p>
+<p>HTH,<br />
+Matt</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: AlexMc		</title>
+		<link>https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/#comment-35944</link>
+
+		<dc:creator><![CDATA[AlexMc]]></dc:creator>
+		<pubDate>Fri, 27 May 2011 12:23:22 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=1237#comment-35944</guid>
+
+					<description><![CDATA[Your ivy.xml has typos, right?
+Why the close dependency tags?
+
+		runtime&quot; /&#062;
+		
+
+----------
+
+Is the outermost tag &quot;ivy&quot; or &quot;ivy-module&quot; ?
+
+-----------
+
+Can you explain a bit more about what you mean by &quot;setting up my IvyDE classpath container to use the new ivy-settings.xml file &quot;
+
+Thanks!]]></description>
+			<content:encoded><![CDATA[<p>Your ivy.xml has typos, right?<br />
+Why the close dependency tags?</p>
+<p>		runtime&#8221; /&gt;</p>
+<p>&#8212;&#8212;&#8212;-</p>
+<p>Is the outermost tag &#8220;ivy&#8221; or &#8220;ivy-module&#8221; ?</p>
+<p>&#8212;&#8212;&#8212;&#8211;</p>
+<p>Can you explain a bit more about what you mean by &#8220;setting up my IvyDE classpath container to use the new ivy-settings.xml file &#8221;</p>
+<p>Thanks!</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Marty Pitt		</title>
+		<link>https://www.mattgoldspink.co.uk/re-visiting-spring-ivy-and-maven-copy-and-paste-configs/#comment-35812</link>
+
+		<dc:creator><![CDATA[Marty Pitt]]></dc:creator>
+		<pubDate>Wed, 06 Oct 2010 18:56:26 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=1237#comment-35812</guid>
+
+					<description><![CDATA[It&#039;s amazing how much time this seemingly simple task kills, every single time you have to set up a new project.
+
+Thanks so much for sharing this!]]></description>
+			<content:encoded><![CDATA[<p>It&#8217;s amazing how much time this seemingly simple task kills, every single time you have to set up a new project.</p>
+<p>Thanks so much for sharing this!</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

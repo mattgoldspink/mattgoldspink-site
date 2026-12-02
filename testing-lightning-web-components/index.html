@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en-US"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="http://gmpg.org/xfn/11" rel="profile"/><link href="/static/theme-6335589b692e152b.css" media="all" rel="stylesheet"/><title>Testing Lightning Web Components - Matt Goldspink</title><meta content="B3ujwcUE6DMtRQA5EwXfaiJPL3B2VSBJgdm4uwK9_-c" name="google-site-verification"/><meta content="05E7D6DDD36EEABC07DE6FC6DCC313BA" name="msvalidate.01"/><meta content="Lightning Web Components come with powerful unit testing support out of the box. This brings all new levels of testability and stability to your projects." name="description"/><meta content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/><link href="https://www.mattgoldspink.co.uk/testing-lightning-web-components/" rel="canonical"/><meta content="en_US" property="og:locale"/><meta content="article" property="og:type"/><meta content="Testing Lightning Web Components - Matt Goldspink" property="og:title"/><meta content="Lightning Web Components come with powerful unit testing support out of the box. This brings all new levels of testability and stability to your projects." property="og:description"/><meta content="https://www.mattgoldspink.co.uk/testing-lightning-web-components/" property="og:url"/><meta content="Matt Goldspink" property="og:site_name"/><meta content="https://www.facebook.com/mattgoldspink" property="article:publisher"/><meta content="Lightning Web Components" property="article:tag"/><meta content="lwc" property="article:tag"/><meta content="salesforce" property="article:tag"/><meta content="testing" property="article:tag"/><meta content="Salesforce" property="article:section"/><meta content="2019-01-24T16:05:23+00:00" property="article:published_time"/><meta content="2019-01-29T13:02:34+00:00" property="article:modified_time"/><meta content="2019-01-29T13:02:34+00:00" property="og:updated_time"/><meta content="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/testing-lightning-web-components.png?fit=810%2C405&amp;ssl=1" property="og:image"/><meta content="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/testing-lightning-web-components.png?fit=810%2C405&amp;ssl=1" property="og:image:secure_url"/><meta content="810" property="og:image:width"/><meta content="405" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Lightning Web Components come with powerful unit testing support out of the box. This brings all new levels of testability and stability to your projects." name="twitter:description"/><meta content="Testing Lightning Web Components - Matt Goldspink" name="twitter:title"/><meta content="@mattgoldspink" name="twitter:site"/><meta content="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/testing-lightning-web-components.png?fit=810%2C405&amp;ssl=1" name="twitter:image"/><meta content="@mattgoldspink" name="twitter:creator"/> <script class="yoast-schema-graph yoast-schema-graph--main" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.mattgoldspink.co.uk/#website","url":"https://www.mattgoldspink.co.uk/","name":"Matt Goldspink","inLanguage":"en-US","description":"Salesforce Developer with Vlocity Inc","potentialAction":[{"@type":"SearchAction","target":"https://www.mattgoldspink.co.uk/?s={search_term_string}","query-input":"required name=search_term_string"}]},{"@type":"ImageObject","@id":"https://www.mattgoldspink.co.uk/testing-lightning-web-components/#primaryimage","inLanguage":"en-US","url":"https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/testing-lightning-web-components.png?fit=810%2C405&ssl=1","width":810,"height":405,"caption":"Testing Lightning Web Components"},{"@type":"WebPage","@id":"https://www.mattgoldspink.co.uk/testing-lightning-web-components/#webpage","url":"https://www.mattgoldspink.co.uk/testing-lightning-web-components/","name":"Testing Lightning Web Components - Matt Goldspink","isPartOf":{"@id":"https://www.mattgoldspink.co.uk/#website"},"inLanguage":"en-US","primaryImageOfPage":{"@id":"https://www.mattgoldspink.co.uk/testing-lightning-web-components/#primaryimage"},"datePublished":"2019-01-24T16:05:23+00:00","dateModified":"2019-01-29T13:02:34+00:00","author":{"@id":"https://www.mattgoldspink.co.uk/#/schema/person/bad00e381c25ed976c8107cf944f0071"},"description":"Lightning Web Components come with powerful unit testing support out of the box. This brings all new levels of testability and stability to your projects.","potentialAction":[{"@type":"ReadAction","target":["https://www.mattgoldspink.co.uk/testing-lightning-web-components/"]}]},{"@type":["Person"],"@id":"https://www.mattgoldspink.co.uk/#/schema/person/bad00e381c25ed976c8107cf944f0071","name":"Matt Goldspink","description":"I'm a web developer based in the UK. I'm currently UI Architect at Vlocity, Inc, developing UI's on the Salesforce platform using a mix of Web Components, Angular.js and Lightning.","sameAs":["https://twitter.com/mattgoldspink"]}]}</script> <link href="/feed.xml" rel="alternate" title="Matt Goldspink » Feed" type="application/rss+xml"/><link href="/comments/feed.xml" rel="alternate" title="Matt Goldspink » Comments Feed" type="application/rss+xml"/><link href="/testing-lightning-web-components/feed.xml" rel="alternate" title="Matt Goldspink » Testing Lightning Web Components Comments Feed" type="application/rss+xml"/> <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js" type="text/javascript"></script> <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js" type="text/javascript"></script> <meta content="WordPress 5.6.24" name="generator"/><link href="https://wp.me/p36j2A-4jy" rel="shortlink"/></head><body class="post-template-default single single-post postid-16588 single-format-standard"><div class="site" id="page"> <a class="skip-link screen-reader-text" href="#content">Skip to content</a><header class="site-header" id="masthead" role="banner"><div class="container"><div class="site-branding row text-center"><h1 class="site-title"><a href="/" rel="home">Matt Goldspink</a></h1><p class="site-description">Salesforce Developer with Vlocity Inc</p><div class="header-social-menu" role="navigation"> <a href="https://www.twitter.com/mattgoldspink" target="_blank" title="Twitter"><i class="fa fa-twitter"><span class="screen-reader-text">Twitter</span></i></a> <a href="https://www.linkedin.com/in/mattgoldspink" target="_blank" title="Linkedin"><i class="fa fa-linkedin"><span class="screen-reader-text">Linkedin</span></i></a> <a href="https://www.github.com/mattgoldspink" target="_blank" title="GitHub"><i class="fa fa-github"><span class="screen-reader-text">GitHub</span></i></a></div></div></div><div class="menu-wrapper"><div class="container test-menu"><nav class="main-navigation" id="site-navigation" role="navigation"><div class="menu"><ul class="nav-menu" id="primary-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-16573" id="menu-item-16573"><a href="/">Home</a></li></ul></div></nav><div class="menu-mobile"></div><div id="top-search"><div class="top-search-relative"><form action="/" class="search-form" method="get" role="search"> <label> <span class="screen-reader-text">Search for:</span> <input class="search-field" name="s" placeholder="Search …" type="search" value=""/> </label> <input class="search-submit" type="submit" value="Search"/></form> <i class="fa fa-search search-desktop"></i> <i class="fa fa-search search-toggle"></i></div></div><div class="show-search"><form action="/" class="search-form" method="get" role="search"> <label> <span class="screen-reader-text">Search for:</span> <input class="search-field" name="s" placeholder="Search …" type="search" value=""/> </label> <input class="search-submit" type="submit" value="Search"/></form></div></div></div></header><div class="site-content container" id="content"><div class="content-area col-md-9" id="primary"><main class="site-main" id="main" role="main"><article class="post-16588 post type-post status-publish format-standard has-post-thumbnail hentry category-salesforce tag-lightning-web-components tag-lwc tag-salesforce tag-testing" id="post-16588"><header class="entry-header text-center"> <span class="cat-links"><i aria-hidden="true" class="fa fa-folder-open"></i><a href="/category/salesforce/" rel="category tag">Salesforce</a></span><h1 class="entry-title">Testing Lightning Web Components</h1><div class="entry-meta"> <span class="posted-on"> <a href="/testing-lightning-web-components/" rel="bookmark"><time class="entry-date published" datetime="2019-01-24T16:05:23+00:00">January 24, 2019</time><time class="updated" datetime="2019-01-29T13:02:34+00:00">January 29, 2019</time></a></span> | <span class="byline"> by <span class="author vcard"><a class="url fn n" href="/author/matt/">Matt Goldspink</a></span></span></div></header><div class="post-image"> <a href="/testing-lightning-web-components/" rel="bookmark"> <img alt="Testing Lightning Web Components" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" height="405" loading="lazy" sizes="(max-width: 810px) 100vw, 810px" src="/wp-content/uploads/2019/01/testing-lightning-web-components.png" srcset="/wp-content/uploads/2019/01/testing-lightning-web-components-300x150.png 300w, /wp-content/uploads/2019/01/testing-lightning-web-components-768x384.png 768w, /wp-content/uploads/2019/01/testing-lightning-web-components.png 810w" width="810"/> </a></div><div class="entry-content"><p>For anyone with experience of Aura component development, they’ve probably faced the issue of how to test the damned things! They were so heavily tied to the platform that they couldn’t easily be tested in isolation.</p><p>Fortunately Lightning Web Components has true TDD built in from the outset. It’s super simple to write tests and make assertions. Even better, if you’re used to writing tests with Jasmine, Mocha or Jest then you’ll be right at home.</p><h2>Setting up your project</h2><p>If you don’t yet have an LWC project I’d suggest following my <a href="/getting-started-with-lightning-web-components/">previous post</a>. In this post we’ll take what we did in that project and evolve to add some simple unit tests that we can run right from the command line on your computer… no need to upload code to the org!</p><p>Firstly we’ll need to add a <code>project.json</code> file to the root of our project. If you don’t have a <code>project.json</code>, just run <code>npm init</code> and follow the walkthrough – most options can be defaulted. After running this command you’ll need to add our test dependencies. On the command line run:</p><pre class="brush: plain; title: ; notranslate" title="">
+npm i -D jest @lwc/jest-preset @lwc/module-resolver @lwc/compiler @lwc/engine
+</pre><p>This will install <a href="https://jestjs.io/">Jest</a> (a popular testing framework from Facebook used heavily on React) and Salesforce LWC Jest integrations, including the compiler and engine. Now open your <code>package.json</code> and under the <code>"scripts"</code> object add a <code>"test:unit"</code> property who’s value is simply <code>"jest"</code>.</p><pre class="brush: jscript; first-line: 5; highlight: [7]; title: ; notranslate" title="">
+  "main": "index.js",
+  "scripts": {
+    "test:unit": "jest"
+  },
+  "author": "",
+</pre><p>The final step is to add a <code>jest.config.js</code> file to the root of our project. The contents should simply look like:</p><pre class="brush: jscript; title: ; notranslate" title="">
+module.exports = {
+    preset: '@lwc/jest-preset',
+    moduleNameMapper: {
+        '^(c)/(.+)$': '&lt;rootDir&gt;/force-app/main/default/lwc/$2/$2'
+    },
+    testPathIgnorePatterns: [
+        '&lt;rootDir&gt;/node_modules/',
+        '&lt;rootDir&gt;/test/specs/'
+    ]
+};
+</pre><blockquote class="wp-block-quote"><p>This is mostly boilerplate and in fact Salesforce has a simpler option which is documented in the Salesforce Developer Guide: <a href="https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.unit_testing_using_jest_installation">https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.unit_testing_using_jest_installation</a></p></blockquote><p>With this setup you can run your tests on the command line by typing:</p><pre class="brush: bash; title: ; notranslate" title="">
+$ npm run test:unit
+No tests found
+In /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+  5 files checked.
+  testMatch: **/__tests__/**/?(*.)(spec|test).js - 0 matches
+  testPathIgnorePatterns: /Users/matthewgoldspink/Desktop/MyFirstLWCProject/node_modules/,/Users/matthewgoldspink/Desktop/MyFirstLWCProject/test/specs/ - 5 matches
+Pattern:  - 0 matches
+</pre><p>As you can see we don’t have any tests yet, so let’s go add one.</p><h2>BUT WAIT! There’s a simpler way</h2><p>We just saw a lot of configuration – <code>jest.config.js</code> files and multiple <code>npm installs</code>. I showed the above to reinforce that this is just standard Open Source Jest tooling – nothing Salesforce proprietary! However that doesn’t mean that the guys at Salesforce don’t want to make things easier, and they have! You can actually replace everything we just installed with one simple npm command:</p><pre class="brush: plain; title: ; notranslate" title="">
+npm i -D jest @salesforce/lwc-jest
+</pre><p>This will install everything we installed last time but behind a <code>lwc-jest</code> wrapper command. You can safely delete references to <code>@lwc/jest-preset @lwc/module-resolver @lwc/compiler @lwc/engine</code> in your <code>package.json</code>.</p><p>Next you can delete your <code>jest.config.js</code> and update your <code>package.json</code> scripts to be:</p><pre class="brush: jscript; first-line: 5; highlight: [7]; title: ; notranslate" title="">
+  "main": "index.js",
+  "scripts": {
+    "test:unit": "lwc-jest"
+  },
+  "author": "",
+</pre><p>Now when you run <code>npm run test:unit</code> it will run the <code>lwc-jest</code> cli command which in turn will call <code>jest</code> with everything installed and configured for you!</p><h2>Adding a test to an LWC Component</h2><p>Each component can contain it’s own suite of tests, navigate to your component, in my project I’ll be working with a very simple <code>helloComponent</code> whose content is simply:</p><pre class="brush: xml; title: ; notranslate" title="">
+&lt;template&gt;
+    &lt;div class="slds-m-around_medium"&gt;
+        &lt;p&gt;Hello, {person}!&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+</pre><pre class="brush: jscript; title: ; notranslate" title="">
+import { LightningElement, api } from 'lwc';
+
+export default class HelloComponent extends LightningElement {
+
+    @api person = 'World';
+
+}
+</pre><p>Add a folder called <code>__tests__</code>. Now create a file called <code>helloComponent.test.js</code>:</p><div class="wp-block-image"><figure class="aligncenter is-resized"><img alt="Where to put your __tests__ folder for your lightning components." class="wp-image-16672" data-recalc-dims="1" height="252" loading="lazy" sizes="(max-width: 298px) 100vw, 298px" src="/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png" srcset="/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55-300x254.png 300w, /wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png 596w" width="298"/></figure></div><p>Inside this file we’ll add our first test:</p><pre class="brush: jscript; title: ; notranslate" title="">
+import { createElement } from 'lwc';
+import HelloComponent from 'c/helloComponent';
+
+describe('c-hello-component', () =&gt; {
+    
+    afterEach(() =&gt; {
+        // The jsdom instance is shared across test cases in a 
+        // single file so reset the DOM
+        while (document.body.firstChild) {
+            document.body.removeChild(document.body.firstChild);
+        }
+    });
+
+    describe('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+});
+</pre><p>There’s a lot here so let me try describe it in chunks:</p><pre class="brush: jscript; title: ; notranslate" title="">
+import { createElement } from 'lwc';
+import HelloComponent from 'c/helloComponent';
+</pre><p>These first 2 lines import the <code>createElement</code> function from the <code>lwc</code> framework. This is the magic which knows how to take an LWC class and turn it into an HTML Element. We’ll use this further down. The second line is how we import our component that we want to test. The <code>c/</code> prefix is simply the namespace of it – in Salesforce orgs the default namespace is usually <code>c</code>.</p><pre class="brush: jscript; first-line: 4; title: ; notranslate" title="">
+describe('c-hello-component', () =&gt; {
+    
+    afterEach(() =&gt; {
+        // The jsdom instance is shared across test cases in a 
+        // single file so reset the DOM
+        while (document.body.firstChild) {
+            document.body.removeChild(document.body.firstChild);
+        }
+    });
+</pre><p>Next we add our first <code>describe</code>, this is essentially the wrapper around where our tests live. We also add an <code>afterEach</code> hook. The code here will be run after every test and as stated in the comment it basically resets the DOM. In other words, it will remove any LWC elements we rendered after each test so that the next test has a clean slate.</p><pre class="brush: jscript; first-line: 14; title: ; notranslate" title="">
+    describe('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+});
+</pre><p>Finally our test! We use the <code>createElement</code> from the <code>lwc</code> import earlier to turn our <code>HelloComponent</code> into a real DOM element. Then we insert it into the body of our page. And finally we run our assertion – in this case I expect that there should be a <code>&lt;p&gt;</code> tag whose text content is <code>Hello, World</code>. If you re-run <code>npm run test:unit</code> you’ll get a nice happy test!</p><pre class="brush: bash; title: ; notranslate" title="">
+$ npm run test:unit
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    âœ“ Renders with Hello World (25ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.508s
+</pre><h2>Testing a property change</h2><p>Whilst a passing test is nice, it’s not really covering all our logic. One thing we should do is verify that if we set the <code>person</code> property to a different value, then that value is reflected in the DOM too. Let’s add a new test for that. After your existing test add the following:</p><pre class="brush: jscript; first-line: 24; title: ; notranslate" title="">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        element.person = "Matt"
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, Matt!');
+    });
+</pre><p>This test is pretty much the same as before except we’re now changing the value of <code>person</code> on the element to <code>Matt</code> and we’re updating our expectation to verify it now says <code>Hello, Matt!</code> instead. Let’s run it and see what happens:</p><pre class="brush: bash; title: ; notranslate" title="">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    âœ“ Renders with Hello World (25ms)
+    âœ“ Renders with Hello Matt (3ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.678s
+Ran all test suites.
+</pre><p>Hurray – It works!</p><h2 id="mce_3">Testing a property change Part 2</h2><p>Now I want to show something that will likely catch a lot of people out. Let’s take the same test as we just did, but we’re going to move one line:</p><pre class="brush: jscript; first-line: 24; title: ; notranslate" title="">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        element.person = "Matt"
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, Matt!');
+    });
+</pre><p>I’ve shifted the <code>element.person = "Matt"</code> line to be run after the element has been inserted into the DOM. If you run the tests now you should see:</p><pre class="brush: plain; title: ; notranslate" title="">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ FAIL  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    âœ“ Renders with Hello World (33ms)
+    âœ• Renders with Hello Matt (13ms)
+
+  â— c-hello-component â€º Renders with Hello Matt
+
+    expect(received).toEqual(expected)
+
+    Expected value to equal:
+      "Hello, Matt!"
+    Received:
+      "Hello, World!"
+
+      31 |
+      32 |         const pTag = element.shadowRoot.querySelector('p');
+    &gt; 33 |         expect(pTag.textContent).toEqual('Hello, Matt!');
+         |         ^
+      34 |     });
+      35 |
+      36 | });
+
+      at Object.expect (force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js:33:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        3.251s
+Ran all test suites.
+</pre><p>Oh man! It fails!!! How can moving one line break a test?</p><p>The difference between the two versions of this test are that in the first version of the test we set the value of <code>person</code> <strong><em>before</em></strong> we inserted the element into the DOM, therefore when the element is inserted it has the value of <code>Matt</code> and renders it immediately. In the second version we set the value of <code>person</code> <strong><em>after</em></strong> the element has been inserted. This means that the component needs to be re-rendered in order to update the DOM… and rendering is <strong><em>asynchronous</em></strong>. So when we do our expectation immediately after setting the new value, the DOM hasn’t been re-rendered and so we still see <code>Hello, World!</code>.</p><p>So how do we fix this up? We need to run our expectations <strong><em>after</em></strong> then DOM has been updated. Fortunately there’s a nice easy way to do it… use a Promise. Let’s see what this updated test looks like:</p><pre class="brush: jscript; first-line: 24; title: ; notranslate" title="">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        element.person = "Matt"
+
+        return Promise.resolve().then(() =&gt; {
+            const pTag = element.shadowRoot.querySelector('p');
+            expect(pTag.textContent).toEqual('Hello, Matt!');
+        });
+    });
+</pre><p>The change above basically creates an immediately resolving Promise and then runs our assertions on the next tick of the browser. If you run the tests now you should see 2 passing tests:</p><pre class="brush: bash; title: ; notranslate" title="">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    âœ“ Renders with Hello World (25ms)
+    âœ“ Renders with Hello Matt (3ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.277s, estimated 3s
+Ran all test suites.
+</pre><blockquote class="wp-block-quote"><p><a href="https://github.com/mattgoldspink/testing-lightning-web-components">https://github.com/mattgoldspink/testing-lightning-web-components</a></p><cite>All the code from this post is available as a github project for you to clone and run.</cite></blockquote><h2>Next steps</h2><p>There’s a lot more things we can do with our tests which I’ll cover in future posts including:</p><ul><li>Triggering, capturing and asserting events</li><li>Mocking of Salesforce’s Lightning components</li><li>Mocking of data sources</li></ul><p>I’d highly recommend reading some of Salesforce’s own example tests like in the e-bikes app. Here’s some additional links for more information:</p><ul><li><a href="https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.testing">Salesforce Developer Guide – Test Lightning Web Components</a></li><li><a href="https://github.com/trailheadapps/ebikes-lwc/blob/master/force-app/main/default/lwc/productFilter/__tests__/productFilter.test.js">Example Jest tests in Ebikes</a></li><li><a href="https://jestjs.io/">Jest Documentation</a></li></ul><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a class="share-twitter sd-button share-icon no-text" data-shared="sharing-twitter-16588" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Ftesting-lightning-web-components%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on Twitter"><span></span><span class="sharing-screen-reader-text">Click to share on Twitter (Opens in new window)</span></a></li><li class="share-linkedin"><a class="share-linkedin sd-button share-icon no-text" data-shared="sharing-linkedin-16588" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Ftesting-lightning-web-components%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on LinkedIn"><span></span><span class="sharing-screen-reader-text">Click to share on LinkedIn (Opens in new window)</span></a></li><li class="share-reddit"><a class="share-reddit sd-button share-icon no-text" data-shared="" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Ftesting-lightning-web-components%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to share on Reddit"><span></span><span class="sharing-screen-reader-text">Click to share on Reddit (Opens in new window)</span></a></li><li class="share-email"><a class="share-email sd-button share-icon no-text" data-shared="" href="mailto:?body=https%3A%2F%2Fwww.mattgoldspink.co.uk%2Ftesting-lightning-web-components%2F" rel="nofollow noopener noreferrer" target="_blank" title="Click to email this to a friend"><span></span><span class="sharing-screen-reader-text">Click to email this to a friend (Opens in new window)</span></a></li><li class="share-end"></li></ul></div></div></div></div><footer class="entry-footer"> <span class="tags-links"><i aria-hidden="true" class="fa fa-tags"></i> <a href="/tag/lightning-web-components/" rel="tag">Lightning Web Components</a>, <a href="/tag/lwc/" rel="tag">lwc</a>, <a href="/tag/salesforce/" rel="tag">salesforce</a>, <a href="/tag/testing/" rel="tag">testing</a></span></footer></article><nav aria-label="Posts" class="navigation post-navigation" role="navigation"><h2 class="screen-reader-text">Post navigation</h2><div class="nav-links"><div class="nav-previous"><a href="/two-way-binding-lightning-web-components/" rel="prev"> <span aria-hidden="true" class="meta-nav">Previous</span> <span class="post-title">Two Way Binding in Lightning Web Components</span> </a></div><div class="nav-next"><a href="/debugging-lwc-tests-vs-code/" rel="next"> <span aria-hidden="true" class="meta-nav">Next</span> <span class="post-title">Debugging LWC Tests in VS Code</span> </a></div></div></nav><div class="author-info"><div class="author-avatar"></div><div class="author-description"><h2 class="author-title"><span class="author-heading">Author:</span> Matt Goldspink</h2><p class="author-bio"> I'm a web developer based in the UK. I'm currently UI Architect at Vlocity, Inc, developing UI's on the Salesforce platform using a mix of Web Components, Angular.js and Lightning. <a class="author-link" href="/author/matt/" rel="author"> View all posts by Matt Goldspink </a></p></div></div><div class="comments-area" id="comments"> <input id="comment_parent" name="comment_parent" type="hidden" value=""/><p class="akismet_comment_form_privacy_notice">This site uses Akismet to reduce spam. <a href="https://akismet.com/privacy/" rel="nofollow noopener" target="_blank">Learn how your comment data is processed</a>.</p></div></main></div><aside class="widget-area col-md-3" id="secondary" role="complementary"><section class="widget widget_recent_entries" id="recent-posts-5"><h2 class="widget-title">Recent Posts</h2><ul><li> <a href="/salesforceway-podcast-interview-locker-service/">SalesforceWay Podcast Interview – Locker Service</a></li><li> <a href="/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a></li><li> <a aria-current="page" href="/testing-lightning-web-components/">Testing Lightning Web Components</a></li><li> <a href="/two-way-binding-lightning-web-components/">Two Way Binding in Lightning Web Components</a></li><li> <a href="/getting-started-with-lightning-web-components/">Getting Started with Lightning Web Components</a></li></ul></section><section class="widget widget_archive" id="archives-4"><h2 class="widget-title">Archives</h2><ul><li><a href="/2019/11/">November 2019</a></li><li><a href="/2019/02/">February 2019</a></li><li><a href="/2019/01/">January 2019</a></li><li><a href="/2016/08/">August 2016</a></li><li><a href="/2016/07/">July 2016</a></li><li><a href="/2016/04/">April 2016</a></li><li><a href="/2016/02/">February 2016</a></li><li><a href="/2015/12/">December 2015</a></li><li><a href="/2015/09/">September 2015</a></li><li><a href="/2015/08/">August 2015</a></li><li><a href="/2014/01/">January 2014</a></li><li><a href="/2013/07/">July 2013</a></li><li><a href="/2013/03/">March 2013</a></li><li><a href="/2013/02/">February 2013</a></li><li><a href="/2013/01/">January 2013</a></li><li><a href="/2011/05/">May 2011</a></li><li><a href="/2010/08/">August 2010</a></li><li><a href="/2010/07/">July 2010</a></li><li><a href="/2010/06/">June 2010</a></li><li><a href="/2010/05/">May 2010</a></li><li><a href="/2009/03/">March 2009</a></li><li><a href="/2006/01/">January 2006</a></li></ul></section></aside></div></div><footer class="site-footer container-fluid text-center" id="colophon" role="contentinfo"><div class="row"><div class="site-info"> <a href="https://wordpress.org/">Proudly powered by WordPress</a> <span class="sep"> | </span> Theme: ajaira by <a href="http://mrakib.me/" rel="designer">rakib</a>.</div></div></footer> <script id="syntaxhighlighter-core-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shCore.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-plain-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPlain.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-jscript-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushJScript.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-bash-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushBash.js" type="text/javascript"></script> <script id="syntaxhighlighter-brush-xml-js" src="/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushXml.js" type="text/javascript"></script> <script type="text/javascript">(function(){
+		var corecss = document.createElement('link');
+		var themecss = document.createElement('link');
+		var corecssurl = "/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shCore.css?ver=3.0.9b";
+		if ( corecss.setAttribute ) {
+				corecss.setAttribute( "rel", "stylesheet" );
+				corecss.setAttribute( "type", "text/css" );
+				corecss.setAttribute( "href", corecssurl );
+		} else {
+				corecss.rel = "stylesheet";
+				corecss.href = corecssurl;
+		}
+		document.head.appendChild( corecss );
+		var themecssurl = "/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shThemeRDark.css?ver=3.0.9b";
+		if ( themecss.setAttribute ) {
+				themecss.setAttribute( "rel", "stylesheet" );
+				themecss.setAttribute( "type", "text/css" );
+				themecss.setAttribute( "href", themecssurl );
+		} else {
+				themecss.rel = "stylesheet";
+				themecss.href = themecssurl;
+		}
+		document.head.appendChild( themecss );
+	})();
+	SyntaxHighlighter.config.strings.expandSource = '+ expand source';
+	SyntaxHighlighter.config.strings.help = '?';
+	SyntaxHighlighter.config.strings.alert = 'SyntaxHighlighter\n\n';
+	SyntaxHighlighter.config.strings.noBrush = 'Can\'t find brush for: ';
+	SyntaxHighlighter.config.strings.brushNotHtmlScript = 'Brush wasn\'t configured for html-script option: ';
+	SyntaxHighlighter.defaults['pad-line-numbers'] = false;
+	SyntaxHighlighter.all();
+
+	// Infinite scroll support
+	if ( typeof( jQuery ) !== 'undefined' ) {
+		jQuery( function( $ ) {
+			$( document.body ).on( 'post-load', function() {
+				SyntaxHighlighter.highlight();
+			} );
+		} );
+	}</script> <script id="ajaira-bootstrap-js-js" src="/wp-content/themes/ajaira/js/bootstrap.min.js" type="text/javascript"></script> <script id="ajaira-plugins-js" src="/wp-content/themes/ajaira/js/plugins.js" type="text/javascript"></script> <script id="ajaira-js" src="/wp-content/themes/ajaira/js/ajaira.js" type="text/javascript"></script> <script id="ajaira-skip-link-focus-fix-js" src="/wp-content/themes/ajaira/js/skip-link-focus-fix.js" type="text/javascript"></script> <div id="likes-other-gravatars"><div class="likes-text"><span>%d</span> bloggers like this:</div><ul class="wpl-avatars sd-like-gravatars"></ul></div> <!--[if IE]> <script type="text/javascript">if ( 0 === window.location.hash.indexOf( '#comment-' ) ) {
+				// window.location.reload() doesn't respect the Hash in IE
+				window.location.hash = window.location.hash;
+			}</script> <![endif]--> </body></html>
+<!-- Dynamic page generated in 0.283 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2026-12-02 16:13:56 -->
+<!-- Compression = gzip -->

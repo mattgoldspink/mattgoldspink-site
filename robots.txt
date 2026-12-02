@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /blog/wp-admin/
+Disallow: /blog/wp-content/
+Disallow: /blog/wp-includes/
+Disallow: /cgi-bin/
+Disallow: /downloads/
+
+Sitemap: https://www.mattgoldspink.co.uk/sitemap_index.xml

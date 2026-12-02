@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>programming &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/programming/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:34:11 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.6.8</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Node.js Best Practices</title>
+		<link>https://www.mattgoldspink.co.uk/node-js-best-practices/</link>
+					<comments>https://www.mattgoldspink.co.uk/node-js-best-practices/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 29 Aug 2016 11:42:28 +0000</pubDate>
+				<category><![CDATA[Node]]></category>
+		<category><![CDATA[node.js]]></category>
+		<category><![CDATA[programming]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16542</guid>
+
+					<description><![CDATA[<p>Node.js Best Practices This article was originally published on Codementor.io Node.js has become one of the most popular platforms over the last couple of years. It sure is easy to get started on those Node.js projects, but once you get beyond the basic Hello World app, knowing how to best structure your code and how ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/node-js-best-practices/">Node.js Best Practices</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Node.js Best Practices</p>
+<p>This article was originally published on<a href="https://www.codementor.io/nodejs/tutorial/nodejs-best-practices" target="_blank"> Codementor.io</a></p>
+<p>Node.js has become one of the <a href="https://www.codementor.io/learn-programming/beginner-programming-language-job-salary-community">most popular platforms</a> over the last couple of years. It sure is easy to get started on those Node.js projects, but once you get beyond the basic <code>Hello World</code> app, knowing how to best structure your code and how to deal with errors can sometimes become a nightmare (as with most languages and frameworks).</p>
+<p>And unfortunately, that nightmare makes all the difference between a rock solid production application and a launch disaster.</p>
+<p>With that said, let&#8217;s take a look at a few best Node.js practices that will keep you safe from the most common Node.js traps.</p>
+<h2>1. Start all projects with <code>npm init</code></h2>
+<p>Most people are familiar with NPM as a way to install dependencies, but it is so much more than this. First, I highly recommend creating a new project using <code>npm init</code>, like so:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ mkdir my-new-project
+$ cd my-new-project
+$ npm init
+</pre>
+<p>This will create a new <code>package.json</code> for you which allows you to add a bunch of metadata to help others working on the project have the same setup as you.</p>
+<p>For example, I usually open the <code>package.json</code> and add a specific version of Node.js I plan to run on, by adding:</p>
+<pre class="brush: jscript; title: ; notranslate">
+&quot;engines&quot;: {
+&quot;node&quot;: &quot;6.2.0&quot;
+}
+</pre>
+<hr />
+<p><em style="color: #808080;">Read more: <a href="https://www.codementor.io/nodejs/tutorial/how-to-use-json-files-in-node-js">How to Use JSON files in Node.js</a></em></p>
+<hr />
+<h2>2. Setup <code>.npmrc</code></h2>
+<p>If you’ve used npm before, you may have come across the <code>- -save</code> flag which updates the <code>package.json</code> with the dependency. When other developers clone the project, they can be sure to have the right dependencies because of this. Unfortunately, remembering to add the flag can be a problem.</p>
+<p>In addition, NPM adds a leading caret <code>^</code> to all versions. Consequently, when someone runs <code>npm install</code>, they may get different versions of the modules than what you have. While updating <a href="https://www.codementor.io/nodejs/tutorial/list-of-useful-nodejs-modules">modules</a> is always a good practice, having a team of developers all running against slightly different versions of dependencies can lead to differences in behaviour or availability of APIs.</p>
+<p>Therefore, it’s a good idea to have everyone on the same version. To make this easier for everyone, the <code>.npmrc</code> file has some useful properties that can make sure <code>npm install</code> always updates the <code>package.json</code> and enforces the version of installed dependency to be an exact match.</p>
+<p>Simply run the following lines in your terminal:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ npm config set save=true
+$ npm config set save-exact=true
+</pre>
+<p>Now when you run <code>npm install</code>, you can be sure the dependency is saved and will be locked down to the version you installed.</p>
+<h2>3. Add scripts to your <code>package.json</code></h2>
+<p>If there’s one thing all applications need, it’s a launch script. Knowing which file to call first and with what arguments can be an epic adventure of discovery on some projects. Good thing NPM has a standard way to start all node applications.</p>
+<p>Simply add a <code>scripts</code> property and object to your <code>package.json</code> with a <code>start</code> key. It’s value should be the command to launch your app. For example:</p>
+<pre class="brush: jscript; title: ; notranslate">
+&quot;scripts&quot;: {
+&quot;start&quot;: &quot;node myapp.js&quot;
+}
+</pre>
+<p>As soon as someone runs <code>npm start</code>, NPM will run <code>node myapp.js</code> with all the dependencies from <code>node_modules/.bin</code> on your <code>$PATH</code>. This means you can avoid having to do global installs of NPM modules.</p>
+<p>There’s a couple of other script hooks worth knowing:</p>
+<pre class="brush: jscript; title: ; notranslate">
+&quot;scripts&quot;: {
+&quot;postinstall&quot;: &quot;bower install &amp;amp;&amp;amp; grunt build&quot;,
+&quot;start&quot;: &quot;node myapp.js&quot;,
+&quot;test&quot;: &quot;node ./node_modules/jasmine/bin/jasmine.js&quot;
+}
+</pre>
+<p>The <code>postinstall</code> script is run after <code>npm install</code> is run. There’s also <code>preinstall</code> if you need to run something before all the NPM dependencies are installed.</p>
+<p>The <code>test</code> script is run when someone runs <code>npm test</code>. This is a nice simple way for someone to be able to run your tests without figuring out if you’ve chosen to use <a href="http://jasmine.github.io/">Jasmine</a>, <a href="https://mochajs.org/">Mocha</a>, <a href="http://www.seleniumhq.org/">Selenium</a>, etc.</p>
+<p>You can add your own custom scripts here, too. They can then be run using <code>npm run-script {name}</code> — a simple way for you to give your team a central set of launch scripts.</p>
+<h2>4. Use environment variables</h2>
+<p>Configuration management is always a big topic in any language. How do you decouple your code from the databases, services, etc. that it has to use during development, QA, and production?</p>
+<p>The recommended way in Node.js is to use environment variables and to look up the values from  <code>process.env</code> in your code. For example, to figure out which environment you’re running on, check the <code>NODE_ENV</code> environment variables:</p>
+<pre class="brush: jscript; title: ; notranslate">
+console.log(&quot;Running in :&quot;  + process.env.NODE_ENV);
+</pre>
+<p>This is now a standard variable name used across most cloud-hosting vendors.</p>
+<p>If you need to load further configurations, you can use a module like <a href="https://github.com/indexzero/nconf">https://github.com/indexzero/nconf</a>.</p>
+<h2>5. Use a style guide</h2>
+<p>I know we’ve all had those moments where we open a new file from another project for the first time or the file came from a different developer, we then spend the next hour reformatting the braces to be on different lines, changing the spaces to tabs, and vice versa. The problem here is a mixture of opinionated developers and no team/company standard style guide.</p>
+<p>It’s far easier to understand code on a codebase if it’s all written in a consistent style. It also reduces the cognitive overhead of whether you should be writing with tabs or spaces. If the style is dictated (and enforced using JSHint or JSCS) then all of sudden, the codebase becomes a lot more manageable.</p>
+<p>You don’t have to come out with your own rules either, sometimes it’s better to pick an existing set of guidelines and follow them. Here are some good examples:</p>
+<ul>
+<li>Airbnb &#8211; <a href="https://github.com/airbnb/javascript">https://github.com/airbnb/javascript</a></li>
+<li>Google &#8211; <a href="https://google.github.io/styleguide/javascriptguide.xml">https://google.github.io/styleguide/javascriptguide.xml</a></li>
+<li>jQuery &#8211; <a href="https://contribute.jquery.org/style-guide/js/">https://contribute.jquery.org/style-guide/js/</a></li>
+</ul>
+<p>Just pick one and stick with it!</p>
+<h2>6. Embrace async</h2>
+<p>I’m sure you’ve heard all the hype about <em>promises</em>, maybe even heard a little about <em>async / await</em> and <em>generators</em> in ES2016. The key idea behind all these techniques is making your code <em>async</em>.</p>
+<p>The problem with synchronous functions in JavaScript is that they block any other code from running until they complete. However, synchronous code makes the flow of your application logic easy to understand. On the other hand, async structures like <em>promises</em> actually bring back a lot of that reasoning while keeping your code free from blockages.</p>
+<p>So first, I highly recommend running your app (during development only) with the <code>--trace-sync-io</code> flag. This will print a warning and stack trace whenever your application uses a synchronous API.</p>
+<p>There are plenty of great articles about how to use <em>promises</em>, <em>generators</em> and <em>async / await</em>. I don&#8217;t need to duplicate other great work that&#8217;s already available, so here’s a few links to get you started:</p>
+<ul>
+<li>Promises &#8211; <a href="http://www.html5rocks.com/en/tutorials/es6/promises/">http://www.html5rocks.com/en/tutorials/es6/promises/</a></li>
+<li>Async / Await &#8211; <a href="https://www.twilio.com/blog/2015/10/asyncawait-the-hero-javascript-deserved.html">https://www.twilio.com/blog/2015/10/asyncawait-the-hero-javascript-deserved.html</a></li>
+<li>Generators &#8211; <a href="https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Iterators_and_Generators">https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Iterators_and_Generators</a></li>
+</ul>
+<h2>7. Handle errors</h2>
+<p>Having an error bring down your entire app in production is never a great experience. Good exception management is important for any app, and the best way to deal with errors is to use the async structures above. For example, <em>promises</em> provide a <code>.catch()</code> handler that will propagate all errors to be dealt with, cleanly.</p>
+<p>Let’s say you have a chain of promises, and any one of which could suddenly fail, you can easily handle the error like so:</p>
+<pre class="brush: jscript; title: ; notranslate">
+doSomething()
+.then(doNextStage)
+.then(recordTheWorkSoFar)
+.then(updateAnyInterestedParties)
+.then(tidyUp)
+.catch(errorHandler);
+</pre>
+<p>In the example above, it doesn’t matter which of the earlier functions could have failed, any error will end up in the <code>errorHandler</code>.</p>
+<h2>8. Ensure your app automatically restarts</h2>
+<p>Okay, so you followed the best practice to handle errors. Unfortunately, some error from a dependency still, somehow, brought down your app 🙁</p>
+<p>This is where it’s important to ensure you use a <em>process manager</em> to make sure the app recovers gracefully from a runtime error. The other scenario where you need it to restart is if the entire server you’re running on went down. In that situation, you want minimal downtime and for you application to restart as soon as the server is alive again!</p>
+<p>I’d recommend using KeyMetric’s <strong>PM2</strong> <a href="http://pm2.keymetrics.io/">http://pm2.keymetrics.io/</a> to manage your process.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/0abd382233f3d175eda8c9b4.png" alt="enter image description here" title="enter image title here"/></p>
+<p>First, install it as a global module:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ npm install pm2 -g
+</pre>
+<p>Then to launch your process, you should run:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ pm2 start myApp.js
+</pre>
+<p>To handle restarting after the server crashes, you can follow the PM2 guide for you platform:</p>
+<ul>
+<li><a href="http://pm2.keymetrics.io/docs/usage/startup/">http://pm2.keymetrics.io/docs/usage/startup/</a></li>
+</ul>
+<h2>9. Cluster your app to improve performance and reliability</h2>
+<p>By default Node.js is run in a single process. Ideally, you want one process for each CPU core so that you can distribute the work load across all the cores. This improves scalability of web apps processing HTTP requests and performance in general. In addition to this, if one worker crashes, the others are still available to handle requests.</p>
+<p>One of the other benefits of using a process manager like PM2 is that it supports clustering out of the box:</p>
+<ul>
+<li><a href="http://pm2.keymetrics.io/docs/usage/cluster-mode/">http://pm2.keymetrics.io/docs/usage/cluster-mode/</a></li>
+</ul>
+<p>To start up multiple instances of your app for each core on a machine, you’d simply run:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ pm2 start myApp.js -i max
+</pre>
+<p>One thing to bear in mind is that each process is standalone — they don’t share memory, or resources. Each process will open it’s own connections to databases, for example. Always keep that in mind as you code. A useful tool people use to share session state, for example,  is <a href="https://www.sitepoint.com/using-redis-node-js/">Redis</a>, this provides an in-memory datastore that can be quickly accessed by all the processes to store session related data.</p>
+<h2>10. Require all your dependencies up front</h2>
+<p>I’ve seen many developers write code like this:</p>
+<pre class="brush: jscript; title: ; notranslate">
+app.get(&quot;/my-service&quot;, function(request, response) {
+var datastore = require(&quot;myDataStoreDep&quot;)(someConfig);
+
+datastore.get(req.query.someKey)
+// etc, ...
+});
+</pre>
+<p>The problem with the code above is that when someone makes a request to <code>/my-service</code>, the code will now load all files required by <code>myDataStoreDep</code> — any of which could throw an exception. Additionally, when the configuration is passed on, there could also be an error at that point which can bring down the entire process. In addition, we don’t know how long that <strong>synchronous</strong> setup of a resource will take. At this point in the code, we essentially block <strong>all</strong> other requests from being handled!</p>
+<p>So you should always load all your dependencies upfront and configure them upfront. That way, you&#8217;ll know from the startup if there is a problem, not three to four hours after your app has gone live in production!</p>
+<h2>11. Use a logging library to increase errors visibility</h2>
+<p><code>console.log</code> is great but it has limits in a production application. Trying to sift through thousands of lines of logs to find the cause of the bug… which I guarantee you <strong>will</strong> have to do at some point, is painful!</p>
+<p>A mature logging library can help with this. First, they allow you to set levels for each log message — whether it’s a <code>debug</code>, <code>info</code>, <code>warning</code>, or <code>error</code>. In addition, they typically allow you to log to different files or even remote datastore.</p>
+<p>In my applications, for example, I typically log to <a href="https://www.loggly.com/">https://www.loggly.com/</a>. Loggly allows me to quickly search all my log messages using patterns. In addition, it can alert me if a threshold is reached — for example, if my web application starts returning <code>500 SERVER ERROR</code> messages to my users for a period longer than 30 seconds, Loggly can send me a message and I can figure out what’s going on.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/f81901934cbd4dd81bc8e32d.jpg" alt="enter image description here" title="enter image title here"/></p>
+<p>So what library should you use? Again this is always up for opinions. I personally like to use <code>winston</code> &#8211; <a href="https://github.com/winstonjs/winston.">https://github.com/winstonjs/winston.</a></p>
+<h2>12. Use <code>Helmet</code> if you’re writing a web app</h2>
+<p>If you’re writing a web application, there are a lot of common best practices that you should follow to secure your application:</p>
+<ul>
+<li>XSS Protection</li>
+<li>Prevent Clickingjacking using <code>X-Frame-Options</code></li>
+<li>Enforcing all connections to be HTTPS</li>
+<li>Setting a <code>Context-Security-Policy</code> header</li>
+<li>Disabling the <code>X-Powered-By</code> header so attackers can’t narrow down their attacks to specific software</li>
+</ul>
+<p>Instead of remembering to configure all these headers, Helmet will set them all to sensible defaults for you, and allow you to tweak the ones that you need.</p>
+<p>It’s incredibly simple to set up on an Express.js application:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ npm install helmet
+</pre>
+<p>And then in your code when setting up Express add:</p>
+<pre class="brush: jscript; title: ; notranslate">
+var helmet = require('helmet');
+app.use(helmet());
+</pre>
+<h2>13. Monitor your applications</h2>
+<p>Getting notified when something goes wrong with your application is critical on production applications. You don’t want to check your Twitter feed and see thousands of angry users telling you your <a href="https://www.codementor.io/learn-programming/server-down-what-to-do-when-my-server-crashes">servers are down</a> or your <a href="https://www.codementor.io/learn-programming/what-to-do-when-your-website-is-broken">app is broken</a> and has been for the last few hours. So having something <a href="https://www.codementor.io/javascript/tutorial/debug-monitor-performance-client-side-apps-datadog-pingdom-pagerduty-kibana-elastic">monitoring and alerting you</a> to critical issues or abnormal behaviour is important.</p>
+<p>We already discussed PM2 for process management. In addition it’s developers <a href="https://keymetrics.io">KeyMetrics.io</a> run a process monitoring SaaS with integration with PM2 baked in. It’s very simple to enable and they have a free plan which is a great starting point for a lot of developers. Once you’ve signed up for KeyMetrics, you can simply run:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ pm2 interact [public_key] [private_key] [machine_name]
+</pre>
+<p>This will start sending memory &amp; CPU usage data, plus exception reporting to key metrics servers to view from their dashboard. You can also view latency of your http requests, or set up events when problems occur (for example timeouts to downstream dependencies).</p>
+<p>In addition, Loggly (that we mentioned earlier) also provides monitoring based off logs. Both tools in combination can provide you with a way to quickly react to problems before they get out of hand.</p>
+<h2>14. Test your code</h2>
+<blockquote><p>
+  Yeah, yeah, yeah &#8211; I know I should be testing. TDD and all that jazz!</p></blockquote>
+<p>Seriously though, testing will save your ass on many occasions. Like creating any new habit, it’s painful to start and keep up the momentum. It gets in the way of your <a href="https://www.codementor.io/learn-development/speed-up-web-development-process">speed of development</a>. However, I can talk from experience that once the first few production issues occur on a project with no tests, you’ll wish you had in the first place.</p>
+<p>No matter what stage you are on a project, it’s never too late to introduce testing. My advice is start small, start simple. I’d also highly recommend writing a test for every bug that gets reported. That way you know:</p>
+<ul>
+<li>How to reproduce the bug (make sure your test fails first!)</li>
+<li>That the bug is fixed (make sure you test passes after you fix the issue)</li>
+<li>That the bug will never occur again (make sure you run your tests on every new deployment)</li>
+</ul>
+<p>There’s a lot of testing libraries. I personally stick with <a href="http://jasmine.github.io/2.0/node.html">Jasmine</a> because I’ve used it for a long time now, but <code>Mocha</code>,  <code>chai</code> or any other libraries are great too. If you’re writing a web application too I’d also highly recommend <a href="https://github.com/visionmedia/supertest">Supertest</a> to black box test your web end points.</p>
+<hr />
+<p><em style="color: #808080;">Interested with unit testing? Read the first part of our <a href="https://www.codementor.io/nodejs/tutorial/unit-testing-nodejs-tdd-mocha-sinon">Unit Testing and TDD in Node.js</a> series</em></p>
+<hr />
+<p>###Wrapping up</p>
+<p>And with that, ladies and gentlemen, those are my nominees for the &#8220;top 14 best practices&#8221; of Node.js.</p>
+<p>If you would like to nominate an additional Node.js best practices, please do so in the comments. Let&#8217;s save the world of Node.js projects together! 🙂</p>
+<p>###Other tutorials you might be interested in</p>
+<ul>
+<li><a href="https://www.codementor.io/nodejs/tutorial/build-website-from-scratch-using-expressjs-and-bootstrap">Building a Website from Scratch with ExpressJS and Bootstrap</a></li>
+<li><a href="https://www.codementor.io/nodejs/tutorial/introduction-to-nodejs-microservices-senecajs">Quick Intro to Node.JS Microservices: Seneca.JS</a></li>
+<li><a href="https://www.codementor.io/nodejs/tutorial/integrate-mailchimp-with-nodejs-app">How to Integrate MailChimp with your NodeJS app</a></li>
+<li><a href="https://www.codementor.io/nodejs/tutorial/how-to-write-a-web-scraper-in-nodejs">How to write a web scraper in Node.js</a></li>
+</ul>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/node-js-best-practices/">Node.js Best Practices</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/node-js-best-practices/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16542</post-id>	</item>
+		<item>
+		<title>7 Steps to Debug Efficiently and Effectively</title>
+		<link>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/</link>
+					<comments>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Fri, 11 Sep 2015 08:09:10 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[bugs]]></category>
+		<category><![CDATA[debugging]]></category>
+		<category><![CDATA[programming]]></category>
+		<category><![CDATA[test]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16514</guid>
+
+					<description><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way! This post was originally published on Codementor.io I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way!</p>
+<p>This post was originally published on <a href="https://www.codementor.io/learn-programming/how-to-debug-code-efficiently-and-effectively" target="_blank">Codementor.io</a></p>
+<p>I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, but at some point someone will find that one value or that set of clicks brings my day crashing down. I’m used to it now. It’s all part of the process of being a developer. But when that ticket comes in from a QA person, I want to be able to kill that bug as quickly as I can. So here’s some tips I’ve picked up that help me close up bugs quickly and easily!</p>
+<h2>1) Always reproduce the bug before you start changing code</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3125c1a126bd613c5e70076f.png" alt="" title="enter image title here" /></p>
+<p>So many times I have seen the description of a problem, immediately made some random assumptions, proceeded to make changes, checked in the code, closed the ticket and sat there pleased with myself, only to find out that the next day someone re-opened the ticket and said it’s not fixed.</p>
+<p>Chances are I fixed something, but without having reproduced the original bug, I have no idea what have I actually done. So, always find the exact steps to reproduce the bug. If you can’t reproduce it, find someone who can! Your time is precious- don’t let people “assure” you they saw it. Have them prove it to you and then reproduce it for yourself. There’s nothing worse than spending hours on a wild goose chase!</p>
+<h2>2) Understand stack traces</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/721f176b091e997f3f47936d.png" alt="" title="enter image title here" /></p>
+<p>Not every bug will have a stack trace, but most of them do. The ability to read and understand them in seconds is an incredible skill. The key to remember is that the root cause, the filthy culprit that broke your perfect day, is usually wrapped up several layers deep. So work from the bottom of the scary long stack trace upwards to find the root cause!</p>
+<p>I’ve picked out a few stack traces I found scattered across the internet. Here’s a relatively easy one to start with- see if you can spot the root cause.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/d490cc5d143a8acdd8ce1062.png" alt="" title="enter image title here" /></p>
+<p>The root cause is the last “Caused by” line, so here it’s “java.lang.ClassNotFoundException: com.badlogic.gdx.graphics.g2d.Batch”. It looks like someone didn’t setup the class path for this Java app correctly and hence the developer needs to add the missing class to it.</p>
+<p>Let’s try another one I found on Google. This time, can you figure out which file, method and line of code the bug is triggered on?</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/e4ec0cc48582c7dcb4f4b819.png" alt="" title="enter image title here" /></p>
+<p>Just as before, we look for the last “Caused by”. This time, when we look at the very next line it will tell us exactly where the error occurred in the code.</p>
+<p>Now, here’s great piece of advice for reading stack traces:</p>
+<p><strong>Look for the last time in the stack trace that it touched YOUR code</strong></p>
+<p>It sucks to say it, but 99% of time the stack trace will come from a bad assumption in your OWN code. So, in the above screenshot, someone did something wrong in <strong>com.example.myapp.NameUtil.toFullName</strong> (line 6 in fact!). Now it may not be that exact line which has the bug, but you’ll need to work backwards up through the code to find where a bad argument was perhaps passed in. Which brings me to the next piece of advice:</p>
+<p><strong>Always wrap exceptions thrown to you</strong></p>
+<p>You know that <strong>NullPointerException</strong> you discarded because you think it&#8217;ll be obvious that it was a <strong>NullPointerException</strong>?  Ask your future self who in 6 months time will be cursing at the screen saying &#8220;but what&#8217;s the cause?&#8221;. Always wrap an exception you caught! Being able to track that root cause when something goes wrong will save you hours of pain!</p>
+<h2>3) Write a test case that reproduces the bug</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/0db56002e3e0ff6b2f26120c.png" alt="" title="enter image title here" /></p>
+<p>I hear you… <strong><em>“Aww man! You had throw the T word out there!”</em></strong>. I’m not a TDD purist, but I know that the times I’ve written a test case in Jasmine, JUnit or XCUnit to help me diagnose and close out a bug have felt incredible. For one, it keeps you focused on just that one bug. It also speeds up your fix time because you no longer need to launch a full app and click around 6 or 7 times just reach the screen which crashes. Finally it’ll help ensure your bug never returns!</p>
+<h2>4) Know you error codes</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3f4c954c89daa0a736daa0b3.png" alt="" title="enter image title here" /></p>
+<p>This is a bit of strange one to hear, but given how fundamental HTTP is to pretty much every app these days, knowing what the HTTP error code means can be a huge help in diagnosing bugs!</p>
+<ul>
+<li>404 &#8211; You might have the wrong url in your app</li>
+<li>401 &#8211; Your credentials are likely wrong</li>
+<li>418 &#8211; You’re talking to a teapot! (seriously <a href="https://tools.ietf.org/html/rfc2324">https://tools.ietf.org/html/rfc2324</a>)</li>
+<li>429 &#8211; You’re making too many requests</li>
+</ul>
+<p>If you get an HTTP error code, always Google it to make sure you understand it. Again, it’ll save you a lot of time! The same goes for Database drivers and other protocols. If you see an error code, Google it with the name of the database and look for the official docs.</p>
+<h2>5) Google! Bing! Duck! Duck! Go!</h2>
+<p><img src="https://www.filepicker.io/api/file/EC0eCSNaxpdKnFEnsVQn" alt="enter image description here" title="enter image title here" /></p>
+<p>Whatever your search engine of choice is, you&#8217;re sure to find a helpful answer somewhere in the internet. Just gather up as much information as possible before you hit &#8220;search&#8221; in the search engine.</p>
+<h2>6) Pair program your way out of it</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/34e4bc2153e791fbc735f4d2.jpg" alt="" title="enter image title here" /></p>
+<p>If you find yourself spending more than 30 minutes hacking away and not making any progress, stop right there! Bring in a colleague, a friend (or a <a href="https://www.codementor.io/experts">CodeMentor</a>) and talk them through it. Show them the bug and the code, tell them everything that you’ve tried and explain to them what you think the problem is. You would be shocked to find out how often just the simple fact that you’re talking it through and having to explain it to someone else can suddenly help you see what the issue really is. Other times, it might actually be a complex issue (like a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>) and having a second set of eyes can help pick up edge cases and scenario’s you have not even considered.</p>
+<h2>7) Celebrate your fix</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/96cd85d33f0c05193bafb19d.png" alt="" title="enter image title here" /></p>
+<p>Whether you turned a test from red to green or closed out a ticket on your queue, give yourself a solid high-five- you just saved the day! You deserve all the credit coming your way on this one.</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16514</post-id>	</item>
+	</channel>
+</rss>

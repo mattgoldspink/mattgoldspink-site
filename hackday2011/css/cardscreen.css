@@ -1,0 +1,170 @@
+.cardscreen .stat {
+	margin: 0 0.6em;
+	font-size: 0.9em;
+}
+
+.cardscreen .stat .name {
+	float: left;
+}
+
+.cardscreen .stat .value {
+	float: right;
+}
+
+.cardscreen .borough, .cardscreen .img {
+	text-align: center;
+	margin: 0 auto;
+	color: #FFF
+}
+
+.cardscreen .borough {
+	margin-top: 0.7em;
+}
+
+.cardscreen .img {
+	margin-top: 0.7em;
+}
+
+.cardscreen .x-docked-bottom .x-toolbar-title, .result .x-docked-bottom .x-toolbar-title{
+	text-align: left;
+	font-size: 1em;
+	margin-left: 0.9em;
+}
+
+.statusbar {
+	height: 1em;
+	margin-bottom: 1em;
+}
+.statusbar .x-toolbar-title {
+	font-family: Arial;
+	font-size: 0.6em;
+}
+
+.homescreen, .cardscreen {
+	background-color: #000;
+}
+
+.homescreen img { 
+	margin-top: 3em;
+	/*-webkit-transform: scale(1.5, 1.5);
+    -webkit-transition: all 5s ease-in-out;*/
+}
+
+.x-list .x-list-item .x-list-item-body {
+	margin-top: 0.3em;
+}
+
+body * {
+	text-transform: uppercase;
+	font-family:  Arial ;
+	/*letter-spacing: 0.2em;*/
+	font-weight: bold !important;
+}
+
+.x-toolbar-dark {
+	background-color: #000;
+	background-image: none;
+}
+
+.won .win, .lose {
+	display: block;
+}
+.won .lose, .win {
+	display: none;
+}
+
+#bowler {
+  margin: 0 auto;
+}
+ 
+#win {
+  margin-top: -150px;
+}
+ 
+#bother, #goody{
+  margin-top: -411px;
+  margin-left: 40%;
+}
+
+@-webkit-keyframes pop-up-cockney {
+ 0% {
+     display:none;
+     top: 6em;
+     left: 3em;
+ }
+ 100% {
+    top: 0em;
+	left: -0.4em;
+ }
+}
+
+.homescreen #cockney { 
+	margin-top: 0.6em;
+	float: left;
+	width: 100px;
+	z-index: 1;
+	margin-left: 10px;
+	margin-right: -200px;
+	position: relative;
+	top: 0em;
+	left: -0.4em;
+	-webkit-transform: rotate(-41deg);
+	-webkit-animation-name: pop-up-cockney;
+	-webkit-animation-duration: 1s;
+	-webkit-animation-direction: alternate;
+	-webkit-animation-timing-function: ease-in-out;
+	-webkit-animation-iteration-count: 1;
+}
+
+@-webkit-keyframes pulse {
+ 0% {
+     -webkit-transform: scale(1.0);
+ }
+ 50% {
+     -webkit-transform: scale(1.1);
+ }
+ 100% {
+     -webkit-transform: scale(1.0);
+ }
+}
+
+.homescreen #logo { 
+	margin-top: 5em;
+	width: 220px;
+	z-index:5;
+	float: left;
+	margin-right:-150px;
+	position:relative;
+	-webkit-animation-name: pulse;
+	-webkit-animation-duration: 1s;
+	-webkit-animation-direction: alternate;
+	-webkit-animation-timing-function: ease-in-out;
+	-webkit-animation-iteration-count: 100;
+}
+
+@-webkit-keyframes pop-up-posho {
+ 0% {
+     display:none;
+     top: 6em;
+     left: 1em;
+ }
+ 100% {
+	top: 1em;
+	left: 3em;
+ }
+}
+.homescreen #posho { 
+	margin-top: 0.5em;
+	float: left;
+	width: 100px;
+	z-index: 0;
+	position: relative;
+	-webkit-transform: rotate(35deg);
+	top: 1em;
+	left: 3em;
+	-webkit-animation-name: pop-up-posho;
+	-webkit-animation-duration: 1s;
+	-webkit-animation-direction: alternate;
+	-webkit-animation-timing-function: ease-in-out;
+	-webkit-animation-iteration-count: 1;
+}

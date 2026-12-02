@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>Ubuntu &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/ubuntu/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Fri, 26 Jul 2013 09:52:28 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.6.7</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Tomcat6 issues upgrading to Ubuntu 10.4 Lucid Lynx</title>
+		<link>https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/</link>
+					<comments>https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 03 May 2010 20:07:21 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<category><![CDATA[Java]]></category>
+		<category><![CDATA[Ubuntu]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=1178</guid>
+
+					<description><![CDATA[<p>I thought I&#8217;d post this in case anyone else hits similar issues upgrading to Ubuntu 10.4. So after following all the steps I decided to keep my existing tomcat6 script under /etc/init.d/tomcat6 because I&#8217;d customised it for launching Subsonic Music Server. However after restarting my machine after upgrading I noticed subsonic was not running. So ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/">Tomcat6 issues upgrading to Ubuntu 10.4 Lucid Lynx</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>I thought I&#8217;d post this in case anyone else hits similar issues upgrading to Ubuntu 10.4. So after following all the steps I decided to keep my existing tomcat6 script under /etc/init.d/tomcat6 because I&#8217;d customised it for launching <a href="http://www.subsonic.org/">Subsonic Music Server</a>. However after restarting my machine after upgrading I noticed subsonic was not running. So I dug a bit deeper and found that I was missing the jsvc package. Running:</p>
+<p>sudo apt-get install jsvc</p>
+<p>got me sorted and Subsonic is back alive!</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/">Tomcat6 issues upgrading to Ubuntu 10.4 Lucid Lynx</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/tomcat6-issues-upgrading-to-ubuntu-10-4-lucid-lynx/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1178</post-id>	</item>
+	</channel>
+</rss>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Ext.js &#8211; Cancel a load on an Ext.data.Store	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:35:26 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+	<item>
+		<title>
+		By: korndeang		</title>
+		<link>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-36008</link>
+
+		<dc:creator><![CDATA[korndeang]]></dc:creator>
+		<pubDate>Tue, 09 Jul 2013 07:05:13 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15788#comment-36008</guid>
+
+					<description><![CDATA[Ok after follow all,
+
+i got this line error:
+MG/data/AbstractStorePatch.js
+line 19 : request = me.proxy.read(operation, me.onProxyLoad, me);
+
+chrome: Uncaught TypeError: Cannot convert null to object ext-all-debug.js:76562
+me.read.callback ext-all-debug.js:76562
+Ext.apply.callback ext-all-debug.js:7178
+Ext.define.onProxyLoad ext-all-debug.js:76889
+Ext.define.processResponse ext-all-debug.js:70749
+(anonymous function) ext-all-debug.js:70953
+Ext.apply.callback ext-all-debug.js:7178
+Ext.define.onComplete ext-all-debug.js:32639
+Ext.define.onStateChange ext-all-debug.js:32588
+(anonymous function)
+
+it related my tree store loading proxry]]></description>
+			<content:encoded><![CDATA[<p>Ok after follow all,</p>
+<p>i got this line error:<br />
+MG/data/AbstractStorePatch.js<br />
+line 19 : request = me.proxy.read(operation, me.onProxyLoad, me);</p>
+<p>chrome: Uncaught TypeError: Cannot convert null to object ext-all-debug.js:76562<br />
+me.read.callback ext-all-debug.js:76562<br />
+Ext.apply.callback ext-all-debug.js:7178<br />
+Ext.define.onProxyLoad ext-all-debug.js:76889<br />
+Ext.define.processResponse ext-all-debug.js:70749<br />
+(anonymous function) ext-all-debug.js:70953<br />
+Ext.apply.callback ext-all-debug.js:7178<br />
+Ext.define.onComplete ext-all-debug.js:32639<br />
+Ext.define.onStateChange ext-all-debug.js:32588<br />
+(anonymous function)</p>
+<p>it related my tree store loading proxry</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: korndeang		</title>
+		<link>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-36007</link>
+
+		<dc:creator><![CDATA[korndeang]]></dc:creator>
+		<pubDate>Tue, 09 Jul 2013 06:53:08 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15788#comment-36007</guid>
+
+					<description><![CDATA[Your post what i looking for, but i got error: 	
+in file ext-all-debug.js (line 76562)
+delete me.lastOptions.callback;]]></description>
+			<content:encoded><![CDATA[<p>Your post what i looking for, but i got error:<br />
+in file ext-all-debug.js (line 76562)<br />
+delete me.lastOptions.callback;</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Matt Goldspink		</title>
+		<link>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-35989</link>
+
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Sun, 24 Feb 2013 11:49:24 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15788#comment-35989</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-35988&quot;&gt;dbrin&lt;/a&gt;.
+
+That&#039;s true, but in certain cases you may only want to cancel one specific request/load. Two examples that I&#039;ve come across are
+
+&lt;ul&gt;
+	&lt;li&gt;when an app also has a server-side logging/tracking framework which you don&#039;t want to prevent requests from hitting the server on&lt;/li&gt; 
+        &lt;li&gt;another one is when an app is made of losely coupled/re-usable components which can be added onto a Portal style app. You don&#039;t want one portlet to be able to cancel the AJAX requests of the others&lt;/li&gt;
+&lt;/ul&gt;]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-35988">dbrin</a>.</p>
+<p>That&#8217;s true, but in certain cases you may only want to cancel one specific request/load. Two examples that I&#8217;ve come across are</p>
+<ul>
+<li>when an app also has a server-side logging/tracking framework which you don&#8217;t want to prevent requests from hitting the server on</li>
+<li>another one is when an app is made of losely coupled/re-usable components which can be added onto a Portal style app. You don&#8217;t want one portlet to be able to cancel the AJAX requests of the others</li>
+</ul>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: dbrin		</title>
+		<link>https://www.mattgoldspink.co.uk/ext-js-cancel-a-load-on-an-ext-data-store/#comment-35988</link>
+
+		<dc:creator><![CDATA[dbrin]]></dc:creator>
+		<pubDate>Fri, 22 Feb 2013 04:15:21 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15788#comment-35988</guid>
+
+					<description><![CDATA[Or you could use a heavy handed approach and call Ext.Ajax.abortAll();]]></description>
+			<content:encoded><![CDATA[<p>Or you could use a heavy handed approach and call Ext.Ajax.abortAll();</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

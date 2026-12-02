@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Using grunt with Ext.js 4.x projects	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:35:01 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+	<item>
+		<title>
+		By: Matt Goldspink		</title>
+		<link>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-36003</link>
+
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 03 Jun 2013 21:49:46 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15801#comment-36003</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-36000&quot;&gt;Jamie&lt;/a&gt;.
+
+Hi Jamie,
+
+Apologies for the delay in responding. I&#039;ve been travelling for the last few weeks without internet access.
+
+It&#039;s not immediately obvious, but I suspect you may have something misconfigured in the task. Can you head over to github page and create a new issue: https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/new with details about your grunt config and the directory structure. Also if you could run with &quot;grunt -v&quot; and give the output, that will hopefully help me debug it.
+
+Thanks,
+Matt]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-36000">Jamie</a>.</p>
+<p>Hi Jamie,</p>
+<p>Apologies for the delay in responding. I&#8217;ve been travelling for the last few weeks without internet access.</p>
+<p>It&#8217;s not immediately obvious, but I suspect you may have something misconfigured in the task. Can you head over to github page and create a new issue: <a href="https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/new" rel="nofollow ugc">https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/new</a> with details about your grunt config and the directory structure. Also if you could run with &#8220;grunt -v&#8221; and give the output, that will hopefully help me debug it.</p>
+<p>Thanks,<br />
+Matt</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Matt Goldspink		</title>
+		<link>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-36002</link>
+
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 03 Jun 2013 21:46:20 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15801#comment-36002</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-35998&quot;&gt;Giuseppe&lt;/a&gt;.
+
+Hi Guiseppe,
+
+Apologies for the delay in responding. I&#039;ve been travelling for the last few weeks without internet access.
+
+At a guess you&#039;re trying to run on Windows. There&#039;s a known bug (https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/28) which I&#039;m still working on fixing. If you follow that issue I&#039;ll be sure to update it once it&#039;s fixed. Apologies for the hassle.
+
+Matt]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-35998">Giuseppe</a>.</p>
+<p>Hi Guiseppe,</p>
+<p>Apologies for the delay in responding. I&#8217;ve been travelling for the last few weeks without internet access.</p>
+<p>At a guess you&#8217;re trying to run on Windows. There&#8217;s a known bug (<a href="https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/28" rel="nofollow ugc">https://github.com/mattgoldspink/grunt-sencha-dependencies/issues/28</a>) which I&#8217;m still working on fixing. If you follow that issue I&#8217;ll be sure to update it once it&#8217;s fixed. Apologies for the hassle.</p>
+<p>Matt</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Jamie		</title>
+		<link>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-36000</link>
+
+		<dc:creator><![CDATA[Jamie]]></dc:creator>
+		<pubDate>Thu, 23 May 2013 20:30:08 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15801#comment-36000</guid>
+
+					<description><![CDATA[Thanks for providing this. Any idea why I would be getting this error:
+
+Fatal error: ENOENT, no such file or directory &#039;path/to/my/app/touch,
+
+Grunt out put is this:
+
+Running &quot;sencha_dependencies:app&quot; (sencha_dependencies) task
+Verifying property sencha_dependencies.app exists in config...OK
+File: [no files]
+Processing Sencha app file index.html...
+Reading ./index.html...OK
+Processing source...OK
+Writing ./701641.html...OK
+Fatal error: ENOENT, no such file or directory ...]]></description>
+			<content:encoded><![CDATA[<p>Thanks for providing this. Any idea why I would be getting this error:</p>
+<p>Fatal error: ENOENT, no such file or directory &#8216;path/to/my/app/touch,</p>
+<p>Grunt out put is this:</p>
+<p>Running &#8220;sencha_dependencies:app&#8221; (sencha_dependencies) task<br />
+Verifying property sencha_dependencies.app exists in config&#8230;OK<br />
+File: [no files]<br />
+Processing Sencha app file index.html&#8230;<br />
+Reading ./index.html&#8230;OK<br />
+Processing source&#8230;OK<br />
+Writing ./701641.html&#8230;OK<br />
+Fatal error: ENOENT, no such file or directory &#8230;</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Giuseppe		</title>
+		<link>https://www.mattgoldspink.co.uk/using-grunt-with-ext-js-4-x-projects/#comment-35998</link>
+
+		<dc:creator><![CDATA[Giuseppe]]></dc:creator>
+		<pubDate>Sun, 19 May 2013 09:45:41 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15801#comment-35998</guid>
+
+					<description><![CDATA[Hi,
+
+I&#039;m trying to reproduce steps described in your article but I have problems in the &#039;Adding the sencha_dependencies task&#039; step. After modifying the Gruntfile.js introducing what you describe, the grunt command fails with the following message:
+
+Loading &quot;sencha_dependencies.js&quot; tasks...ERROR
+&#062;&#062; Error: Cannot find module &#039;.\lib\splitArrayIntoThree.js&#039;
+Warning: Task &quot;sencha_dependencies:app&quot; not found. Use --force to continue.
+
+I have installed grunt-sencha-dependencies, I don&#039;t understand the problem. Have you an idea of what is missing?
+
+Thanks in advance.
+Regards,
+Giuseppe]]></description>
+			<content:encoded><![CDATA[<p>Hi,</p>
+<p>I&#8217;m trying to reproduce steps described in your article but I have problems in the &#8216;Adding the sencha_dependencies task&#8217; step. After modifying the Gruntfile.js introducing what you describe, the grunt command fails with the following message:</p>
+<p>Loading &#8220;sencha_dependencies.js&#8221; tasks&#8230;ERROR<br />
+&gt;&gt; Error: Cannot find module &#8216;.\lib\splitArrayIntoThree.js&#8217;<br />
+Warning: Task &#8220;sencha_dependencies:app&#8221; not found. Use &#8211;force to continue.</p>
+<p>I have installed grunt-sencha-dependencies, I don&#8217;t understand the problem. Have you an idea of what is missing?</p>
+<p>Thanks in advance.<br />
+Regards,<br />
+Giuseppe</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Promises in Ext.js and Sencha Touch	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/promises-in-ext-js-and-sencha-touch/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/promises-in-ext-js-and-sencha-touch/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:35:45 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+	<item>
+		<title>
+		By: Eugenia		</title>
+		<link>https://www.mattgoldspink.co.uk/promises-in-ext-js-and-sencha-touch/#comment-37147</link>
+
+		<dc:creator><![CDATA[Eugenia]]></dc:creator>
+		<pubDate>Fri, 28 Jul 2017 08:53:21 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15749#comment-37147</guid>
+
+					<description><![CDATA[You saved my life sir! best regards]]></description>
+			<content:encoded><![CDATA[<p>You saved my life sir! best regards</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Bruno Tavares		</title>
+		<link>https://www.mattgoldspink.co.uk/promises-in-ext-js-and-sencha-touch/#comment-35979</link>
+
+		<dc:creator><![CDATA[Bruno Tavares]]></dc:creator>
+		<pubDate>Tue, 22 Jan 2013 17:27:35 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15749#comment-35979</guid>
+
+					<description><![CDATA[Nice utility ;) Really enjoy the syntax.]]></description>
+			<content:encoded><![CDATA[<p>Nice utility 😉 Really enjoy the syntax.</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

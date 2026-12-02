@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>test &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/test/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Mon, 04 Feb 2019 11:27:47 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.6.8</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Debugging LWC Tests in VS Code</title>
+		<link>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/</link>
+					<comments>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/#comments</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 04 Feb 2019 13:07:22 +0000</pubDate>
+				<category><![CDATA[Salesforce]]></category>
+		<category><![CDATA[jest]]></category>
+		<category><![CDATA[Lightning Web Components]]></category>
+		<category><![CDATA[lwc]]></category>
+		<category><![CDATA[salesforce]]></category>
+		<category><![CDATA[test]]></category>
+		<category><![CDATA[testing]]></category>
+		<guid isPermaLink="false">https://www.mattgoldspink.co.uk/?p=16687</guid>
+
+					<description><![CDATA[<p>Sometimes you have a test that consistently fails and you just can't figure it out. Most of us are used to being able to debug a component in the browser but how do we do that with Jest tests in LWC? Well fortunately it's very simple!</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Sometimes you have a test that consistently fails and you just can&#8217;t figure it out. Most of us are used to being able to debug a component in the browser but how do we do that with Jest tests in LWC? Well fortunately it&#8217;s very simple!</p>
+
+
+<h2>Getting Started</h2>
+
+
+
+<p>I&#8217;m going to start by setting up debugging on project from my last post on <a href="http://www.mattgoldspink.co.uk/testing-lightning-web-components/">Testing a Lightning Web Components.</a> The repo for that project is here:</p>
+
+
+
+<p><a href="https://github.com/mattgoldspink/testing-lightning-web-components">https://github.com/mattgoldspink/testing-lightning-web-components</a></p>
+
+
+
+<p>Clone this repo and open it up in Visual Studio. You&#8217;ll find our component in the <code>force-app/main/default/lwc/helloComponent</code> folder and you&#8217;ll also find the tests we wrote in the <code>__tests__</code> folder.</p>
+
+
+
+<h2>Configuring the Debugger in VS Code</h2>
+
+
+
+<p>First you&#8217;ll want to click the <code>debugger</code> icon in the left bar in Visual Studio Code to open the debugging view:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="657" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?resize=640%2C657&#038;ssl=1" alt="Debugging view." class="wp-image-16699" srcset="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?w=696&amp;ssl=1 696w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?resize=292%2C300&amp;ssl=1 292w" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></figure>
+
+
+
+<p>At the top you&#8217;ll see it says <code>No Configurations</code>, click this and you&#8217;ll see an option to <code>Add Configuration...</code>. Clicking this will open a dialog prompting you to choose what type of configuration. Choose <code>Node.js</code>:</p>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img loading="lazy" src="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/6iJuHAPNri.gif?resize=640%2C157&#038;ssl=1" alt="Adding a new Debugger Configuration in Visual Studio Code." class="wp-image-16700" width="640" height="157" data-recalc-dims="1" /></figure></div>
+
+
+
+<p>You&#8217;ll now have a new <code>launch.json</code> file stored in a <code>.vscode</code> folder in your project. This is what Visual Studio Code uses to know how to launch your application. </p>
+
+
+
+<p><strong>I highly recommend checking this into your version control so other developers can easily debug too!</strong></p>
+
+
+
+<p>Let&#8217;s edit the <code>launch.json</code> and replace the contents with this:</p>
+
+
+<pre class="brush: jscript; title: ; notranslate">
+{
+    &quot;version&quot;: &quot;0.2.0&quot;,
+    &quot;configurations&quot;: [
+        {
+            &quot;name&quot;: &quot;Debug Jest Tests&quot;,
+            &quot;type&quot;: &quot;node&quot;,
+            &quot;request&quot;: &quot;launch&quot;,
+            &quot;env&quot;: { &quot;NODE_ENV&quot;: &quot;test&quot; },
+            &quot;cwd&quot;: &quot;${workspaceRoot}&quot;,
+            &quot;program&quot;: &quot;${workspaceRoot}/node_modules/.bin/lwc-jest&quot;,
+            &quot;stopOnEntry&quot;: false,
+            &quot;runtimeArgs&quot;: [&quot;--nolazy&quot;],
+            &quot;console&quot;: &quot;internalConsole&quot;,
+            &quot;sourceMaps&quot;: false,
+            &quot;internalConsoleOptions&quot;: &quot;openOnSessionStart&quot;
+        }
+    ]
+}
+</pre>
+
+
+<p>This basically tells Visual Studio Code to kick off the <code>lwc-jest</code> command (line 10) and connect to it. After saving this you&#8217;ll see the name <code>Debug Jest Tests</code> in the top left next to a green play button. Before we click it, let&#8217;s set a breakpoint in our test file.</p>
+
+
+
+<h2>Setting Breakpoints</h2>
+
+
+
+<p>Open the tests file named <code>helloComponent.test.js</code> &#8211; a quick way to do it is to press <code>cmd + p</code>(Mac) or<code>Ctrl + p</code>  (Windows/Linux) and type <code>helloComponent.test</code> and you should see it list the file in the dropdown. Use the arrow keys to select it and hit <code>Enter</code> to open it.</p>
+
+
+
+<p>There&#8217;s 2 ways we can set a breakpoint. The first is to type the keyword <code>debugger</code> in the source code. For example in our first test we could add it like this on line 20:</p>
+
+
+<pre class="brush: jscript; first-line: 14; highlight: [20]; title: ; notranslate">
+    it('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        debugger
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+</pre>
+
+
+<p>The second way is to add a red breakpoint on a line in a file. This can be done by clicking to the left of the line number in editor like so:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="537" src="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/FoHE9s2sAY.gif?resize=640%2C537&#038;ssl=1" alt="How to add a break point in Visual Studio Code." class="wp-image-16701" data-recalc-dims="1"/></figure>
+
+
+
+<p>It&#8217;s entirely your choice, but I&#8217;d be careful of using the <code>debugger</code> keyword in case you leave it in your code. For now I&#8217;ll do both so you can see them in action.</p>
+
+
+
+<p>With your breakpoints in place hit the green play button and watch the as Visual Studio Code runs and stops at the first breakpoint:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="351" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/nzgkKkIpSZ.gif?resize=640%2C351&#038;ssl=1" alt="" class="wp-image-16702" data-recalc-dims="1"/></figure>
+
+
+
+<p>You&#8217;ll know you&#8217;re running in the debugger because Visual Studio Code changes the bottom status bar from blue to orange, and you&#8217;ll also see the debugger controls in the top of the window.</p>
+
+
+
+<h2>Inspecting data</h2>
+
+
+
+<p>Once you&#8217;ve hit your breakpoint there&#8217;s various ways you can inspect the variables.</p>
+
+
+
+<p>The first way is to use the <code>Variables</code> view on the left hand side. Here you&#8217;ll be able to inspect all the variables in the available scopes. On the left you can also see the <code>Call Stack</code>, to see who called your function, and there&#8217;s also more advanced features like setting expressions to <code>Watch</code>.</p>
+
+
+
+<p>The second way is to hover over the variables in the editor and you&#8217;ll get a popover with the variable&#8217;s contents &#8211; a nice quick way to see what&#8217;s going on:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="406" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=640%2C406&#038;ssl=1" alt="Inspecting a variables value by hovering in Visual Studio Code." class="wp-image-16704" srcset="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?w=1594&amp;ssl=1 1594w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=300%2C190&amp;ssl=1 300w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=768%2C487&amp;ssl=1 768w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=1024%2C649&amp;ssl=1 1024w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?w=1280&amp;ssl=1 1280w" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></figure>
+
+
+
+<p>The third way is to use the <code>console</code> as you may be used to doing in browsers like Chrome.  The console is called the  <code>Debug Console</code> and is found in the bottom set of tabs of Visual Studio Code. In here you can type and evaluate expressions, like so:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="228" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/4MosyI8fmF.gif?resize=640%2C228&#038;ssl=1" alt="Using the Debug Console in Visual Studio Code." class="wp-image-16705" data-recalc-dims="1"/></figure>
+
+
+
+<p>You can of course step over, step up and continue the debugger using the buttons at the top of the window.</p>
+
+
+
+<h2>Finding out more</h2>
+
+
+
+<p>Now that you&#8217;re running in the debugger there&#8217;s plenty to explore! I won&#8217;t cover the features here, but I highly recommend reading the official Visual Studio Code docs to learn more: <a href="https://code.visualstudio.com/docs/editor/debugging">https://code.visualstudio.com/docs/editor/debugging</a></p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16687</post-id>	</item>
+		<item>
+		<title>7 Steps to Debug Efficiently and Effectively</title>
+		<link>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/</link>
+					<comments>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Fri, 11 Sep 2015 08:09:10 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[bugs]]></category>
+		<category><![CDATA[debugging]]></category>
+		<category><![CDATA[programming]]></category>
+		<category><![CDATA[test]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16514</guid>
+
+					<description><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way! This post was originally published on Codementor.io I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way!</p>
+<p>This post was originally published on <a href="https://www.codementor.io/learn-programming/how-to-debug-code-efficiently-and-effectively" target="_blank">Codementor.io</a></p>
+<p>I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, but at some point someone will find that one value or that set of clicks brings my day crashing down. I’m used to it now. It’s all part of the process of being a developer. But when that ticket comes in from a QA person, I want to be able to kill that bug as quickly as I can. So here’s some tips I’ve picked up that help me close up bugs quickly and easily!</p>
+<h2>1) Always reproduce the bug before you start changing code</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3125c1a126bd613c5e70076f.png" alt="" title="enter image title here" /></p>
+<p>So many times I have seen the description of a problem, immediately made some random assumptions, proceeded to make changes, checked in the code, closed the ticket and sat there pleased with myself, only to find out that the next day someone re-opened the ticket and said it’s not fixed.</p>
+<p>Chances are I fixed something, but without having reproduced the original bug, I have no idea what have I actually done. So, always find the exact steps to reproduce the bug. If you can’t reproduce it, find someone who can! Your time is precious- don’t let people “assure” you they saw it. Have them prove it to you and then reproduce it for yourself. There’s nothing worse than spending hours on a wild goose chase!</p>
+<h2>2) Understand stack traces</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/721f176b091e997f3f47936d.png" alt="" title="enter image title here" /></p>
+<p>Not every bug will have a stack trace, but most of them do. The ability to read and understand them in seconds is an incredible skill. The key to remember is that the root cause, the filthy culprit that broke your perfect day, is usually wrapped up several layers deep. So work from the bottom of the scary long stack trace upwards to find the root cause!</p>
+<p>I’ve picked out a few stack traces I found scattered across the internet. Here’s a relatively easy one to start with- see if you can spot the root cause.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/d490cc5d143a8acdd8ce1062.png" alt="" title="enter image title here" /></p>
+<p>The root cause is the last “Caused by” line, so here it’s “java.lang.ClassNotFoundException: com.badlogic.gdx.graphics.g2d.Batch”. It looks like someone didn’t setup the class path for this Java app correctly and hence the developer needs to add the missing class to it.</p>
+<p>Let’s try another one I found on Google. This time, can you figure out which file, method and line of code the bug is triggered on?</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/e4ec0cc48582c7dcb4f4b819.png" alt="" title="enter image title here" /></p>
+<p>Just as before, we look for the last “Caused by”. This time, when we look at the very next line it will tell us exactly where the error occurred in the code.</p>
+<p>Now, here’s great piece of advice for reading stack traces:</p>
+<p><strong>Look for the last time in the stack trace that it touched YOUR code</strong></p>
+<p>It sucks to say it, but 99% of time the stack trace will come from a bad assumption in your OWN code. So, in the above screenshot, someone did something wrong in <strong>com.example.myapp.NameUtil.toFullName</strong> (line 6 in fact!). Now it may not be that exact line which has the bug, but you’ll need to work backwards up through the code to find where a bad argument was perhaps passed in. Which brings me to the next piece of advice:</p>
+<p><strong>Always wrap exceptions thrown to you</strong></p>
+<p>You know that <strong>NullPointerException</strong> you discarded because you think it&#8217;ll be obvious that it was a <strong>NullPointerException</strong>?  Ask your future self who in 6 months time will be cursing at the screen saying &#8220;but what&#8217;s the cause?&#8221;. Always wrap an exception you caught! Being able to track that root cause when something goes wrong will save you hours of pain!</p>
+<h2>3) Write a test case that reproduces the bug</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/0db56002e3e0ff6b2f26120c.png" alt="" title="enter image title here" /></p>
+<p>I hear you… <strong><em>“Aww man! You had throw the T word out there!”</em></strong>. I’m not a TDD purist, but I know that the times I’ve written a test case in Jasmine, JUnit or XCUnit to help me diagnose and close out a bug have felt incredible. For one, it keeps you focused on just that one bug. It also speeds up your fix time because you no longer need to launch a full app and click around 6 or 7 times just reach the screen which crashes. Finally it’ll help ensure your bug never returns!</p>
+<h2>4) Know you error codes</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3f4c954c89daa0a736daa0b3.png" alt="" title="enter image title here" /></p>
+<p>This is a bit of strange one to hear, but given how fundamental HTTP is to pretty much every app these days, knowing what the HTTP error code means can be a huge help in diagnosing bugs!</p>
+<ul>
+<li>404 &#8211; You might have the wrong url in your app</li>
+<li>401 &#8211; Your credentials are likely wrong</li>
+<li>418 &#8211; You’re talking to a teapot! (seriously <a href="https://tools.ietf.org/html/rfc2324">https://tools.ietf.org/html/rfc2324</a>)</li>
+<li>429 &#8211; You’re making too many requests</li>
+</ul>
+<p>If you get an HTTP error code, always Google it to make sure you understand it. Again, it’ll save you a lot of time! The same goes for Database drivers and other protocols. If you see an error code, Google it with the name of the database and look for the official docs.</p>
+<h2>5) Google! Bing! Duck! Duck! Go!</h2>
+<p><img src="https://www.filepicker.io/api/file/EC0eCSNaxpdKnFEnsVQn" alt="enter image description here" title="enter image title here" /></p>
+<p>Whatever your search engine of choice is, you&#8217;re sure to find a helpful answer somewhere in the internet. Just gather up as much information as possible before you hit &#8220;search&#8221; in the search engine.</p>
+<h2>6) Pair program your way out of it</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/34e4bc2153e791fbc735f4d2.jpg" alt="" title="enter image title here" /></p>
+<p>If you find yourself spending more than 30 minutes hacking away and not making any progress, stop right there! Bring in a colleague, a friend (or a <a href="https://www.codementor.io/experts">CodeMentor</a>) and talk them through it. Show them the bug and the code, tell them everything that you’ve tried and explain to them what you think the problem is. You would be shocked to find out how often just the simple fact that you’re talking it through and having to explain it to someone else can suddenly help you see what the issue really is. Other times, it might actually be a complex issue (like a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>) and having a second set of eyes can help pick up edge cases and scenario’s you have not even considered.</p>
+<h2>7) Celebrate your fix</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/96cd85d33f0c05193bafb19d.png" alt="" title="enter image title here" /></p>
+<p>Whether you turned a test from red to green or closed out a ticket on your queue, give yourself a solid high-five- you just saved the day! You deserve all the credit coming your way on this one.</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16514</post-id>	</item>
+	</channel>
+</rss>

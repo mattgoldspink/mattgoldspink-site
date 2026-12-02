@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>testing &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/testing/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Mon, 04 Feb 2019 11:27:47 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.6.8</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Debugging LWC Tests in VS Code</title>
+		<link>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/</link>
+					<comments>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/#comments</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Mon, 04 Feb 2019 13:07:22 +0000</pubDate>
+				<category><![CDATA[Salesforce]]></category>
+		<category><![CDATA[jest]]></category>
+		<category><![CDATA[Lightning Web Components]]></category>
+		<category><![CDATA[lwc]]></category>
+		<category><![CDATA[salesforce]]></category>
+		<category><![CDATA[test]]></category>
+		<category><![CDATA[testing]]></category>
+		<guid isPermaLink="false">https://www.mattgoldspink.co.uk/?p=16687</guid>
+
+					<description><![CDATA[<p>Sometimes you have a test that consistently fails and you just can't figure it out. Most of us are used to being able to debug a component in the browser but how do we do that with Jest tests in LWC? Well fortunately it's very simple!</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Sometimes you have a test that consistently fails and you just can&#8217;t figure it out. Most of us are used to being able to debug a component in the browser but how do we do that with Jest tests in LWC? Well fortunately it&#8217;s very simple!</p>
+
+
+<h2>Getting Started</h2>
+
+
+
+<p>I&#8217;m going to start by setting up debugging on project from my last post on <a href="http://www.mattgoldspink.co.uk/testing-lightning-web-components/">Testing a Lightning Web Components.</a> The repo for that project is here:</p>
+
+
+
+<p><a href="https://github.com/mattgoldspink/testing-lightning-web-components">https://github.com/mattgoldspink/testing-lightning-web-components</a></p>
+
+
+
+<p>Clone this repo and open it up in Visual Studio. You&#8217;ll find our component in the <code>force-app/main/default/lwc/helloComponent</code> folder and you&#8217;ll also find the tests we wrote in the <code>__tests__</code> folder.</p>
+
+
+
+<h2>Configuring the Debugger in VS Code</h2>
+
+
+
+<p>First you&#8217;ll want to click the <code>debugger</code> icon in the left bar in Visual Studio Code to open the debugging view:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="657" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?resize=640%2C657&#038;ssl=1" alt="Debugging view." class="wp-image-16699" srcset="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?w=696&amp;ssl=1 696w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.03.13.png?resize=292%2C300&amp;ssl=1 292w" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></figure>
+
+
+
+<p>At the top you&#8217;ll see it says <code>No Configurations</code>, click this and you&#8217;ll see an option to <code>Add Configuration...</code>. Clicking this will open a dialog prompting you to choose what type of configuration. Choose <code>Node.js</code>:</p>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img loading="lazy" src="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/6iJuHAPNri.gif?resize=640%2C157&#038;ssl=1" alt="Adding a new Debugger Configuration in Visual Studio Code." class="wp-image-16700" width="640" height="157" data-recalc-dims="1" /></figure></div>
+
+
+
+<p>You&#8217;ll now have a new <code>launch.json</code> file stored in a <code>.vscode</code> folder in your project. This is what Visual Studio Code uses to know how to launch your application. </p>
+
+
+
+<p><strong>I highly recommend checking this into your version control so other developers can easily debug too!</strong></p>
+
+
+
+<p>Let&#8217;s edit the <code>launch.json</code> and replace the contents with this:</p>
+
+
+<pre class="brush: jscript; title: ; notranslate">
+{
+    &quot;version&quot;: &quot;0.2.0&quot;,
+    &quot;configurations&quot;: [
+        {
+            &quot;name&quot;: &quot;Debug Jest Tests&quot;,
+            &quot;type&quot;: &quot;node&quot;,
+            &quot;request&quot;: &quot;launch&quot;,
+            &quot;env&quot;: { &quot;NODE_ENV&quot;: &quot;test&quot; },
+            &quot;cwd&quot;: &quot;${workspaceRoot}&quot;,
+            &quot;program&quot;: &quot;${workspaceRoot}/node_modules/.bin/lwc-jest&quot;,
+            &quot;stopOnEntry&quot;: false,
+            &quot;runtimeArgs&quot;: [&quot;--nolazy&quot;],
+            &quot;console&quot;: &quot;internalConsole&quot;,
+            &quot;sourceMaps&quot;: false,
+            &quot;internalConsoleOptions&quot;: &quot;openOnSessionStart&quot;
+        }
+    ]
+}
+</pre>
+
+
+<p>This basically tells Visual Studio Code to kick off the <code>lwc-jest</code> command (line 10) and connect to it. After saving this you&#8217;ll see the name <code>Debug Jest Tests</code> in the top left next to a green play button. Before we click it, let&#8217;s set a breakpoint in our test file.</p>
+
+
+
+<h2>Setting Breakpoints</h2>
+
+
+
+<p>Open the tests file named <code>helloComponent.test.js</code> &#8211; a quick way to do it is to press <code>cmd + p</code>(Mac) or<code>Ctrl + p</code>  (Windows/Linux) and type <code>helloComponent.test</code> and you should see it list the file in the dropdown. Use the arrow keys to select it and hit <code>Enter</code> to open it.</p>
+
+
+
+<p>There&#8217;s 2 ways we can set a breakpoint. The first is to type the keyword <code>debugger</code> in the source code. For example in our first test we could add it like this on line 20:</p>
+
+
+<pre class="brush: jscript; first-line: 14; highlight: [20]; title: ; notranslate">
+    it('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        debugger
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+</pre>
+
+
+<p>The second way is to add a red breakpoint on a line in a file. This can be done by clicking to the left of the line number in editor like so:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="537" src="https://i1.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/FoHE9s2sAY.gif?resize=640%2C537&#038;ssl=1" alt="How to add a break point in Visual Studio Code." class="wp-image-16701" data-recalc-dims="1"/></figure>
+
+
+
+<p>It&#8217;s entirely your choice, but I&#8217;d be careful of using the <code>debugger</code> keyword in case you leave it in your code. For now I&#8217;ll do both so you can see them in action.</p>
+
+
+
+<p>With your breakpoints in place hit the green play button and watch the as Visual Studio Code runs and stops at the first breakpoint:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="351" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/nzgkKkIpSZ.gif?resize=640%2C351&#038;ssl=1" alt="" class="wp-image-16702" data-recalc-dims="1"/></figure>
+
+
+
+<p>You&#8217;ll know you&#8217;re running in the debugger because Visual Studio Code changes the bottom status bar from blue to orange, and you&#8217;ll also see the debugger controls in the top of the window.</p>
+
+
+
+<h2>Inspecting data</h2>
+
+
+
+<p>Once you&#8217;ve hit your breakpoint there&#8217;s various ways you can inspect the variables.</p>
+
+
+
+<p>The first way is to use the <code>Variables</code> view on the left hand side. Here you&#8217;ll be able to inspect all the variables in the available scopes. On the left you can also see the <code>Call Stack</code>, to see who called your function, and there&#8217;s also more advanced features like setting expressions to <code>Watch</code>.</p>
+
+
+
+<p>The second way is to hover over the variables in the editor and you&#8217;ll get a popover with the variable&#8217;s contents &#8211; a nice quick way to see what&#8217;s going on:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="406" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=640%2C406&#038;ssl=1" alt="Inspecting a variables value by hovering in Visual Studio Code." class="wp-image-16704" srcset="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?w=1594&amp;ssl=1 1594w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=300%2C190&amp;ssl=1 300w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=768%2C487&amp;ssl=1 768w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?resize=1024%2C649&amp;ssl=1 1024w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/Screenshot-2019-02-01-at-21.49.22.png?w=1280&amp;ssl=1 1280w" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></figure>
+
+
+
+<p>The third way is to use the <code>console</code> as you may be used to doing in browsers like Chrome.  The console is called the  <code>Debug Console</code> and is found in the bottom set of tabs of Visual Studio Code. In here you can type and evaluate expressions, like so:</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" width="640" height="228" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/02/4MosyI8fmF.gif?resize=640%2C228&#038;ssl=1" alt="Using the Debug Console in Visual Studio Code." class="wp-image-16705" data-recalc-dims="1"/></figure>
+
+
+
+<p>You can of course step over, step up and continue the debugger using the buttons at the top of the window.</p>
+
+
+
+<h2>Finding out more</h2>
+
+
+
+<p>Now that you&#8217;re running in the debugger there&#8217;s plenty to explore! I won&#8217;t cover the features here, but I highly recommend reading the official Visual Studio Code docs to learn more: <a href="https://code.visualstudio.com/docs/editor/debugging">https://code.visualstudio.com/docs/editor/debugging</a></p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/">Debugging LWC Tests in VS Code</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/debugging-lwc-tests-vs-code/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16687</post-id>	</item>
+		<item>
+		<title>Testing Lightning Web Components</title>
+		<link>https://www.mattgoldspink.co.uk/testing-lightning-web-components/</link>
+					<comments>https://www.mattgoldspink.co.uk/testing-lightning-web-components/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Thu, 24 Jan 2019 16:05:23 +0000</pubDate>
+				<category><![CDATA[Salesforce]]></category>
+		<category><![CDATA[Lightning Web Components]]></category>
+		<category><![CDATA[lwc]]></category>
+		<category><![CDATA[salesforce]]></category>
+		<category><![CDATA[testing]]></category>
+		<guid isPermaLink="false">https://www.mattgoldspink.co.uk/?p=16588</guid>
+
+					<description><![CDATA[<p>Lightning Web Components come with powerful unit testing support out of the box. Let's walk through how to use it!</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/testing-lightning-web-components/">Testing Lightning Web Components</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p>For anyone with experience of Aura component development, they&#8217;ve probably faced the issue of how to test the damned things! They were so heavily tied to the platform that they couldn&#8217;t easily be tested in isolation.</p>
+
+
+
+<p>Fortunately Lightning Web Components has true TDD built in from the outset. It&#8217;s super simple to write tests and make assertions. Even better, if you&#8217;re used to writing tests with Jasmine, Mocha or Jest then you&#8217;ll be right at home.</p>
+
+
+
+<h2>Setting up your project</h2>
+
+
+
+<p>If you don&#8217;t yet have an LWC project I&#8217;d suggest following my <a href="https://www.mattgoldspink.co.uk/getting-started-with-lightning-web-components/">previous post</a>. In this post we&#8217;ll take what we did in that project and evolve to add some simple unit tests that we can run right from the command line on your computer&#8230; no need to upload code to the org! </p>
+
+
+
+<p>Firstly we&#8217;ll need to add a <code>project.json</code> file to the root of our project. If you don&#8217;t have a <code>project.json</code>, just run <code>npm init</code> and follow the walkthrough &#8211; most options can be defaulted. After running this command you&#8217;ll need to add our test dependencies. On the command line run:</p>
+
+
+<pre class="brush: plain; title: ; notranslate">
+npm i -D jest @lwc/jest-preset @lwc/module-resolver @lwc/compiler @lwc/engine
+</pre>
+
+
+<p>This will install <a href="https://jestjs.io/">Jest</a> (a popular testing framework from Facebook used heavily on React) and Salesforce LWC Jest integrations, including the compiler and engine. Now open your <code>package.json</code> and under the <code>"scripts"</code> object add a <code>"test:unit"</code> property who&#8217;s value is simply <code>"jest"</code>.</p>
+
+
+<pre class="brush: jscript; first-line: 5; highlight: [7]; title: ; notranslate">
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test:unit&quot;: &quot;jest&quot;
+  },
+  &quot;author&quot;: &quot;&quot;,
+</pre>
+
+
+<p>The final step is to add a <code>jest.config.js</code> file to the root of our project. The contents should simply look like:</p>
+
+
+<pre class="brush: jscript; title: ; notranslate">
+module.exports = {
+    preset: '@lwc/jest-preset',
+    moduleNameMapper: {
+        '^(c)/(.+)$': '&lt;rootDir&gt;/force-app/main/default/lwc/$2/$2'
+    },
+    testPathIgnorePatterns: [
+        '&lt;rootDir&gt;/node_modules/',
+        '&lt;rootDir&gt;/test/specs/'
+    ]
+};
+</pre>
+
+
+<blockquote class="wp-block-quote"><p>This is mostly boilerplate and in fact Salesforce has a simpler option which is documented in the Salesforce Developer Guide:&nbsp;<a href="https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.unit_testing_using_jest_installation">https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.unit_testing_using_jest_installation</a></p></blockquote>
+
+
+
+<p>With this setup you can run your tests on the command line by typing:</p>
+
+
+<pre class="brush: bash; title: ; notranslate">
+$ npm run test:unit
+No tests found
+In /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+  5 files checked.
+  testMatch: **/__tests__/**/?(*.)(spec|test).js - 0 matches
+  testPathIgnorePatterns: /Users/matthewgoldspink/Desktop/MyFirstLWCProject/node_modules/,/Users/matthewgoldspink/Desktop/MyFirstLWCProject/test/specs/ - 5 matches
+Pattern:  - 0 matches
+</pre>
+
+
+<p>As you can see we don&#8217;t have any tests yet, so let&#8217;s go add one.</p>
+
+
+
+<h2>BUT WAIT! There&#8217;s a simpler way</h2>
+
+
+
+<p>We just saw a lot of configuration &#8211; <code>jest.config.js</code> files and multiple <code>npm installs</code>. I showed the above to reinforce that this is just standard Open Source Jest tooling &#8211; nothing Salesforce proprietary! However that doesn&#8217;t mean that the guys at Salesforce don&#8217;t want to make things easier, and they have! You can actually replace everything we just installed with one simple npm command:</p>
+
+
+<pre class="brush: plain; title: ; notranslate">
+npm i -D jest @salesforce/lwc-jest
+</pre>
+
+
+<p>This will install everything we installed last time but behind a <code>lwc-jest</code> wrapper command. You can safely delete references to <code>@lwc/jest-preset @lwc/module-resolver @lwc/compiler @lwc/engine</code> in your <code>package.json</code>.</p>
+
+
+
+<p>Next you can delete your <code>jest.config.js</code> and update your <code>package.json</code> scripts to be:</p>
+
+
+<pre class="brush: jscript; first-line: 5; highlight: [7]; title: ; notranslate">
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test:unit&quot;: &quot;lwc-jest&quot;
+  },
+  &quot;author&quot;: &quot;&quot;,
+</pre>
+
+
+<p>Now when you run <code>npm run test:unit</code> it will run the <code>lwc-jest</code> cli command which in turn will call <code>jest</code> with everything installed and configured for you!</p>
+
+
+
+<h2>Adding a test to an LWC Component</h2>
+
+
+
+<p>Each component can contain it&#8217;s own suite of tests, navigate to your component, in my project I&#8217;ll be working with a very simple <code>helloComponent</code> whose content is simply:</p>
+
+
+<pre class="brush: xml; title: ; notranslate">
+&lt;template&gt;
+    &lt;div class=&quot;slds-m-around_medium&quot;&gt;
+        &lt;p&gt;Hello, {person}!&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+</pre>
+
+<pre class="brush: jscript; title: ; notranslate">
+import { LightningElement, api } from 'lwc';
+
+export default class HelloComponent extends LightningElement {
+
+    @api person = 'World';
+
+}
+</pre>
+
+
+<p>Add a folder called <code>__tests__</code>. Now create a file called <code>helloComponent.test.js</code>:</p>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img loading="lazy" src="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png?resize=298%2C252&#038;ssl=1" alt="Where to put your __tests__ folder for your lightning components." class="wp-image-16672" width="298" height="252" srcset="https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png?w=596&amp;ssl=1 596w, https://i0.wp.com/www.mattgoldspink.co.uk/wp-content/uploads/2019/01/Screenshot-2019-01-16-at-21.38.55.png?resize=300%2C254&amp;ssl=1 300w" sizes="(max-width: 298px) 100vw, 298px" data-recalc-dims="1" /></figure></div>
+
+
+
+<p>Inside this file we&#8217;ll add our first test:</p>
+
+
+<pre class="brush: jscript; title: ; notranslate">
+import { createElement } from 'lwc';
+import HelloComponent from 'c/helloComponent';
+
+describe('c-hello-component', () =&gt; {
+    
+    afterEach(() =&gt; {
+        // The jsdom instance is shared across test cases in a 
+        // single file so reset the DOM
+        while (document.body.firstChild) {
+            document.body.removeChild(document.body.firstChild);
+        }
+    });
+
+    describe('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+});
+</pre>
+
+
+<p>There&#8217;s a lot here so let me try describe it in chunks:</p>
+
+
+<pre class="brush: jscript; title: ; notranslate">
+import { createElement } from 'lwc';
+import HelloComponent from 'c/helloComponent';
+</pre>
+
+
+<p>These first 2 lines import the <code>createElement</code> function from the <code>lwc</code> framework. This is the magic which knows how to take an LWC class and turn it into an HTML Element. We&#8217;ll use this further down. The second line is how we import our component that we want to test. The <code>c/</code> prefix is simply the namespace of it &#8211; in Salesforce orgs the default namespace is usually <code>c</code>.</p>
+
+
+<pre class="brush: jscript; first-line: 4; title: ; notranslate">
+describe('c-hello-component', () =&gt; {
+    
+    afterEach(() =&gt; {
+        // The jsdom instance is shared across test cases in a 
+        // single file so reset the DOM
+        while (document.body.firstChild) {
+            document.body.removeChild(document.body.firstChild);
+        }
+    });
+</pre>
+
+
+<p>Next we add our first <code>describe</code>, this is essentially the wrapper around where our tests live. We also add an <code>afterEach</code> hook. The code here will be run after every test and as stated in the comment it basically resets the DOM. In other words, it will remove any LWC elements we rendered after each test so that the next test has a clean slate.</p>
+
+
+<pre class="brush: jscript; first-line: 14; title: ; notranslate">
+    describe('Renders with Hello World', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, World!');
+    });
+
+});
+</pre>
+
+
+<p>Finally our test! We use the <code>createElement</code> from the <code>lwc</code> import earlier to turn our <code>HelloComponent</code> into a real DOM element. Then we insert it into the body of our page. And finally we run our assertion &#8211; in this case I expect that there should be a <code>&lt;p&gt;</code> tag whose text content is <code>Hello, World</code>. If you re-run <code>npm run test:unit</code> you&#8217;ll get a nice happy test!</p>
+
+
+<pre class="brush: bash; title: ; notranslate">
+$ npm run test:unit
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    ✓ Renders with Hello World (25ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.508s
+</pre>
+
+
+<h2>Testing a property change</h2>
+
+
+
+<p>Whilst a passing test is nice, it&#8217;s not really covering all our logic. One thing we should do is verify that if we set the <code>person</code> property to a different value, then that value is reflected in the DOM too. Let&#8217;s add a new test for that. After your existing test add the following:</p>
+
+
+<pre class="brush: jscript; first-line: 24; title: ; notranslate">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        element.person = &quot;Matt&quot;
+        document.body.appendChild(element);
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, Matt!');
+    });
+</pre>
+
+
+<p>This test is pretty much the same as before except we&#8217;re now changing the value of <code>person</code> on the element to <code>Matt</code> and we&#8217;re updating our expectation to verify it now says <code>Hello, Matt!</code> instead. Let&#8217;s run it and see what happens:</p>
+
+
+<pre class="brush: bash; title: ; notranslate">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    ✓ Renders with Hello World (25ms)
+    ✓ Renders with Hello Matt (3ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.678s
+Ran all test suites.
+</pre>
+
+
+<p>Hurray &#8211; It works!</p>
+
+
+
+<h2 id="mce_3">Testing a property change Part 2</h2>
+
+
+
+<p>Now I want to show something that will likely catch a lot of people out. Let&#8217;s take the same test as we just did, but we&#8217;re going to move one line:</p>
+
+
+<pre class="brush: jscript; first-line: 24; title: ; notranslate">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        element.person = &quot;Matt&quot;
+
+        const pTag = element.shadowRoot.querySelector('p');
+        expect(pTag.textContent).toEqual('Hello, Matt!');
+    });
+</pre>
+
+
+<p>I&#8217;ve shifted the <code>element.person = "Matt"</code> line to be run after the element has been inserted into the DOM. If you run the tests now you should see:</p>
+
+
+<pre class="brush: plain; title: ; notranslate">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ FAIL  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    ✓ Renders with Hello World (33ms)
+    ✕ Renders with Hello Matt (13ms)
+
+  ● c-hello-component › Renders with Hello Matt
+
+    expect(received).toEqual(expected)
+
+    Expected value to equal:
+      &quot;Hello, Matt!&quot;
+    Received:
+      &quot;Hello, World!&quot;
+
+      31 |
+      32 |         const pTag = element.shadowRoot.querySelector('p');
+    &gt; 33 |         expect(pTag.textContent).toEqual('Hello, Matt!');
+         |         ^
+      34 |     });
+      35 |
+      36 | });
+
+      at Object.expect (force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js:33:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        3.251s
+Ran all test suites.
+</pre>
+
+
+<p>Oh man! It fails!!! How can moving one line break a test?</p>
+
+
+
+<p>The difference between the two versions of this test are that in the first version of the test we set the value of <code>person</code> <strong><em>before</em></strong> we inserted the element into the DOM, therefore when the element is inserted it has the value of <code>Matt</code> and renders it immediately. In the second version we set the value of <code>person</code> <strong><em>after</em></strong> the element has been inserted. This means that the component needs to be re-rendered in order to update the DOM&#8230; and rendering is <strong><em>asynchronous</em></strong>. So when we do our expectation immediately after setting the new value, the DOM hasn&#8217;t been re-rendered and so we still see <code>Hello, World!</code>. </p>
+
+
+
+<p>So how do we fix this up? We need to run our expectations <strong><em>after</em></strong> then DOM has been updated. Fortunately there&#8217;s a nice easy way to do it&#8230; use a Promise. Let&#8217;s see what this updated test looks like:</p>
+
+
+<pre class="brush: jscript; first-line: 24; title: ; notranslate">
+    it('Renders with Hello Matt', () =&gt; {
+        const element = createElement('c-hello-component', {
+            is: HelloComponent,
+        });
+        document.body.appendChild(element);
+
+        element.person = &quot;Matt&quot;
+
+        return Promise.resolve().then(() =&gt; {
+            const pTag = element.shadowRoot.querySelector('p');
+            expect(pTag.textContent).toEqual('Hello, Matt!');
+        });
+    });
+</pre>
+
+
+<p>The change above basically creates an immediately resolving Promise and then runs our assertions on the next tick of the browser. If you run the tests now you should see 2 passing tests:</p>
+
+
+<pre class="brush: bash; title: ; notranslate">
+$ npm run test
+
+&gt; myfirstlwcproject@1.0.0 test /Users/matthewgoldspink/Desktop/MyFirstLWCProject
+&gt; jest
+
+ PASS  force-app/main/default/lwc/helloComponent/__tests__/helloComponent.test.js
+  c-hello-component
+    ✓ Renders with Hello World (25ms)
+    ✓ Renders with Hello Matt (3ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.277s, estimated 3s
+Ran all test suites.
+</pre>
+
+
+<blockquote class="wp-block-quote"><p><a href="https://github.com/mattgoldspink/testing-lightning-web-components">https://github.com/mattgoldspink/testing-lightning-web-components</a></p><cite>All the code from this post is available as a github project for you to clone and run.</cite></blockquote>
+
+
+
+<h2>Next steps</h2>
+
+
+
+<p>There&#8217;s a lot more things we can do with our tests which I&#8217;ll cover in future posts including:</p>
+
+
+
+<ul><li>Triggering, capturing and asserting events</li><li>Mocking of Salesforce&#8217;s Lightning components</li><li>Mocking of data sources</li></ul>
+
+
+
+<p>I&#8217;d highly recommend reading some of Salesforce&#8217;s own example tests like in the e-bikes app. Here&#8217;s some additional links for more information:</p>
+
+
+
+<ul><li><a href="https://developer.salesforce.com/docs/component-library/documentation/lwc/lwc.testing">Salesforce&nbsp;Developer Guide&nbsp;&#8211; Test Lightning Web Components</a></li><li><a href="https://github.com/trailheadapps/ebikes-lwc/blob/master/force-app/main/default/lwc/productFilter/__tests__/productFilter.test.js">Example Jest tests in Ebikes</a></li><li><a href="https://jestjs.io/">Jest Documentation</a></li></ul>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/testing-lightning-web-components/">Testing Lightning Web Components</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/testing-lightning-web-components/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16588</post-id>	</item>
+	</channel>
+</rss>

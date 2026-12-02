@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	
+	>
+<channel>
+	<title>
+	Comments on: Using travis-ci with grunt 0.4.x	</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Fri, 26 Aug 2016 21:14:50 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4</generator>
+	<item>
+		<title>
+		By: astrism		</title>
+		<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35991</link>
+
+		<dc:creator><![CDATA[astrism]]></dc:creator>
+		<pubDate>Mon, 25 Mar 2013 21:37:50 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15797#comment-35991</guid>
+
+					<description><![CDATA[@Tim, Thanks that is definitely the way to go!]]></description>
+			<content:encoded><![CDATA[<p>@Tim, Thanks that is definitely the way to go!</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Tim Branyen		</title>
+		<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35990</link>
+
+		<dc:creator><![CDATA[Tim Branyen]]></dc:creator>
+		<pubDate>Mon, 25 Feb 2013 15:01:55 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15797#comment-35990</guid>
+
+					<description><![CDATA[It&#039;s even easier than that.  You can just install it as a devDependency and it will automatically get sourced to your path.
+
+https://github.com/tbranyen/backbone.layoutmanager/blob/master/package.json#L21]]></description>
+			<content:encoded><![CDATA[<p>It&#8217;s even easier than that.  You can just install it as a devDependency and it will automatically get sourced to your path.</p>
+<p><a href="https://github.com/tbranyen/backbone.layoutmanager/blob/master/package.json#L21" rel="nofollow ugc">https://github.com/tbranyen/backbone.layoutmanager/blob/master/package.json#L21</a></p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Daniel Steigerwald		</title>
+		<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35987</link>
+
+		<dc:creator><![CDATA[Daniel Steigerwald]]></dc:creator>
+		<pubDate>Thu, 21 Feb 2013 12:38:05 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15797#comment-35987</guid>
+
+					<description><![CDATA[Yes it cleans up, see http://about.travis-ci.org/docs/user/build-configuration/#Build-Lifecycle]]></description>
+			<content:encoded><![CDATA[<p>Yes it cleans up, see <a href="http://about.travis-ci.org/docs/user/build-configuration/#Build-Lifecycle" rel="nofollow ugc">http://about.travis-ci.org/docs/user/build-configuration/#Build-Lifecycle</a></p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Matt Goldspink		</title>
+		<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35985</link>
+
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Sun, 17 Feb 2013 16:09:19 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15797#comment-35985</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35982&quot;&gt;Daniel Steigerwald&lt;/a&gt;.
+
+@Daniel - that&#039;s true. I basically copied what I found the grunt project doing and so assumed that&#039;s the right way, but you make a good point. If I do it your way then I don&#039;t need to install it globally. However I assume (perhaps wrongly) that travisci would clean up any global installations of modules people make and ensure everything is sandboxed for all jobs.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35982">Daniel Steigerwald</a>.</p>
+<p>@Daniel &#8211; that&#8217;s true. I basically copied what I found the grunt project doing and so assumed that&#8217;s the right way, but you make a good point. If I do it your way then I don&#8217;t need to install it globally. However I assume (perhaps wrongly) that travisci would clean up any global installations of modules people make and ensure everything is sandboxed for all jobs.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Daniel Steigerwald		</title>
+		<link>https://www.mattgoldspink.co.uk/using-travis-ci-with-grunt-0-4-x/#comment-35982</link>
+
+		<dc:creator><![CDATA[Daniel Steigerwald]]></dc:creator>
+		<pubDate>Fri, 15 Feb 2013 21:02:13 +0000</pubDate>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=15797#comment-35982</guid>
+
+					<description><![CDATA[Maybe would be better to run grunt-cli locally - https://github.com/gruntjs/grunt-cli
+&quot;test&quot;: &quot;node ./node_modules/.bin/grunt test&quot;,]]></description>
+			<content:encoded><![CDATA[<p>Maybe would be better to run grunt-cli locally &#8211; <a href="https://github.com/gruntjs/grunt-cli" rel="nofollow ugc">https://github.com/gruntjs/grunt-cli</a><br />
+&#8220;test&#8221;: &#8220;node ./node_modules/.bin/grunt test&#8221;,</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

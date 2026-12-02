@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>bugs &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/bugs/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:34:11 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>7 Steps to Debug Efficiently and Effectively</title>
+		<link>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/</link>
+					<comments>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Fri, 11 Sep 2015 08:09:10 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[bugs]]></category>
+		<category><![CDATA[debugging]]></category>
+		<category><![CDATA[programming]]></category>
+		<category><![CDATA[test]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16514</guid>
+
+					<description><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way! This post was originally published on Codementor.io I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Guide: 7 Steps to Debug Efficiently and Effectively. Don&#8217;t let any nasty bugs get in the way!</p>
+<p>This post was originally published on <a href="https://www.codementor.io/learn-programming/how-to-debug-code-efficiently-and-effectively" target="_blank">Codementor.io</a></p>
+<p>I’ve been writing code for well over 15 years now and I have still yet to write a bug-free application. Every new project is an opportunity for me to achieve perfection, but at some point someone will find that one value or that set of clicks brings my day crashing down. I’m used to it now. It’s all part of the process of being a developer. But when that ticket comes in from a QA person, I want to be able to kill that bug as quickly as I can. So here’s some tips I’ve picked up that help me close up bugs quickly and easily!</p>
+<h2>1) Always reproduce the bug before you start changing code</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3125c1a126bd613c5e70076f.png" alt="" title="enter image title here" /></p>
+<p>So many times I have seen the description of a problem, immediately made some random assumptions, proceeded to make changes, checked in the code, closed the ticket and sat there pleased with myself, only to find out that the next day someone re-opened the ticket and said it’s not fixed.</p>
+<p>Chances are I fixed something, but without having reproduced the original bug, I have no idea what have I actually done. So, always find the exact steps to reproduce the bug. If you can’t reproduce it, find someone who can! Your time is precious- don’t let people “assure” you they saw it. Have them prove it to you and then reproduce it for yourself. There’s nothing worse than spending hours on a wild goose chase!</p>
+<h2>2) Understand stack traces</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/721f176b091e997f3f47936d.png" alt="" title="enter image title here" /></p>
+<p>Not every bug will have a stack trace, but most of them do. The ability to read and understand them in seconds is an incredible skill. The key to remember is that the root cause, the filthy culprit that broke your perfect day, is usually wrapped up several layers deep. So work from the bottom of the scary long stack trace upwards to find the root cause!</p>
+<p>I’ve picked out a few stack traces I found scattered across the internet. Here’s a relatively easy one to start with- see if you can spot the root cause.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/d490cc5d143a8acdd8ce1062.png" alt="" title="enter image title here" /></p>
+<p>The root cause is the last “Caused by” line, so here it’s “java.lang.ClassNotFoundException: com.badlogic.gdx.graphics.g2d.Batch”. It looks like someone didn’t setup the class path for this Java app correctly and hence the developer needs to add the missing class to it.</p>
+<p>Let’s try another one I found on Google. This time, can you figure out which file, method and line of code the bug is triggered on?</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/e4ec0cc48582c7dcb4f4b819.png" alt="" title="enter image title here" /></p>
+<p>Just as before, we look for the last “Caused by”. This time, when we look at the very next line it will tell us exactly where the error occurred in the code.</p>
+<p>Now, here’s great piece of advice for reading stack traces:</p>
+<p><strong>Look for the last time in the stack trace that it touched YOUR code</strong></p>
+<p>It sucks to say it, but 99% of time the stack trace will come from a bad assumption in your OWN code. So, in the above screenshot, someone did something wrong in <strong>com.example.myapp.NameUtil.toFullName</strong> (line 6 in fact!). Now it may not be that exact line which has the bug, but you’ll need to work backwards up through the code to find where a bad argument was perhaps passed in. Which brings me to the next piece of advice:</p>
+<p><strong>Always wrap exceptions thrown to you</strong></p>
+<p>You know that <strong>NullPointerException</strong> you discarded because you think it&#8217;ll be obvious that it was a <strong>NullPointerException</strong>?  Ask your future self who in 6 months time will be cursing at the screen saying &#8220;but what&#8217;s the cause?&#8221;. Always wrap an exception you caught! Being able to track that root cause when something goes wrong will save you hours of pain!</p>
+<h2>3) Write a test case that reproduces the bug</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/0db56002e3e0ff6b2f26120c.png" alt="" title="enter image title here" /></p>
+<p>I hear you… <strong><em>“Aww man! You had throw the T word out there!”</em></strong>. I’m not a TDD purist, but I know that the times I’ve written a test case in Jasmine, JUnit or XCUnit to help me diagnose and close out a bug have felt incredible. For one, it keeps you focused on just that one bug. It also speeds up your fix time because you no longer need to launch a full app and click around 6 or 7 times just reach the screen which crashes. Finally it’ll help ensure your bug never returns!</p>
+<h2>4) Know you error codes</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/3f4c954c89daa0a736daa0b3.png" alt="" title="enter image title here" /></p>
+<p>This is a bit of strange one to hear, but given how fundamental HTTP is to pretty much every app these days, knowing what the HTTP error code means can be a huge help in diagnosing bugs!</p>
+<ul>
+<li>404 &#8211; You might have the wrong url in your app</li>
+<li>401 &#8211; Your credentials are likely wrong</li>
+<li>418 &#8211; You’re talking to a teapot! (seriously <a href="https://tools.ietf.org/html/rfc2324">https://tools.ietf.org/html/rfc2324</a>)</li>
+<li>429 &#8211; You’re making too many requests</li>
+</ul>
+<p>If you get an HTTP error code, always Google it to make sure you understand it. Again, it’ll save you a lot of time! The same goes for Database drivers and other protocols. If you see an error code, Google it with the name of the database and look for the official docs.</p>
+<h2>5) Google! Bing! Duck! Duck! Go!</h2>
+<p><img src="https://www.filepicker.io/api/file/EC0eCSNaxpdKnFEnsVQn" alt="enter image description here" title="enter image title here" /></p>
+<p>Whatever your search engine of choice is, you&#8217;re sure to find a helpful answer somewhere in the internet. Just gather up as much information as possible before you hit &#8220;search&#8221; in the search engine.</p>
+<h2>6) Pair program your way out of it</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/34e4bc2153e791fbc735f4d2.jpg" alt="" title="enter image title here" /></p>
+<p>If you find yourself spending more than 30 minutes hacking away and not making any progress, stop right there! Bring in a colleague, a friend (or a <a href="https://www.codementor.io/experts">CodeMentor</a>) and talk them through it. Show them the bug and the code, tell them everything that you’ve tried and explain to them what you think the problem is. You would be shocked to find out how often just the simple fact that you’re talking it through and having to explain it to someone else can suddenly help you see what the issue really is. Other times, it might actually be a complex issue (like a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>) and having a second set of eyes can help pick up edge cases and scenario’s you have not even considered.</p>
+<h2>7) Celebrate your fix</h2>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/96cd85d33f0c05193bafb19d.png" alt="" title="enter image title here" /></p>
+<p>Whether you turned a test from red to green or closed out a ticket on your queue, give yourself a solid high-five- you just saved the day! You deserve all the credit coming your way on this one.</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/">7 Steps to Debug Efficiently and Effectively</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/7-steps-debug-efficiently-effectively/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16514</post-id>	</item>
+	</channel>
+</rss>

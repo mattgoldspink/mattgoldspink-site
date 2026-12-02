@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>swift &#8211; Matt Goldspink</title>
+	<atom:link href="https://www.mattgoldspink.co.uk/tag/swift/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.mattgoldspink.co.uk</link>
+	<description>Salesforce Developer with Vlocity Inc</description>
+	<lastBuildDate>Sun, 13 Jan 2019 21:34:29 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.4</generator>
+<site xmlns="com-wordpress:feed-additions:1">45832172</site>	<item>
+		<title>Parse Tutorial: Customizing Your Twitter/Facebook Signup/Login Views</title>
+		<link>https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/</link>
+					<comments>https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Tue, 08 Sep 2015 07:48:21 +0000</pubDate>
+				<category><![CDATA[Parse Server]]></category>
+		<category><![CDATA[ios]]></category>
+		<category><![CDATA[parse]]></category>
+		<category><![CDATA[swift]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16511</guid>
+
+					<description><![CDATA[<p>Parse tutorial- part II This article was originally published on Codementor.io All the code for Part 2 is available on github https://github.com/mattgoldspink/swift-parse-login-part2 In the previous tutorial we looked at how we can quickly add Login &#38; Sign Up views to our app using Parse, Facebook and Twitter. In this tutorial, we’ll take what we have ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/">Parse Tutorial: Customizing Your Twitter/Facebook Signup/Login Views</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p><strong>Parse tutorial- part II</strong></p>
+<p>This article was originally published on <a href="https://www.codementor.io/swift/tutorial/customize-parse-twitter-facebook-signup-login-view-animations">Codementor.io</a></p>
+<p><em>All the code for Part 2 is available on github <a href="https://github.com/mattgoldspink/swift-parse-login-part2">https://github.com/mattgoldspink/swift-parse-login-part2</a></em></p>
+<p>In the previous tutorial we looked at how we can quickly add Login &amp; Sign Up views to our app using Parse, Facebook and Twitter. In this tutorial, we’ll take what we have done and we will customize our Login and Sign Up views so they‘re branded for our Vay.K app that we created for the purpose of this tutorial.</p>
+<h2>1) Add a background image to the project</h2>
+<p>Firstly we’re going to pick a nice, high-quality background image to make people drool over their potential Vay.K’s. There are plenty of sites that offer free high-quality stock photos. I’ve gone for this <a href="https://picjumbo.com/just-another-grass-sunset/">one</a> from <a href="https://picjumbo.com">Picjumbo.com</a>. To import it into Xcode, first click on the <strong>Images.xcassets</strong>, then drag and drop it from Finder onto the sidebar:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/995c9c8b3fcac49a12487c49.gif" alt="" title="enter image title here" /></p>
+<p>I’d suggest renaming the image in XCode to make it easier to find it in the future &#8211; something like <strong>welcome_bg</strong></p>
+<h2>2) Fix up the LaunchImage.xib</h2>
+<p>When we are launching our app, right now it has a pretty ugly splash screen. Let’s fix it up and use our new image instead. Open <strong>LaunchImage.xib</strong>, click the <strong>Copyright</strong> and <strong>VayK</strong> labels and hit <strong>delete</strong> key to remove them. Now let’s add a <strong>UIImageView</strong> and set it to be our <strong>welcome_bg</strong>. Make sure to set the <strong>Mode</strong> to <strong>Aspect Fill</strong>:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/ff43f9ed10de4de2223b0b01.gif" alt="" title="enter image title here" /></p>
+<p>Now let’s add some constraints so that our image fills the screen. With the <strong>UIImageView</strong> selected in Interface Builder, click the middle button of the 3 at the bottom right corner of the canvas. Be sure to uncheck <strong>Constrain to margins</strong> and to set all the sides to be <strong>0</strong> so that the image is pinned to all 4 sides of the screen. Click <strong>Update 4 Constraints</strong> to apply the changes. Click the <strong>View</strong> button in the left bar and choose the far right of the 3 buttons to select <strong>Update Frame</strong> and change the rendering in Interface Builder to match our final Xib.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/c2906d29e4b94686b040d65d.gif" alt="" title="enter image title here" /></p>
+<p>For now, I’m going to leave the image as is here, but you could always add a logo on top or customize it further (I want to keep things simple for the purpose of the tutorial).</p>
+<h2>3) Update the Welcome Screen with our image</h2>
+<p>Select the <strong>Main.storyboard</strong> in Xcode and click the <strong>View Controller</strong> in the left bar of Interface Builder. I’d recommend changing the title to <strong>Welcome View Controller</strong> so it will be easy to identify it further down the line. To do that, click the <strong>Attributes Inspector</strong> icon on the right and change the <strong>Title</strong>.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/45f80abc00275ad55a50a095.gif" alt="" title="enter image title here" /></p>
+<p>Next, let&#8217;s add our <strong>UIImageView</strong> with identical constraints as the LaunchImage.xib. Make sure to set the <strong>Mode</strong> to <strong>Aspect Fill</strong> again!</p>
+<h2>4) Create a custom PFLoginViewController</h2>
+<p>Now we’ll customize the login screen. Create a new Swift file called <strong>LoginViewController</strong> in your project:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/b961bcaef9fe2a4fae63f955.gif" alt="" title="enter image title here" /></p>
+<p>Inside here, create a new class with the following code:</p>
+<p>class LoginViewController : PFLogInViewController {</p>
+<p>    var backgroundImage : UIImageView!;</p>
+<p>    override func viewDidLoad() {<br />
+        super.viewDidLoad()</p>
+<p>        // set our custom background image<br />
+        backgroundImage = UIImageView(image: UIImage(named: &quot;welcome_bg&quot;))<br />
+        backgroundImage.contentMode = UIViewContentMode.ScaleAspectFill<br />
+        self.logInView!.insertSubview(backgroundImage, atIndex: 0)<br />
+    }</p>
+<p>    override func viewDidLayoutSubviews() {<br />
+        super.viewDidLayoutSubviews()<br />
+        // stretch background image to fill screen<br />
+        backgroundImage.frame = CGRectMake( 0,  0,  self.logInView!.frame.width,  self.logInView!.frame.height)<br />
+    }</p>
+<p>}</p>
+<p>Here, we’re adding a new <strong>UIImageView</strong> with our <strong>welcome_bg</strong> image into the <strong>logInView</strong> as the background ( <strong>insertSubView:atIndex</strong> ). Once that is done, we will override <strong>viewDidLayoutSubviews</strong> so that we can make <strong>UIImageView</strong> the same size as our <strong>logInView</strong>.</p>
+<p>Before we can see this in action, we need to update our existing <strong>ViewController</strong> to use this new <strong>LoginViewController</strong>. To do that, let&#8217;s open the file and update the <strong>viewDidAppear</strong> function to create an instance of <strong>LoginViewController</strong></p>
+<p>override func viewDidAppear(animated: Bool) {<br />
+    super.viewDidAppear(animated)<br />
+    if (PFUser.currentUser() == nil) {<br />
+        let loginViewController = LoginViewController()</p>
+<p>Now let’s try it out!</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/88ed514deeeca7b698246e7b.png" alt="" title="Preview" /></p>
+<p>Already this is looking pretty classy! But we still need to fix up a few things. Firstly the Parse logo is invisible against the background image, and in any case, our App is called <strong>Vay.K</strong>, so let’s remove &#8220;Parse&#8221; and add a new cool logo with a custom font.</p>
+<h2>5) Add a custom Logo</h2>
+<p>I’ve decided to use the free open source <strong>Pacifico</strong> font from Google. To import it into the project, drag and drop the font from Finder into Xcode. Be sure to add it to check <strong>Copy items as needed</strong> and also add it to your <strong>Target</strong>. Then, open up your <strong>Info.plist</strong>, click the <strong>+</strong> button next to <strong>Information Property List</strong> at the top and type <strong>Fonts provided by application</strong>. Then, click the <strong>+</strong> next to that and you should see <strong>item 0</strong> underneath. In the <strong>Value</strong> column we need to type our font file name. In our case it’s <strong>Pacifico.ttf</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/7b16bf58e448471fe8c65fd0.gif" alt="" title="enter image title here" /></p>
+<p>Now let’s add it to our <strong>LoginViewController</strong>. The <strong>PFLoginViewController</strong> actually has a <strong>logo</strong> view we can replace- perfect!  Add the following to the <strong>viewDidLoad</strong> function:</p>
+<p>// remove the parse Logo<br />
+let logo = UILabel()<br />
+logo.text = &quot;Vay.K&quot;<br />
+logo.textColor = UIColor.whiteColor()<br />
+logo.font = UIFont(name: &quot;Pacifico&quot;, size: 70)<br />
+logo.shadowColor = UIColor.lightGrayColor()<br />
+logo.shadowOffset = CGSizeMake(2, 2)<br />
+logInView?.logo = logo</p>
+<p>This creates a new <strong>UILabel</strong> and sets the text, color and font (using our custom font). I’ve also added a little drop shadow to help it stand out against the background image. Finally, it&#8217;s time to replace the logo on the <strong>logInView</strong>. We also need to reposition the logo a little bit when the view is laid out, so in our existing ** viewDidLayoutSubviews** add the following lines</p>
+<p>// position logo at top with larger frame<br />
+logInView!.logo!.sizeToFit()<br />
+let logoFrame = logInView!.logo!.frame<br />
+logInView!.logo!.frame = CGRectMake(logoFrame.origin.x, logInView!.usernameField!.frame.origin.y &#8211; logoFrame.height &#8211; 16, logInView!.frame.width,  logoFrame.height)</p>
+<p>This code first resizes our <strong>UILabel</strong> view to ensure it fits all the text in it. Then we reposition it’s frame so that it appears 16px above the <strong>usernameField</strong>. Doing the <strong>y</strong> position as a calculation like this ensures it will fit on screens of all sizes on various devices.</p>
+<p>Run the app and take a look.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/c26e62a79c5ec7c91dbda9cc.png" alt="" title="Preview" /></p>
+<p>Not bad, huh? We’re starting to have a pro looking app already!</p>
+<h2>6) Customize the buttons and add some animation</h2>
+<p>Now it&#8217;s time to really polish this screen! Let’s work the items from the top down.</p>
+<p>Firstly, I want the <strong>Log In</strong> to have a green background, so in <strong>viewDidLoad</strong> add:</p>
+<p>logInView?.logInButton?.setBackgroundImage(nil, forState: .Normal)<br />
+logInView?.logInButton?.backgroundColor = UIColor(red: 52/255, green: 191/255, blue: 73/255, alpha: 1)</p>
+<p>Next up, the <strong>Forgot Password?</strong> link is completely lost, so again in <strong>viewDidLoad</strong> I’ll set it to white:</p>
+<p>logInView?.passwordForgottenButton?.setTitleColor(UIColor.whiteColor(), forState: .Normal) </p>
+<p>Personally, I think the 3 buttons at the bottom for Facebook, Twitter and Sign Up clash with my colors and take away from the beautiful background, so I’m going to make them clear with a white outline and text. To do this, I’ll write a re-usable function to restyle them and pass them in one by one from <strong>viewDidLoad</strong>:</p>
+<p>override func viewDidLoad() {<br />
+        &#8230;<br />
+    // make the buttons classier<br />
+    customizeButton(logInView?.facebookButton!)<br />
+    customizeButton(logInView?.twitterButton!)<br />
+    customizeButton(logInView?.signUpButton!)<br />
+}</p>
+<p>func customizeButton(button: UIButton!) {<br />
+    button.setBackgroundImage(nil, forState: .Normal)<br />
+    button.backgroundColor = UIColor.clearColor()<br />
+    button.layer.cornerRadius = 5<br />
+    button.layer.borderWidth = 1<br />
+    button.layer.borderColor = UIColor.whiteColor().CGColor<br />
+}</p>
+<p>Finally I want to add a nice animation so the elements on the screen all float up from the bottom when the app is launched. For this I need to do a few things:</p>
+<ol>
+<li>I’ll create an array of all the <strong>UIView&#8217;s</strong> I want to animate and initialize it <strong>viewDidLoad</strong></li>
+<li>
+<p>In <strong>viewDidLayoutSubviews</strong> I’m going to catch the <strong>y</strong> position all these views should have in another array called <strong>viewsFinalYPosition</strong>. In addition in this function I will change each <strong>UIView</strong> <strong>y</strong> position to be off the screen by adding it to the height of the screen.</p>
+</li>
+<li>
+<p>In <strong>viewDidAppear</strong> I’ll first check that have all the <strong>y</strong> positions in <strong>viewsFinalYPosition</strong> and then, using <strong>UIView.animateWithDuration:delay:options:animations:completion</strong> I’ll go through each <strong>UIView</strong> and reset it’s <strong>y</strong> position to be what we cached (note I’m removing the <strong>y</strong> position from the <strong>viewsFinalYPosition</strong> array on each iteration of the loop &#8211; this is a little trick to let me reset the array so that the next time <strong>viewDidAppear</strong> is called it won’t re-animate everything again)</p>
+</li>
+</ol>
+<p>class LoginViewController : PFLogInViewController {</p>
+<p>    var backgroundImage : UIImageView!;<br />
+    var viewsToAnimate: [UIView!]!;<br />
+    var viewsFinalYPosition : [CGFloat]!;</p>
+<p>    override func viewDidLoad() {<br />
+        super.viewDidLoad()</p>
+<p>        // set our custom background image<br />
+        backgroundImage = UIImageView(image: UIImage(named: &quot;welcome_bg&quot;))<br />
+        backgroundImage.contentMode = UIViewContentMode.ScaleAspectFill<br />
+        logInView!.insertSubview(backgroundImage, atIndex: 0)</p>
+<p>        // remove the parse Logo<br />
+        let logo = UILabel()<br />
+        logo.text = &quot;Vay.K&quot;<br />
+        logo.textColor = UIColor.whiteColor()<br />
+        logo.font = UIFont(name: &quot;Pacifico&quot;, size: 70)<br />
+        logo.shadowColor = UIColor.lightGrayColor()<br />
+        logo.shadowOffset = CGSizeMake(2, 2)<br />
+        logInView?.logo = logo</p>
+<p>        // set forgotten password button to white<br />
+        logInView?.passwordForgottenButton?.setTitleColor(UIColor.whiteColor(), forState: .Normal)</p>
+<p>        // make the background of the login button pop more<br />
+        logInView?.logInButton?.setBackgroundImage(nil, forState: .Normal)<br />
+        logInView?.logInButton?.backgroundColor = UIColor(red: 52/255, green: 191/255, blue: 73/255, alpha: 1)</p>
+<p>        // make the buttons classier<br />
+        customizeButton(logInView?.facebookButton!)<br />
+        customizeButton(logInView?.twitterButton!)<br />
+        customizeButton(logInView?.signUpButton!)</p>
+<p>        // create an array of all the views we want to animate in when we launch<br />
+        // the screen<br />
+        viewsToAnimate = [self.logInView?.usernameField, self.logInView?.passwordField, self.logInView?.logInButton, self.logInView?.passwordForgottenButton, self.logInView?.facebookButton, self.logInView?.twitterButton, self.logInView?.signUpButton, self.logInView?.logo]</p>
+<p>    }</p>
+<p>    func customizeButton(button: UIButton!) {<br />
+        button.setBackgroundImage(nil, forState: .Normal)<br />
+        button.backgroundColor = UIColor.clearColor()<br />
+        button.layer.cornerRadius = 5<br />
+        button.layer.borderWidth = 1<br />
+        button.layer.borderColor = UIColor.whiteColor().CGColor<br />
+    }</p>
+<p>    override func viewDidLayoutSubviews() {<br />
+        super.viewDidLayoutSubviews()<br />
+        // stretch background image to fill screen<br />
+        backgroundImage.frame = CGRectMake( 0,  0,  logInView!.frame.width,  logInView!.frame.height)</p>
+<p>        // position logo at top with larger frame<br />
+        logInView!.logo!.sizeToFit()<br />
+        let logoFrame = logInView!.logo!.frame<br />
+        logInView!.logo!.frame = CGRectMake(logoFrame.origin.x, logInView!.usernameField!.frame.origin.y &#8211; logoFrame.height &#8211; 16, logInView!.frame.width,  logoFrame.height)</p>
+<p>        // We to position all the views off the bottom of the screen<br />
+        // and then make them rise back to where they should be<br />
+        // so we track their final position in an array<br />
+        // but change their frame so they are shifted downwards off the screen<br />
+        viewsFinalYPosition = [CGFloat]();<br />
+        for viewToAnimate in viewsToAnimate {<br />
+            let currentFrame = viewToAnimate.frame<br />
+            viewsFinalYPosition.append(currentFrame.origin.y)<br />
+            viewToAnimate.frame = CGRectMake(currentFrame.origin.x, self.view.frame.height + currentFrame.origin.y, currentFrame.width, currentFrame.height)<br />
+        }<br />
+    }</p>
+<p>    override func viewDidAppear(animated: Bool) {<br />
+        super.viewDidAppear(animated)</p>
+<p>        // Now we&#039;ll animate all our views back into view<br />
+        // and, using the final position we stored, we&#039;ll<br />
+        // reset them to where they should be<br />
+        if viewsFinalYPosition.count == self.viewsToAnimate.count {<br />
+            UIView.animateWithDuration(1, delay: 0.0, options: .CurveEaseInOut,  animations: { () -&gt; Void in<br />
+                for viewToAnimate in self.viewsToAnimate {<br />
+                    let currentFrame = viewToAnimate.frame<br />
+                    viewToAnimate.frame = CGRectMake(currentFrame.origin.x, self.viewsFinalYPosition.removeAtIndex(0), currentFrame.width, currentFrame.height)<br />
+                }<br />
+            }, completion: nil)<br />
+        }<br />
+    }</p>
+<p>}</p>
+<p>Let’s check out what it looks now!</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/2de0937ed394263e669c8f6e.gif" alt="" title="Preview" /></p>
+<h2>6) Fix the SignUpViewController</h2>
+<p>Now the only remaining piece is customizing the PFSignUpViewController. For this we’ll follow a very similar pattern to what we did with the <strong>LoginViewController</strong>. First, let&#8217;s create a new Swift file called <strong>SignUpViewController</strong> and let’s set up the background and logo in exactly the same way in <strong>viewDidLoad</strong> and <strong>viewDidLayoutSubviews</strong></p>
+<p>class SignUpViewController : PFSignUpViewController {</p>
+<p>    var backgroundImage : UIImageView!;</p>
+<p>    override func viewDidLoad() {<br />
+        super.viewDidLoad()</p>
+<p>        // set our custom background image<br />
+        backgroundImage = UIImageView(image: UIImage(named: &quot;welcome_bg&quot;))<br />
+        backgroundImage.contentMode = UIViewContentMode.ScaleAspectFill<br />
+        signUpView!.insertSubview(backgroundImage, atIndex: 0)</p>
+<p>        // remove the parse Logo<br />
+        let logo = UILabel()<br />
+        logo.text = &quot;Vay.K&quot;<br />
+        logo.textColor = UIColor.whiteColor()<br />
+        logo.font = UIFont(name: &quot;Pacifico&quot;, size: 70)<br />
+        logo.shadowColor = UIColor.lightGrayColor()<br />
+        logo.shadowOffset = CGSizeMake(2, 2)<br />
+        signUpView?.logo = logo<br />
+    }</p>
+<p>    override func viewDidLayoutSubviews() {<br />
+        super.viewDidLayoutSubviews()<br />
+        // stretch background image to fill screen<br />
+        backgroundImage.frame = CGRectMake( 0,  0,  signUpView!.frame.width,  signUpView!.frame.height)</p>
+<p>        // position logo at top with larger frame<br />
+        signUpView!.logo!.sizeToFit()<br />
+        let logoFrame = signUpView!.logo!.frame<br />
+        signUpView!.logo!.frame = CGRectMake(logoFrame.origin.x, signUpView!.usernameField!.frame.origin.y &#8211; logoFrame.height &#8211; 16, signUpView!.frame.width,  logoFrame.height)<br />
+    }</p>
+<p>}</p>
+<p>If you try this out, you’ll find that it still shows the old Parse Sign Up view. This is because we need to tell our app to use this new <strong>SignUpViewController</strong> when showing the Sign Up view. We can set it up in the <strong>LogInViewController.viewDidLoad</strong></p>
+<p>self.signUpController = SignUpViewController()</p>
+<p>Unfortunately, Parse doesn’t propagate the value of <strong>emailAsUsername</strong> to a custom <strong>PFSignUpViewController</strong>, so we need to set that to false explicitly. I’ve decided to do it in the existing <strong>ViewController.viewDidAppear:</strong> since I’m already doing it there for the <strong>LogInViewController</strong></p>
+<p>loginViewController.emailAsUsername = true<br />
+loginViewController.signUpController?.emailAsUsername = true<br />
+loginViewController.signUpController?.delegate = self</p>
+<p>Let&#8217;s try running it again.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/6e7bec3d2cebc1ba666d0750.gif" alt="" title="Preview" /></p>
+<p>Now the default <strong>presentViewController:animated</strong> pushing up over the existing view looks strange to me. So let’s customize that. In the <strong>SignUpViewController.viewDidLoad</strong> add the following:</p>
+<p>self.modalTransitionStyle = UIModalTransitionStyle.FlipHorizontal</p>
+<p>While we’re here, let’s also fix up the Sign Up button to match our Log In green, so again in <strong>viewDidLoad</strong> add</p>
+<p>signUpView?.signUpButton?.setBackgroundImage(nil, forState: .Normal)<br />
+signUpView?.signUpButton?.backgroundColor = UIColor(red: 52/255, green: 191/255, blue: 73/255, alpha: 1)</p>
+<p>Finally, I’m not happy with the <strong>X</strong> in the top left to close the view if the user doesn’t want to sign up, so I’m going to change it to some text similar to the <strong>Forgot Password?</strong> link on the log in screen. In <strong>viewDidLoad</strong> add:</p>
+<p>// change dismiss button to say &#039;Already signed up?&#039;<br />
+signUpView?.dismissButton!.setTitle(&quot;Already signed up?&quot;, forState: .Normal)<br />
+signUpView?.dismissButton!.setImage(nil, forState: .Normal)</p>
+<p>And we also need to position it in <strong>viewDidLayoutSubviews</strong>:</p>
+<p>// re-layout out dismiss button to be below sign<br />
+let dismissButtonFrame = signUpView!.dismissButton!.frame<br />
+signUpView?.dismissButton!.frame = CGRectMake(0, signUpView!.signUpButton!.frame.origin.y + signUpView!.signUpButton!.frame.height + 16.0,  signUpView!.frame.width,  dismissButtonFrame.height)</p>
+<p>Let’s try this out now:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/2671a31dbecdde2e35b96a2d.gif" alt="" title="Preview" /></p>
+<p>Now it feels like a complete app! For completeness, here’s the final SignUpViewController code</p>
+<p>class SignUpViewController : PFSignUpViewController {</p>
+<p>    var backgroundImage : UIImageView!;</p>
+<p>    override func viewDidLoad() {<br />
+        super.viewDidLoad()</p>
+<p>        // set our custom background image<br />
+        backgroundImage = UIImageView(image: UIImage(named: &quot;welcome_bg&quot;))<br />
+        backgroundImage.contentMode = UIViewContentMode.ScaleAspectFill<br />
+        signUpView!.insertSubview(backgroundImage, atIndex: 0)</p>
+<p>        // remove the parse Logo<br />
+        let logo = UILabel()<br />
+        logo.text = &quot;Vay.K&quot;<br />
+        logo.textColor = UIColor.whiteColor()<br />
+        logo.font = UIFont(name: &quot;Pacifico&quot;, size: 70)<br />
+        logo.shadowColor = UIColor.lightGrayColor()<br />
+        logo.shadowOffset = CGSizeMake(2, 2)<br />
+        signUpView?.logo = logo</p>
+<p>        // make the background of the sign up button pop more<br />
+        signUpView?.signUpButton!.setBackgroundImage(nil, forState: .Normal)<br />
+        signUpView?.signUpButton!.backgroundColor = UIColor(red: 52/255, green: 191/255, blue: 73/255, alpha: 1)</p>
+<p>        // change dismiss button to say &#039;Already signed up?&#039;<br />
+        signUpView?.dismissButton!.setTitle(&quot;Already signed up?&quot;, forState: .Normal)<br />
+        signUpView?.dismissButton!.setImage(nil, forState: .Normal)</p>
+<p>        // modify the present tranisition to be a flip instead<br />
+        self.modalTransitionStyle = UIModalTransitionStyle.FlipHorizontal<br />
+    }</p>
+<p>    override func viewDidLayoutSubviews() {<br />
+        super.viewDidLayoutSubviews()<br />
+        // stretch background image to fill screen<br />
+        backgroundImage.frame = CGRectMake( 0,  0,  signUpView!.frame.width,  signUpView!.frame.height)</p>
+<p>        // position logo at top with larger frame<br />
+        signUpView!.logo!.sizeToFit()<br />
+        let logoFrame = signUpView!.logo!.frame<br />
+        signUpView!.logo!.frame = CGRectMake(logoFrame.origin.x, signUpView!.usernameField!.frame.origin.y &#8211; logoFrame.height &#8211; 16, signUpView!.frame.width,  logoFrame.height)</p>
+<p>        // re-layout out dismiss button to be below sign<br />
+        let dismissButtonFrame = signUpView!.dismissButton!.frame<br />
+        signUpView?.dismissButton!.frame = CGRectMake(0, signUpView!.signUpButton!.frame.origin.y + signUpView!.signUpButton!.frame.height + 16.0,  signUpView!.frame.width,  dismissButtonFrame.height)</p>
+<p>    }</p>
+<p>}</p>
+<h2>Wrapping up</h2>
+<p>And there we have it &#8211; across 2 tutorials we saw how to add a simple Log In and Sign Up flow with Parse, and how to adjust it to make it feel like a pro polished app with minimal effort. Where do we go from here? Well, Parse offers a lot more than just sign up, including a full cloud backed database for all your users data, push notifications and more! In future tutorials we’ll look at how we can flesh out the Vay.K app to be a fully fledged social network! So keep an eye out for the next episode.</p>
+<p>If you need any help with anything found in this tutorial feel free to reach out to me on <a href="https://www.codementor.io/mattgoldspink">Codementor</a> and I&#8217;d be happy to help!</p>
+<p><em>All the code for Part 2 is available on github <a href="https://github.com/mattgoldspink/swift-parse-login-part2">https://github.com/mattgoldspink/swift-parse-login-part2</a></em></p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/">Parse Tutorial: Customizing Your Twitter/Facebook Signup/Login Views</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/parse-tutorial-customizing-signuplogin/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16511</post-id>	</item>
+		<item>
+		<title>Parse Tutorial: Adding a Twitter/Facebook Signup/Login to Your iOS App</title>
+		<link>https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/</link>
+					<comments>https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/#respond</comments>
+		
+		<dc:creator><![CDATA[Matt Goldspink]]></dc:creator>
+		<pubDate>Thu, 03 Sep 2015 07:22:02 +0000</pubDate>
+				<category><![CDATA[Parse Server]]></category>
+		<category><![CDATA[ios]]></category>
+		<category><![CDATA[parse]]></category>
+		<category><![CDATA[swift]]></category>
+		<guid isPermaLink="false">http://www.mattgoldspink.co.uk/?p=16505</guid>
+
+					<description><![CDATA[<p>Parse Tutorial Part I This article was originally posted on Codementor.io. The full code for this Tutorial can be found at https://github.com/mattgoldspink/swift-parse-login-part1 First impressions are everything, so when users download your app, you have to make sure that the first screen they see lets them know this app means business. Setting up a proper signup/login ...</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/">Parse Tutorial: Adding a Twitter/Facebook Signup/Login to Your iOS App</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Parse Tutorial Part I</p>
+<p>This article was originally posted on <a href="https://www.codementor.io/swift/tutorial/adding-twitter-facebook-login-parse-tutorial-ios" target="_blank">Codementor.io.</a></p>
+<p><em>The full code for this Tutorial can be found at <a href="https://github.com/mattgoldspink/swift-parse-login-part1">https://github.com/mattgoldspink/swift-parse-login-part1</a></em></p>
+<p>First impressions are everything, so when users download your app, you have to make sure that the first screen they see lets them know this app means business. Setting up a proper signup/login process used to be very tedious and time-consuming. Now you can kiss those long hours spent on setting up the login screen goodbye thanks to Parse, which offers a great platform to handle signups and integration with Facebook and Twitter for free.</p>
+<p>In this tutorial, we’ll look at how to setup a custom Login and Signup view, so you can get users signed up with minimal effort. I will show you how to get all the configuration setup using Parse’s default Login and Signup views. Once you have completed the setup, check out Part 2 of my Parse tutorial to see how we can customize the styles to make your app really stand out!</p>
+<p>For the purpose of our tutorial, we’re going to create a social network called “Vay.K&#8221; for people who want to share photos from their vacations.</p>
+<h2>1) Setting Up Our Project in XCode</h2>
+<p>First create a new project in Xcode</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/14d08da9855287a5537bea49.gif" alt="" title="enter image title here" /></p>
+<p>The one thing that we need to note here is the <strong>Bundle Identifier</strong> &#8211; in my case it’s <em>com.mattgoldspink.VayK</em></p>
+<h2>2) Setup your app on Parse, Facebook and Twitter</h2>
+<p>Go to <a href="http://www.parse.com">www.parse.com</a> and sign up for an account. Once you’re logged in go create a new app.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/b8c6da26c5de48f135d59576.png" alt="" title="enter image title here" /></p>
+<p>Once your app is created click on the Cog in the top right and choose <strong>Settings</strong>. On this next screen choose <strong>Authentication</strong> from the menu on the left and you’ll see the following:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/withheld.svg" alt="" title="enter image title here" /></p>
+<p>Now we need to go and set up a Facebook App.</p>
+<p>Head to <a href="http://developer.facebook.com">http://developer.facebook.com</a> and sign up as a developer. Again, once you’re logged in, go ahead and add a new app.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/523329751808afa2b9e937b0.png" alt="" title="enter image title here" /></p>
+<p>Be sure to pick <strong>iOS</strong> as the platform<br />
+<img src="https://www.mattgoldspink.co.uk/static/article-images/de848d0a827dd4e95092ca7a.png" alt="" title="enter image title here" /></p>
+<p>Enter your app name and click <strong>Create New Facebook App ID</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/a375ba4bf249905f5832362c.png" alt="" title="enter image title here" /></p>
+<p>Pick your app category and <strong>Create App ID</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/e014882e7b5d88bb12e70c09.png" alt="" title="enter image title here" /></p>
+<p>On the next page, you’ll be presented with setup instructions. Skip straight down to <strong>Configure your info.plist</strong>.  You’ll need to copy the XML snippet they give you and add it into the bottom of your <strong>info.plist</strong> (it should be in the <strong>Supporting Files</strong> folder in Xcode). Make sure to right click it and choose <strong>Open As Source Code</strong>.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/20d193bdd5ae28c0ddd82d20.png" alt="" title="enter image title here" /></p>
+<p>On the same page scroll down and you’ll see <strong>Supply us with your Bundle Identifier</strong> &#8211; fill this in with your project’s <strong>Bundle Identifier</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/56f6953ddd239d9a01c7a8f1.png" alt="" title="enter image title here" /></p>
+<p>With this done, scroll all the way back to the top of this page and click <strong>Skip Quick Start</strong>. You should now be able to see your <strong>App ID</strong> and <strong>App Secret</strong> (click <strong>Show</strong>)</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/7e860e268f8a4ecc04382452.png" alt="" title="enter image title here" /></p>
+<p>Head back over to Parse where we left off, and fill in the blanks for Facebook Auth. If all goes well when you add them, you should see a nice blue tick next to it.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/2e9ac833c3c15ac7b620d70e.png" alt="" title="enter image title here" /></p>
+<p>Now it&#8217;s time to setup Twitter!</p>
+<p>Go to <a href="https://apps.twitter.com">https://apps.twitter.com</a> and sign in with your Twitter Account. Once logged in, choose to <strong>Create New App</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/a4276961bd347982d79e7b08.png" alt="" title="enter image title here" /></p>
+<p>Next, fill in the app details. It’s important for the <strong>Callback URL</strong> to be filled in with something, even though it isn’t marked as a mandatory field. Check the developer agreement and then click <strong>Create your Twitter application</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/78ee6ef0737e21e9d49ea548.png" alt="" title="enter image title here" /></p>
+<p>Once that is done, you’ll be presented with the App Details screen from which you can copy the <strong>Consumer Key (API Key)</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/withheld.svg" alt="" title="enter image title here" /></p>
+<p>And finally let’s jump back to Parse.com and fill in our missing Twitter piece &#8211; again if it’s all good then you’ll get a nice blue tick.</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/0e068c229e02ede9a7842a6f.png" alt="" title="enter image title here" /></p>
+<h2>3) Setting up the CocoaPods with Parse, Facebook and Twitter</h2>
+<p>I recommend using CocoaPods to manage the dependencies. If you haven’t used it before you’ll need to install it. Open a Terminal and type:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ sudo gem install cocoapods
+</pre>
+<p>Now in Xcode add a new <strong>Empty</strong> file to your project called <strong>Podfile</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/669e09b30d443c6268212921.gif" alt="" title="enter image title here" /></p>
+<p>Inside of that paste the following:</p>
+<pre class="brush: bash; title: ; notranslate">
+platform :ios, &amp;#039;8.1&amp;#039;
+
+xcodeproj &amp;#039;VayK&amp;#039;
+
+target :VayK, :exclusive =&amp;gt; true do
+    pod &amp;#039;Parse&amp;#039;
+    pod &amp;#039;ParseUI&amp;#039;
+    pod &amp;#039;ParseFacebookUtilsV4&amp;#039;
+    pod &amp;#039;ParseTwitterUtils&amp;#039;
+    pod &amp;#039;FBSDKCoreKit&amp;#039;
+    pod &amp;#039;FBSDKLoginKit&amp;#039;
+end
+</pre>
+<p>Changing <strong>VayK</strong> to the name of your project. Switch back to your Terminal and navigate to the directory which contains your project and run:</p>
+<pre class="brush: bash; title: ; notranslate">
+$ pod install
+</pre>
+<p>Note you need to run this in the directory where the <strong>Podfile</strong> we created lives</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/24edb1274d4e39bbd1332fd0.png" alt="" title="enter image title here" /></p>
+<p>This will create a whole new Xcode workspace for you, so first close your project in Xcode, then re-open XCode with the file named <strong><your project name>.xcworkspace</your></strong>. While opening this, you should find both your original project and a new one called <strong>Pods</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/cec6cbffe77a20d09f5c5919.png" alt="" title="enter image title here" /></p>
+<p>This second project includes all the dependencies we just listed in the <strong>Podfile</strong> ready for us to use! The one last piece before we start churning out code is to create a bridging header so that these Objective-C frameworks can be used by Swift.</p>
+<p>Inside your project, create a new <strong>Cocoa Touch</strong> file. Make sure it’s an <strong>Objective-C</strong> file (NOT a Swift file). When you come to save, you’ll be issued a prompt asking if you want to configure an Objective-C Bridging Header &#8211; choose <strong>YES</strong>. Then delete the .m and .h file that were added and jump straight to the new file at the bottom of your project which should be called something like <strong>VayK-Bridging-Header.h</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/b72aa49275f57da628192f2e.gif" alt="" title="enter image title here" /></p>
+<p>Open it up and paste in the following:</p>
+<p>#import &lt;Parse/Parse.h&gt;<br />
+#import &lt;ParseUI/ParseUI.h&gt;<br />
+#import &lt;ParseFacebookUtilsV4/PFFacebookUtils.h&gt;<br />
+#import &lt;ParseTwitterUtils/ParseTwitterUtils.h&gt;<br />
+#import &lt;ParseUI/ParseUI.h&gt;<br />
+#import &lt;Bolts/Bolts.h&gt;<br />
+#import &lt;FBSDKCoreKit/FBSDKCoreKit.h&gt;<br />
+#import &lt;FBSDKLoginKit/FBSDKLoginKit.h&gt;</p>
+<p>Quickly build and run the project and ensure there are no errors. You should see it compiles all the frameworks we installed using Cocoapods before it starts to compile your project. If it compiles and runs (you won’t see anything on the simulator yet), then we’re in great shape to start writing some real code!</p>
+<h2>4) Setup our AppDelegate</h2>
+<p>The first thing to do is to make sure we configure our connections to Parse, Facebook and Twitter, so that we can add the login and signup screens their servers can authenticate for our app. Firstly paste the following code into the <strong>AppDelegate.swift</strong> file:</p>
+<p>import UIKit</p>
+<p>@UIApplicationMain<br />
+class AppDelegate: UIResponder, UIApplicationDelegate {</p>
+<p>    var window: UIWindow?</p>
+<p>    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -&gt; Bool {<br />
+        Parse.setApplicationId(“&lt;Your Parse Application ID&gt;&quot;, clientKey:”&lt;Your Parse Client Key&gt;&quot;)<br />
+        PFTwitterUtils.initializeWithConsumerKey(“&lt;Your Twitter Consumer Key&gt;&quot;, consumerSecret:”&lt;Your Twitter Consumer Secret&gt;&quot;)<br />
+        PFFacebookUtils.initializeFacebookWithApplicationLaunchOptions(launchOptions);<br />
+        return true<br />
+    }</p>
+<p>    func application(application: UIApplication, openURL url: NSURL, sourceApplication: String?, annotation: AnyObject?) -&gt; Bool {<br />
+        return FBSDKApplicationDelegate.sharedInstance().application(application, openURL: url, sourceApplication: sourceApplication, annotation: annotation)<br />
+    }</p>
+<p>    func applicationDidBecomeActive(application: UIApplication) {<br />
+        FBSDKAppEvents.activateApp()<br />
+    }</p>
+<p>}</p>
+<p>The <strong>application:didFinishLaunchingWithOptions</strong> configures Parse. To get your <strong>Application ID</strong> and <strong>Client Key</strong> on the Parse.com page for your app, click <strong>Keys</strong></p>
+<p><img src="https://www.mattgoldspink.co.uk/static/withheld.svg" alt="" title="enter image title here" /></p>
+<p>Then we configure <strong>PFTwitterUtils</strong> to get the <strong>Consumer Key</strong> and <strong>Consumer Secret</strong>. To do this, go to your twitter app in the browser and click the <strong>Keys and Access Tokens</strong> tab</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/withheld.svg" alt="" title="enter image title here" /></p>
+<p>Notice how there are no keys for Facebook? Well, you actually did that earlier in step 2 when you edited the <strong>plist</strong> file. So here we can now just initialize <strong>PFFacebookUtils</strong> with any launch options.</p>
+<p>In the <strong>AppDelegate</strong>, we also add 2 other hooks for Facebook. The first is <strong>application:openUrl:sourceApplication:annotation</strong>. This function is called when we jump out to the Facebook app or Safari to log the user in and then re-enter the app. The second function <strong>applicationDidBecomeActive</strong> allows the Facebook SDK to track app usage.</p>
+<h2>5) Configuring our ViewController to launch the Login screen</h2>
+<p>So in our ViewController we want to do the following for now:</p>
+<ul>
+<li>Check if the user is already logged in. If so, for now we’ll just show an UIAlertView &#8211; in reality you’d launch the first screen of your app if the user is already logged in</li>
+<li>If the user isn’t logged in, we’ll present a Login screen with options to login using an email address and password, Facebook, Twitter, or an option to sign up as a new User.</li>
+</ul>
+<p>So let’s start &#8211; first paste the following into the <strong>ViewController.swift</strong> file:</p>
+<p>class ViewController: UIViewController, PFLogInViewControllerDelegate {</p>
+<p>    override func viewDidAppear(animated: Bool) {<br />
+        super.viewDidAppear(animated)<br />
+        if (PFUser.currentUser() == nil) {<br />
+            let loginViewController = PFLogInViewController()<br />
+            loginViewController.delegate = self<br />
+            self.presentViewController(loginViewController, animated: false, completion: nil)<br />
+        }<br />
+    }</p>
+<p>}</p>
+<p>Here we implement ParseUI’s <strong>PFLoginControllerDelegate</strong>. Then in the <strong>viewDidAppear</strong> we check if the <strong>currentUser()</strong> is empty and if so, we create an instance of the ParseUI <strong>PFLogInViewController</strong>, set our <strong>self</strong> as the <strong>delegate</strong> and present it. If you run the app you should see the following:</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/903d745ddd17ee87db5bc194.png" alt="" title="enter image title here" /></p>
+<p>This is pretty cool, right? We hardly wrote any code and we already have a log in screen with a signup button (try it out!). But we want to customize this a little more:</p>
+<ul>
+<li>We need the Facebook and Twitter log in buttons</li>
+<li>Notice how it says <strong>Username/Password</strong> &#8211; I’m not a huge fan of keeping track of usernames, so we let users use their email address as their username.</li>
+</ul>
+<p>To do this, we modify our <strong>viewDidAppear</strong> by adding the following two lines before presenting the view controller:</p>
+<p>loginViewController.fields = .UsernameAndPassword | .LogInButton | .PasswordForgotten | .SignUpButton | .Facebook | .Twitter<br />
+ loginViewController.emailAsUsername = true<br />
+ self.presentViewController(loginViewController, animated: false, completion: nil)</p>
+<p>The first line is the way to customize which fields/buttons <strong>PFLoginViewController</strong> will render in the View. Then, we tell Parse we want our users to simply use their email address as the username instead of having a separate username as well.</p>
+<p>Running this now shows &#8211; this. Try logging in with Facebook or Twitter!</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/12b6bb8cfed3f243d73feb5e.gif" alt="" title="enter image title here" /></p>
+<p>Notice how when you re-enter the app nothing happens? Let’s fix that so we show that the user is logged in using a simple <strong>UIAlertController</strong>.</p>
+<p>Add a new function to your <strong>ViewController.swift</strong> to present a <strong>UIAlertController</strong>:</p>
+<p>    func presentLoggedInAlert() {<br />
+        let alertController = UIAlertController(title: &quot;You&#039;re logged in&quot;, message: &quot;Welcome to Vay.K&quot;, preferredStyle: .Alert)<br />
+        let OKAction = UIAlertAction(title: &quot;OK&quot;, style: .Default) { (action) in<br />
+            self.dismissViewControllerAnimated(true, completion: nil)<br />
+        }<br />
+        alertController.addAction(OKAction)<br />
+        self.presentViewController(alertController, animated: true, completion: nil)<br />
+    }</p>
+<p>Now we need to call this from two places. The first is in <strong>viewDidAppear</strong> &#8211; if the user is already logged in, we can skip presenting the LoginViewController:</p>
+<p>    override func viewDidAppear(animated: Bool) {<br />
+        super.viewDidAppear(animated)<br />
+        if (PFUser.currentUser() == nil) {<br />
+            &#8230;<br />
+        } else {<br />
+            presentLoggedInAlert()<br />
+        }<br />
+    }</p>
+<p>And the second place we need it is after the user logged in. For this we’ll implement our first <strong>PFLoginViewControllerDelegate</strong> method:</p>
+<p>    func logInViewController(logInController: PFLogInViewController, didLogInUser user: PFUser) {<br />
+        self.dismissViewControllerAnimated(true, completion: nil)<br />
+        presentLoggedInAlert()<br />
+    }</p>
+<p>Now if you relaunch the app, you should see the alert appear straight away because you just logged in (assuming you tried out the Facebook/Twitter buttons). Parse is smart enough to keep the user logged in for us! Now let’s pretend it&#8217;s a fresh install by resetting the Simulator (use <strong>Reset Content and Settings</strong> in the <strong>iOS Simulator</strong> menu):</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/a8df499284ac02025f699dcd.gif" alt="" title="enter image title here" /></p>
+<h2>6) Adding Sign Up logic to our ViewController</h2>
+<p>Now we only have one piece missing- when using Sign Up button, nothing happens. To fix this we’ll make our <strong>ViewController.swift</strong> also implement the <strong>PFSignUpViewControllerDelegate</strong> protocol:</p>
+<p>class ViewController: UIViewController, PFLogInViewControllerDelegate, PFSignUpViewControllerDelegate {</p>
+<p>Now before we present the <strong>LoginViewController</strong> in <strong>viewDidAppear</strong> add our <strong>self</strong> as the <strong>delegate</strong> to the <strong>SignUpController</strong>:</p>
+<p>loginViewController.signUpController?.delegate = self<br />
+self.presentViewController(loginViewController, animated: false, completion: nil)</p>
+<p>And finally, implement the <strong>signUpViewController:didSignUpUser</strong> delegate method like so</p>
+<p>    func signUpViewController(signUpController: PFSignUpViewController, didSignUpUser user: PFUser) {<br />
+        self.dismissViewControllerAnimated(true, completion: nil)<br />
+        presentLoggedInAlert()<br />
+    }</p>
+<p>And you’re done!</p>
+<p><img src="https://www.mattgoldspink.co.uk/static/article-images/b483602020e165b8d8b29cdc.gif" alt="" title="enter image title here" /></p>
+<p>Our final ViewController code is just short of 40 lines!</p>
+<p>import UIKit</p>
+<p>class ViewController: UIViewController, PFLogInViewControllerDelegate, PFSignUpViewControllerDelegate {</p>
+<p>    override func viewDidAppear(animated: Bool) {<br />
+        super.viewDidAppear(animated)<br />
+        if (PFUser.currentUser() == nil) {<br />
+            let loginViewController = PFLogInViewController()<br />
+            loginViewController.delegate = self<br />
+            loginViewController.fields = .UsernameAndPassword | .LogInButton | .PasswordForgotten | .SignUpButton | .Facebook | .Twitter<br />
+            loginViewController.emailAsUsername = true<br />
+            loginViewController.signUpController?.delegate = self<br />
+            self.presentViewController(loginViewController, animated: false, completion: nil)<br />
+        } else {<br />
+            presentLoggedInAlert()<br />
+        }<br />
+    }</p>
+<p>    func logInViewController(logInController: PFLogInViewController, didLogInUser user: PFUser) {<br />
+        self.dismissViewControllerAnimated(true, completion: nil)<br />
+        presentLoggedInAlert()<br />
+    }</p>
+<p>    func signUpViewController(signUpController: PFSignUpViewController, didSignUpUser user: PFUser) {<br />
+        self.dismissViewControllerAnimated(true, completion: nil)<br />
+        presentLoggedInAlert()<br />
+    }</p>
+<p>    func presentLoggedInAlert() {<br />
+        let alertController = UIAlertController(title: &quot;You&#039;re logged in&quot;, message: &quot;Welcome to Vay.K&quot;, preferredStyle: .Alert)<br />
+        let OKAction = UIAlertAction(title: &quot;OK&quot;, style: .Default) { (action) in<br />
+            self.dismissViewControllerAnimated(true, completion: nil)<br />
+        }<br />
+        alertController.addAction(OKAction)<br />
+        self.presentViewController(alertController, animated: true, completion: nil)<br />
+    }<br />
+} </p>
+<h2>7) What’s next?</h2>
+<p>In the <a href="https://www.codementor.io/swift/tutorial/customize-parse-twitter-facebook-signup-login-view-animations">next tutorial</a>, we’ll build on this and convert Parse’s default Login and Sign Up view’s to something any startup would be proud of!</p>
+<p>If you need any help with anything found in this tutorial feel free to reach out to me on <a href="https://www.codementor.io/mattgoldspink">Codementor</a> and I&#8217;d be happy to help!</p>
+<p>_The full code for this Tutorial can be found at <a href="https://github.com/mattgoldspink/swift-parse-login-part1">https://github.com/mattgoldspink/swift-parse-login-part1</a>_</p>
+<p>The post <a rel="nofollow" href="https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/">Parse Tutorial: Adding a Twitter/Facebook Signup/Login to Your iOS App</a> appeared first on <a rel="nofollow" href="https://www.mattgoldspink.co.uk">Matt Goldspink</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.mattgoldspink.co.uk/parse-tutorial-adding-signuplogin-ios/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">16505</post-id>	</item>
+	</channel>
+</rss>
